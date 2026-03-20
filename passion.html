@@ -4,14 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta property="og:title" content="好きなこと性格診断">
-    <meta property="og:description" content="フロー理論に基づく情熱16タイプ診断。">
+    <meta property="og:description" content="情熱の向き方でわかる16タイプ。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ja_JP">
-    <meta name="description" content="フロー理論に基づく情熱16タイプ診断。">
-    <meta name="twitter:card" content="summary">
+    <meta name="description" content="情熱の向き方でわかる16タイプ。">
     <meta name="format-detection" content="telephone=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>好きなこと性格診断 v2</title>
     <style>
         * {
@@ -22,7 +20,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'ヒラギノ角ゴ Pro', 'メイリオ', sans-serif;
-            background: #faf8f5;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
             color: #2c3e50;
             line-height: 1.6;
         }
@@ -32,13 +30,13 @@
         }
 
         .show {
-            display: block !important;
+            display: flex !important;
         }
 
         /* ===== S0: HERO ===== */
         .hero {
             min-height: 100vh;
-            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -48,10 +46,15 @@
         }
 
         .hero-sym {
-            font-size: 72px;
+            font-size: 80px;
             margin-bottom: 30px;
-            animation: float 3s ease-in-out infinite;
+            animation: bounce 2s ease-in-out infinite;
             letter-spacing: 8px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
         }
 
         @keyframes float {
@@ -62,7 +65,10 @@
         .hero h1 {
             font-size: 36px;
             margin: 20px 0;
-            color: #2c3e50;
+            
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             font-weight: 700;
             line-height: 1.3;
         }
@@ -133,7 +139,7 @@
         /* ===== S1: QUIZ ===== */
         .quiz {
             min-height: 100vh;
-            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
             padding: 40px 20px;
         }
 
@@ -191,6 +197,8 @@
             background: white;
             padding: 30px;
             border-radius: 20px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
             margin-bottom: 20px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             min-height: 200px;
@@ -295,14 +303,15 @@
             gap: 6px;
             justify-content: space-between;
             margin-top: 12px;
-            font-size: 11px;
+            font-size: 12px;
             color: #999;
             flex-wrap: wrap;
+            font-weight: 500;
         }
 
         .likert-labels span {
             flex: 1;
-            min-width: 50px;
+            min-width: 55px;
             text-align: center;
         }
 
@@ -313,7 +322,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
             padding: 40px 20px;
         }
 
@@ -376,7 +385,7 @@
         /* ===== S3: RESULT ===== */
         .res {
             min-height: 100vh;
-            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
             padding: 40px 20px 60px;
         }
 
@@ -682,7 +691,7 @@
         /* ===== S4: GALLERY ===== */
         .gal {
             min-height: 100vh;
-            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
             padding: 40px 20px;
         }
 
@@ -913,14 +922,56 @@
                 min-width: 100%;
             }
         }
+
+        /* Z-GEN DESIGN SYSTEM */
+        .opt {
+            border-radius: 16px !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .opt:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12) !important;
+        }
+
+        .qq {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1) !important;
+        }
+
+        .likert-btn {
+            border-radius: 30px !important;
+            background: rgba(245,245,245,0.8) !important;
+            backdrop-filter: blur(4px) !important;
+        }
+
+        .likert-btn:hover {
+            transform: scale(1.05) !important;
+        }
+
+        .likert-btn.selected {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+        }
+
+        .ricon {
+            font-size: 100px !important;
+            animation: bounce-in 0.6s ease-out !important;
+        }
+
+        @keyframes bounce-in {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    
     </style>
 </head>
 <body>
 
 <div class="hero show" id="s0">
     <div class="hero-sym">好 夢 熱</div>
-    <h1>「好き」の形を、16の動物に映す。</h1>
-    <div class="hero-tag">CSIKSZENTMIHALYI × DECI & RYAN × JUNG × ADLER × TAO</div>
+    <h1>好きなことに夢中な時が、一番キミらしい。</h1>
+    <div class="hero-tag">情熱の向き方でわかる16タイプ</div>
 
     <div class="hero-meta">
         <h2>本診断の5つの理論的柱</h2>

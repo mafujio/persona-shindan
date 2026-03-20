@@ -4,14 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta property="og:title" content="統合プロフィール">
-    <meta property="og:description" content="7つの診断結果を1枚のカードに統合。">
+    <meta property="og:description" content="7つの診断結果を1枚のカードに。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ja_JP">
-    <meta name="description" content="7つの診断結果を1枚のカードに統合。">
-    <meta name="twitter:card" content="summary">
+    <meta name="description" content="7つの診断結果を1枚のカードに。">
     <meta name="format-detection" content="telephone=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>統合プロフィール - 性格診断</title>
     <style>
         * {
@@ -24,7 +22,7 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Segoe UI', Roboto, sans-serif;
             line-height: 1.6;
             color: #333;
-            background: #faf8f5;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
         }
 
         .container {
@@ -50,7 +48,7 @@
 
         /* PAGE -1: Invitation Gate */
         .page-gate {
-            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4a 100%);
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -59,26 +57,30 @@
         }
 
         .gate-content {
-            background: rgba(26, 26, 46, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
+            background: rgba(15, 12, 41, 0.98);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 24px;
             backdrop-filter: blur(10px);
             padding: 60px 40px;
             color: white;
             max-width: 500px;
             text-align: center;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.2);
         }
 
         .gate-title {
             font-size: 28px;
             font-weight: 700;
             margin-bottom: 15px;
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .gate-subtitle {
             font-size: 16px;
-            color: #bbb;
+            color: #d8b4fe;
             margin-bottom: 40px;
             line-height: 1.6;
         }
@@ -123,10 +125,10 @@
 
         .btn-gate-submit {
             padding: 14px;
-            background: #c0392b;
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
@@ -135,9 +137,8 @@
         }
 
         .btn-gate-submit:hover {
-            background: #a93226;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(192, 57, 43, 0.3);
+            box-shadow: 0 4px 12px rgba(255, 0, 110, 0.4);
         }
 
         .gate-divider {
@@ -196,7 +197,7 @@
 
         /* PAGE 0: Input Form */
         .page-input {
-            background: #faf8f5;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f0ff 100%);
             min-height: 100vh;
             padding: 40px 20px;
         }
@@ -208,7 +209,7 @@
 
         .header h1 {
             font-size: 32px;
-            color: #1a1a2e;
+            color: #667eea;
             margin-bottom: 10px;
             font-weight: 700;
         }
@@ -233,11 +234,12 @@
         }
 
         .form-section {
-            background: white;
+            background: rgba(255, 255, 255, 0.95);
             padding: 25px;
-            border-radius: 12px;
+            border-radius: 16px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
             position: relative;
+            border-left: 4px solid #667eea;
         }
 
         .form-section.new-diagnosis::after {
@@ -245,10 +247,10 @@
             position: absolute;
             top: 15px;
             right: 15px;
-            background: #c0392b;
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
             color: white;
             padding: 4px 10px;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.5px;
@@ -298,15 +300,15 @@
 
         select:focus, input[type="text"]:focus {
             outline: none;
-            border-color: #1a1a2e;
+            border-color: #667eea;
         }
 
         .name-section {
             grid-column: 1 / -1;
-            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4a 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 30px;
-            border-radius: 12px;
+            border-radius: 16px;
         }
 
         .name-section label {
@@ -349,16 +351,15 @@
         }
 
         .btn-primary {
-            background: #c0392b;
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
             color: white;
             flex: 1;
             max-width: 300px;
         }
 
         .btn-primary:hover {
-            background: #a93226;
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(192,57,43,0.3);
+            box-shadow: 0 4px 12px rgba(255,0,110,0.3);
         }
 
         .btn-secondary {
@@ -374,7 +375,7 @@
 
         /* PAGE 1: Profile Card */
         .page-profile {
-            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4a 100%);
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
             min-height: 100vh;
             padding: 40px 20px;
         }
@@ -382,13 +383,13 @@
         .profile-card {
             max-width: 800px;
             margin: 0 auto;
-            background: rgba(26, 26, 46, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
             backdrop-filter: blur(10px);
             padding: 50px;
             color: white;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.3);
         }
 
         .profile-header {
@@ -406,7 +407,7 @@
 
         .profile-title {
             font-size: 20px;
-            color: #bbb;
+            color: #f0e6ff;
             margin-bottom: 15px;
             font-weight: 500;
         }
@@ -466,13 +467,13 @@
             transition: background 0.3s;
         }
 
-        .color-growth { --color: #c0392b; }
-        .color-parent { --color: #8B4513; }
-        .color-friend { --color: #1B9AAA; }
-        .color-passion { --color: #FF6B35; }
-        .color-values { --color: #8B0000; }
-        .color-instinct { --color: #6B2D5B; }
-        .color-deepLikes { --color: #E91E63; }
+        .color-growth { --color: #ff006e; }
+        .color-parent { --color: #667eea; }
+        .color-friend { --color: #00d9ff; }
+        .color-passion { --color: #fb5607; }
+        .color-values { --color: #a855f7; }
+        .color-instinct { --color: #ec4899; }
+        .color-deepLikes { --color: #00ff88; }
 
         .radar-bar-fill {
             background: var(--color);
@@ -520,13 +521,13 @@
             line-height: 1.5;
         }
 
-        .result-tile.growth { border-top-color: #c0392b; }
-        .result-tile.parent { border-top-color: #8B4513; }
-        .result-tile.friend { border-top-color: #1B9AAA; }
-        .result-tile.passion { border-top-color: #FF6B35; }
-        .result-tile.values { border-top-color: #8B0000; }
-        .result-tile.instinct { border-top-color: #6B2D5B; }
-        .result-tile.deepLikes { border-top-color: #E91E63; }
+        .result-tile.growth { border-top-color: #ff006e; }
+        .result-tile.parent { border-top-color: #667eea; }
+        .result-tile.friend { border-top-color: #00d9ff; }
+        .result-tile.passion { border-top-color: #fb5607; }
+        .result-tile.values { border-top-color: #a855f7; }
+        .result-tile.instinct { border-top-color: #ec4899; }
+        .result-tile.deepLikes { border-top-color: #00ff88; }
 
         .analysis-section {
             background: rgba(255, 255, 255, 0.08);
@@ -585,9 +586,9 @@
         }
 
         .invitation-section {
-            background: rgba(233, 30, 99, 0.1);
-            border: 2px solid #E91E63;
-            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+            border: 2px solid #a855f7;
+            border-radius: 16px;
             padding: 25px;
             margin-bottom: 30px;
         }
@@ -595,7 +596,10 @@
         .invitation-title {
             font-size: 16px;
             font-weight: 700;
-            color: #E91E63;
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 20px;
             display: flex;
             align-items: center;
@@ -610,8 +614,8 @@
 
         .invitation-code-card {
             background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(233, 30, 99, 0.3);
-            border-radius: 8px;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            border-radius: 12px;
             padding: 15px;
             display: flex;
             align-items: center;
@@ -624,7 +628,10 @@
             font-size: 18px;
             font-weight: 700;
             letter-spacing: 2px;
-            color: #E91E63;
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .invitation-code-actions {
@@ -634,10 +641,10 @@
 
         .btn-copy {
             padding: 8px 14px;
-            background: rgba(233, 30, 99, 0.2);
-            border: 1px solid #E91E63;
-            color: #E91E63;
-            border-radius: 6px;
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid #a855f7;
+            color: #ffffff;
+            border-radius: 8px;
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
@@ -646,7 +653,7 @@
         }
 
         .btn-copy:hover {
-            background: rgba(233, 30, 99, 0.3);
+            background: rgba(168, 85, 247, 0.3);
         }
 
         .invitation-counter {
@@ -666,56 +673,55 @@
         .share-section button {
             padding: 14px 20px;
             font-size: 14px;
-            border-radius: 8px;
+            border-radius: 12px;
             font-weight: 600;
             width: 100%;
         }
 
         .btn-line {
-            background: #00B900;
+            background: linear-gradient(135deg, #00b900 0%, #009900 100%);
             color: white;
             grid-column: 1 / -1;
         }
 
         .btn-line:hover {
-            background: #009900;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
         }
 
         .btn-twitter {
-            background: #1DA1F2;
+            background: linear-gradient(135deg, #1DA1F2 0%, #1a8cd8 100%);
             color: white;
         }
 
         .btn-twitter:hover {
-            background: #1a8cd8;
+            transform: translateY(-2px);
         }
 
         .btn-save {
-            background: #f39c12;
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
             color: white;
         }
 
         .btn-save:hover {
-            background: #d68910;
+            transform: translateY(-2px);
         }
 
         .btn-retry {
-            background: #95a5a6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             grid-column: 1 / -1;
         }
 
         .btn-retry:hover {
-            background: #7f8c8d;
+            transform: translateY(-2px);
         }
 
         .share-flow {
             text-align: center;
             padding: 20px;
-            background: rgba(0, 185, 0, 0.1);
-            border-radius: 8px;
+            background: rgba(168, 85, 247, 0.1);
+            border-radius: 12px;
             margin-bottom: 20px;
         }
 
@@ -767,7 +773,7 @@
 
         /* PAGE 2: About */
         .page-about {
-            background: #faf8f5;
+            background: linear-gradient(135deg, #ffffff 0%, #f5f0ff 100%);
             min-height: 100vh;
             padding: 40px 20px;
         }
@@ -775,21 +781,21 @@
         .about-content {
             max-width: 800px;
             margin: 0 auto;
-            background: white;
+            background: rgba(255, 255, 255, 0.95);
             padding: 40px;
-            border-radius: 12px;
+            border-radius: 16px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
 
         .about-content h2 {
             font-size: 24px;
-            color: #1a1a2e;
+            color: #667eea;
             margin-bottom: 20px;
         }
 
         .about-content h3 {
             font-size: 18px;
-            color: #1a1a2e;
+            color: #667eea;
             margin-top: 30px;
             margin-bottom: 15px;
         }
@@ -808,9 +814,9 @@
         .diagnosis-list li {
             padding: 12px;
             margin-bottom: 10px;
-            background: #faf8f5;
-            border-left: 4px solid #c0392b;
-            border-radius: 4px;
+            background: #f0e6ff;
+            border-left: 4px solid #a855f7;
+            border-radius: 8px;
         }
 
         .about-nav {
@@ -827,12 +833,12 @@
         }
 
         .btn-about-back {
-            background: #e0e0e0;
-            color: #333;
+            background: #f0e6ff;
+            color: #667eea;
         }
 
         .btn-about-back:hover {
-            background: #d0d0d0;
+            background: #e6d9ff;
         }
     </style>
 </head>

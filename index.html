@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta property="og:title" content="7つの性格診断 | あなたの多面的な性格を解き明かす">
-    <meta property="og:description" content="ユング心理学・老荘思想・アドラー心理学を統合した7つの性格診断。動物×職業の16タイプで診断。">
+    <meta property="og:title" content="7つの性格診断 | ホントの自分に出会おう">
+    <meta property="og:description" content="7つの心理学診断であなたの多面的な性格を解き明かす。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ja_JP">
-    <meta name="description" content="ユング心理学・老荘思想・アドラー心理学を統合した7つの性格診断。動物×職業の16タイプで診断。">
-    <meta name="twitter:card" content="summary">
+    <meta name="description" content="7つの心理学診断であなたの多面的な性格を解き明かす。">
     <meta name="format-detection" content="telephone=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>7つの診断 - あなたの多面的パーソナリティを科学で解き明かす</title>
     <style>
         * {
@@ -26,7 +24,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'ヒラギノ角ゴ', 'Noto Sans JP', sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: #333;
             overflow-x: hidden;
         }
@@ -39,7 +37,7 @@
             justify-content: center;
             align-items: center;
             padding: 2rem;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #2d3561 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             position: relative;
             overflow: hidden;
         }
@@ -105,7 +103,10 @@
 
         .hero h1 {
             font-size: 3.5rem;
-            color: #faf8f5;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 1rem;
             font-weight: 700;
             letter-spacing: -0.02em;
@@ -114,14 +115,14 @@
 
         .hero .subtitle {
             font-size: 1.3rem;
-            color: #d4c5b9;
+            color: #f0f0ff;
             margin-bottom: 2.5rem;
             line-height: 1.6;
             font-weight: 400;
         }
 
         .cta-button {
-            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
             color: white;
             padding: 1rem 2.5rem;
             font-size: 1.1rem;
@@ -130,13 +131,13 @@
             cursor: pointer;
             font-weight: 600;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(232, 168, 124, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.4);
             margin-bottom: 3rem;
         }
 
         .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(232, 168, 124, 0.4);
+            box-shadow: 0 15px 40px rgba(255, 0, 110, 0.5);
         }
 
         .cta-button:active {
@@ -185,7 +186,7 @@
 
         /* SECTION: Concept */
         .concept {
-            background: linear-gradient(135deg, #faf8f5 0%, #f5f1eb 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #f5f0ff 100%);
             padding: 5rem 2rem;
         }
 
@@ -206,17 +207,18 @@
         }
 
         .concept-card {
-            background: white;
+            background: rgba(255, 255, 255, 0.9);
             padding: 2.5rem;
-            border-radius: 15px;
+            border-radius: 16px;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
             transition: all 0.3s ease;
-            border-left: 4px solid #e8a87c;
+            border-left: 4px solid #667eea;
+            backdrop-filter: blur(10px);
         }
 
         .concept-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.25);
         }
 
         .concept-card .emoji {
@@ -240,12 +242,15 @@
 
         /* SECTION: Diagnosis Grid */
         .diagnosis-section {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             padding: 5rem 2rem;
         }
 
         .diagnosis-section .section-title {
-            color: #faf8f5;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 3rem;
         }
 
@@ -258,26 +263,38 @@
         }
 
         .diagnosis-card {
-            background: white;
-            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
             position: relative;
             display: flex;
             flex-direction: column;
+            backdrop-filter: blur(10px);
         }
 
         .diagnosis-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 45px rgba(232, 168, 124, 0.25);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(255, 0, 110, 0.3);
         }
 
         .diagnosis-card-header {
-            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
             padding: 2rem;
             color: white;
             text-align: center;
+            position: relative;
+        }
+
+        .diagnosis-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00d9ff 0%, #ff006e 50%, #fb5607 100%);
         }
 
         .diagnosis-card-emoji {
@@ -307,16 +324,16 @@
 
         .diagnosis-theory {
             font-size: 0.85rem;
-            color: #999;
+            color: #666;
             margin-bottom: 1.5rem;
             padding: 0.8rem;
-            background: #f5f1eb;
-            border-left: 3px solid #e8a87c;
-            border-radius: 5px;
+            background: #f5f0ff;
+            border-left: 3px solid #667eea;
+            border-radius: 8px;
         }
 
         .diagnosis-button {
-            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             padding: 0.8rem 1.5rem;
             border: none;
@@ -331,7 +348,7 @@
 
         .diagnosis-button:hover {
             transform: translateX(5px);
-            box-shadow: 0 5px 15px rgba(232, 168, 124, 0.4);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
 
         .status-indicator {
@@ -350,32 +367,32 @@
         }
 
         .status-complete {
-            background: #d4f1d4;
-            color: #2d8a2d;
+            background: linear-gradient(135deg, #00d9ff 0%, #00ff88 100%);
+            color: white;
         }
 
         .new-badge {
             position: absolute;
             top: -10px;
             right: 15px;
-            background: #e8a87c;
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
             color: white;
             padding: 0.3rem 0.8rem;
             border-radius: 15px;
             font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
-            box-shadow: 0 2px 8px rgba(232, 168, 124, 0.3);
+            box-shadow: 0 2px 8px rgba(255, 0, 110, 0.3);
         }
 
         /* SECTION: Flow */
         .flow-section {
-            background: linear-gradient(135deg, #faf8f5 0%, #f5f1eb 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #f5f0ff 100%);
             padding: 5rem 2rem;
         }
 
         .flow-section .section-title {
-            color: #1a1a2e;
+            color: #667eea;
         }
 
         .flow-container {
@@ -396,7 +413,7 @@
         }
 
         .flow-step-number {
-            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             width: 50px;
             height: 50px;
@@ -410,7 +427,7 @@
         }
 
         .flow-step h4 {
-            color: #1a1a2e;
+            color: #667eea;
             font-size: 1.1rem;
             margin-bottom: 0.5rem;
         }
@@ -423,12 +440,15 @@
 
         /* SECTION: Psychology */
         .psychology-section {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             padding: 5rem 2rem;
         }
 
         .psychology-section .section-title {
-            color: #faf8f5;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .psychology-grid {
@@ -440,37 +460,37 @@
         }
 
         .psychology-card {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.12);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             padding: 2rem;
-            border-radius: 15px;
+            border-radius: 16px;
             transition: all 0.3s ease;
         }
 
         .psychology-card:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(232, 168, 124, 0.3);
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.4);
             transform: translateY(-5px);
         }
 
         .psychology-card h4 {
-            color: #e8a87c;
+            color: #ffffff;
             font-size: 1.2rem;
             margin-bottom: 1rem;
             font-weight: 600;
         }
 
         .psychology-card p {
-            color: #d4c5b9;
+            color: #f0f0ff;
             font-size: 0.9rem;
             line-height: 1.6;
         }
 
         /* SECTION: Footer */
         .footer {
-            background: #0f1419;
-            color: #faf8f5;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #ffffff;
             padding: 3rem 2rem;
             text-align: center;
         }
@@ -481,7 +501,7 @@
         }
 
         .footer-cta {
-            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            background: linear-gradient(135deg, #ff006e 0%, #fb5607 100%);
             color: white;
             padding: 1.2rem 2.5rem;
             font-size: 1.1rem;
@@ -490,13 +510,13 @@
             cursor: pointer;
             font-weight: 600;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(232, 168, 124, 0.3);
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.4);
             margin-bottom: 2rem;
         }
 
         .footer-cta:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(232, 168, 124, 0.4);
+            box-shadow: 0 15px 40px rgba(255, 0, 110, 0.5);
         }
 
         .progress-footer {
@@ -522,7 +542,7 @@
 
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #e8a87c 0%, #d4995e 100%);
+            background: linear-gradient(90deg, #ff006e 0%, #fb5607 100%);
             border-radius: 10px;
             transition: width 0.3s ease;
         }
@@ -564,7 +584,7 @@
             width: 70px;
             height: 70px;
             border-radius: 50%;
-            background: conic-gradient(#e8a87c 0deg, #e8a87c var(--progress-deg), #f0f0f0 var(--progress-deg));
+            background: conic-gradient(#ff006e 0deg, #ff006e var(--progress-deg), #f0f0f0 var(--progress-deg));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -716,13 +736,13 @@
                 <span>🧬</span>
                 <span>🤝</span>
             </div>
-            <h1>あなたの7つの顔を、科学で解き明かす</h1>
+            <h1>7つの診断で、ホントの自分に出会おう</h1>
             <p class="subtitle">ユング心理学 × アドラー心理学 × 老荘思想が導く、多面的パーソナリティ診断</p>
-            <button class="cta-button" data-scroll="diagnosis">診断をはじめる</button>
+            <button class="cta-button" data-scroll="diagnosis">さっそく診断する</button>
             <div class="stats-bar">
                 <div class="stat-item">16タイプ × 7診断 = あなただけのプロフィール</div>
                 <div class="stat-item">
-                    <span class="badge">所要時間: 各診断 約3-5分 | 全12問</span>
+                    <span class="badge">所要時間: 各診断 約3分 | 全12問</span>
                 </div>
             </div>
         </div>
@@ -863,7 +883,7 @@
                 <div class="flow-step scroll-reveal">
                     <div class="flow-step-number">1</div>
                     <h4>7つの診断を受ける</h4>
-                    <p>各12問・約3-5分。自分のペースで進められます。</p>
+                    <p>各12問・約3分。自分のペースで進められます。</p>
                 </div>
                 <div class="flow-step scroll-reveal">
                     <div class="flow-step-number">2</div>
