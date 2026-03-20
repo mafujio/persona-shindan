@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="本能タイプ診断">
+    <meta property="og:description" content="エニアグラム本能論12タイプ診断。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="description" content="エニアグラム本能論12タイプ診断。">
+    <meta name="twitter:card" content="summary">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>本能タイプ診断</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'ヒラギノ角ゴ Pro', 'メイリオ', sans-serif;
+            background: #faf8f5;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        .show {
+            display: block !important;
+        }
+
+        /* ===== S0: HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .hero-sym {
+            font-size: 72px;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+            letter-spacing: 8px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin: 20px 0;
+            color: #2c3e50;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .hero-tag {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .hero-meta {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            max-width: 700px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .hero-meta h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #6B2D5B;
+            font-weight: 700;
+        }
+
+        .hero-meta ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .hero-meta li {
+            margin: 15px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .hero-meta strong {
+            color: #6B2D5B;
+            font-weight: 600;
+        }
+
+        .hero-cta {
+            padding: 16px 48px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #6B2D5B 0%, #5a2450 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 45, 91, 0.3);
+        }
+
+        .hero-cta:active {
+            transform: translateY(0);
+        }
+
+        /* ===== S1: QUIZ ===== */
+        .quiz {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px;
+        }
+
+        .quiz-w {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-top {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-top h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .era {
+            display: inline-block;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .quiz-n {
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .pbar {
+            width: 100%;
+            height: 6px;
+            background: #ecf0f1;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .pfill {
+            height: 100%;
+            background: linear-gradient(90deg, #6B2D5B 0%, #F0A500 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .qq {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .qq-text {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* Scenario questions (4-choice) */
+        .qsc {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .opt {
+            padding: 16px;
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+        }
+
+        .opt:hover {
+            background: #efefef;
+            border-color: #6B2D5B;
+        }
+
+        .opt.active {
+            background: #6B2D5B;
+            color: white;
+            border-color: #6B2D5B;
+        }
+
+        .om {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 2px solid #bbb;
+            border-radius: 50%;
+            margin-right: 12px;
+            vertical-align: middle;
+            transition: all 0.2s ease;
+        }
+
+        .opt.active .om {
+            background: white;
+            border-color: white;
+            box-shadow: inset 0 0 0 4px #6B2D5B;
+        }
+
+        /* Likert questions (5-point scale) */
+        .likert-row {
+            display: flex;
+            gap: 6px;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .likert-btn {
+            flex: 1;
+            min-width: 50px;
+            padding: 12px 8px;
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            color: #555;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .likert-btn:hover {
+            background: #efefef;
+            border-color: #6B2D5B;
+        }
+
+        .likert-btn.selected {
+            background: #6B2D5B;
+            color: white;
+            border-color: #6B2D5B;
+        }
+
+        .likert-labels {
+            display: flex;
+            gap: 6px;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 11px;
+            color: #999;
+            flex-wrap: wrap;
+        }
+
+        .likert-labels span {
+            flex: 1;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        /* ===== S2: LOADING ===== */
+        .ld {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px;
+        }
+
+        .ld-vis {
+            margin-bottom: 30px;
+        }
+
+        .ld-r {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+
+        .ld-c {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid #6B2D5B;
+            border-radius: 50%;
+            opacity: 0;
+            animation: ldanim 1.2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+        }
+
+        .ld-c:nth-child(1) {
+            animation-delay: -0.36s;
+        }
+
+        .ld-c:nth-child(2) {
+            animation-delay: -0.24s;
+        }
+
+        .ld-c:nth-child(3) {
+            animation-delay: -0.12s;
+        }
+
+        @keyframes ldanim {
+            0% {
+                top: 36px;
+                left: 36px;
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                top: 0;
+                left: 0;
+                width: 72px;
+                height: 72px;
+                opacity: 0;
+            }
+        }
+
+        .ld-t {
+            font-size: 18px;
+            color: #2c3e50;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ===== S3: RESULT ===== */
+        .res {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px 60px;
+        }
+
+        .res-w {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .rcard {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            margin-bottom: 30px;
+        }
+
+        .rban {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #6B2D5B 0%, #5a2450 100%);
+            color: white;
+        }
+
+        .rcode {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .ricon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .rname {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .rsub {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .rbody {
+            padding: 40px;
+        }
+
+        .rbody h3 {
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #6B2D5B;
+            font-weight: 700;
+        }
+
+        .rbody p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .rbody h4 {
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .rbody ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .rbody li {
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* Axes display */
+        .axes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 600px) {
+            .axes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ax {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .ax-l {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .ax-bar {
+            width: 100%;
+            height: 8px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .ax-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6B2D5B 0%, #F0A500 100%);
+            width: 50%;
+            transition: width 0.5s ease;
+        }
+
+        .ax-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        /* Result sections */
+        .rsec {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            border-left: 4px solid #6B2D5B;
+        }
+
+        .rsec-t {
+            font-size: 16px;
+            font-weight: 700;
+            color: #6B2D5B;
+            margin-bottom: 15px;
+        }
+
+        .dot {
+            margin-left: 15px;
+            padding: 10px 0;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .rtxt {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .ttag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #666;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .t-s {
+            background: rgba(107, 45, 91, 0.1);
+            color: #6B2D5B;
+        }
+
+        .t-a {
+            background: rgba(240, 165, 0, 0.1);
+            color: #F0A500;
+        }
+
+        .t-g {
+            background: rgba(11, 110, 79, 0.1);
+            color: #0B6E4F;
+        }
+
+        /* Compatibility */
+        .compat {
+            margin-top: 30px;
+        }
+
+        .compat h4 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .comp-g {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .comp {
+            padding: 12px;
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .comp:hover {
+            border-color: #6B2D5B;
+            box-shadow: 0 4px 12px rgba(107, 45, 91, 0.2);
+        }
+
+        .comp-c {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .comp-n {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Action buttons */
+        .acts {
+            display: flex;
+            gap: 12px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #6B2D5B 0%, #5a2450 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(107, 45, 91, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .shr {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px 28px;
+            background: white;
+            color: #6B2D5B;
+            border: 2px solid #6B2D5B;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .shr:hover {
+            background: #f5f5f5;
+        }
+
+        /* ===== S4: GALLERY ===== */
+        .gal {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px;
+        }
+
+        .gal-w {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gal-w h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .gal-w > p {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .gg {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .gc {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gc:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .gc-h {
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .gc-i {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .gc-n {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .gc-b {
+            padding: 20px;
+        }
+
+        .gc-s {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .gc-d {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+            height: 80px;
+            overflow: hidden;
+        }
+
+        /* Bottom navigation */
+        .nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #ecf0f1;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav a {
+            padding: 8px 16px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            background: #6B2D5B;
+            color: white;
+        }
+
+        .nav a.active {
+            background: #6B2D5B;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-sym {
+                font-size: 56px;
+            }
+
+            .hero-meta {
+                padding: 20px;
+            }
+
+            .rban {
+                padding: 30px 20px;
+            }
+
+            .ricon {
+                font-size: 60px;
+            }
+
+            .rname {
+                font-size: 24px;
+            }
+
+            .gg {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+
+            .nav {
+                gap: 8px;
+                padding: 8px 12px;
+            }
+
+            .nav a {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero-sym {
+                font-size: 48px;
+            }
+
+            .qq {
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .qq-text {
+                font-size: 16px;
+            }
+
+            .opt {
+                padding: 14px;
+                font-size: 13px;
+            }
+
+            .likert-btn {
+                min-width: 40px;
+                padding: 10px 6px;
+                font-size: 11px;
+            }
+
+            .likert-labels span {
+                font-size: 10px;
+            }
+
+            .rban {
+                padding: 20px;
+            }
+
+            .ricon {
+                font-size: 48px;
+            }
+
+            .rname {
+                font-size: 20px;
+            }
+
+            .rbody {
+                padding: 20px;
+            }
+
+            .axes {
+                gap: 12px;
+            }
+
+            .gg {
+                grid-template-columns: 1fr;
+            }
+
+            .acts {
+                flex-direction: column;
+            }
+
+            .btn, .shr {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero show" id="s0">
+    <div class="hero-sym">本 能 道</div>
+    <h1>本能が導く、あなたの生き方。</h1>
+    <div class="hero-tag">ENNEAGRAM × JUNG × TAOISM</div>
+
+    <div class="hero-meta">
+        <h2>本能タイプ診断とは</h2>
+        <ul>
+            <li><strong>エニアグラム本能の亜型</strong>：自己保存本能（生）vs 社会本能（社）の2軸。あなたが本能的に何に惹かれるかを示します。</li>
+            <li><strong>ユング心理学</strong>：集合的無意識と元型。身体感覚的な知恵（体）vs 直感的な知恵（心）の2軸。あなたの無意識の働き方を映します。</li>
+            <li><strong>老荘思想</strong>：道徳経と荘子の自然哲学。一つを極める深さ（深）vs 多くを体験する広さ（広）、エネルギーを放出（放）vs 蓄積（蓄）する4軸。あなたの本質的な德（徳）を明かします。</li>
+        </ul>
+    </div>
+
+    <button class="hero-cta" id="startBtn">診断をはじめる</button>
+
+    <div style="margin-top: 30px; text-align: center; color: #999; font-size: 13px;">
+        所要時間：約5〜7分 | 20の質問に答えます
+    </div>
+</div>
+
+<div class="quiz hide" id="s1">
+    <div class="quiz-w">
+        <div class="quiz-top">
+            <h2 id="quizTitle">あなたの本能</h2>
+            <div class="era" id="eraLabel">幼稚園 🌱</div>
+        </div>
+        <div class="quiz-n"><span id="qNum">1</span>/20</div>
+        <div class="pbar">
+            <div class="pfill" id="pbar"></div>
+        </div>
+        <div class="qq" id="questionContainer">
+        </div>
+    </div>
+</div>
+
+<div class="ld hide" id="s2">
+    <div class="ld-vis">
+        <div class="ld-r">
+            <div class="ld-c"></div>
+            <div class="ld-c"></div>
+            <div class="ld-c"></div>
+        </div>
+    </div>
+    <div class="ld-t">本能タイプを診断中...</div>
+</div>
+
+<div class="res hide" id="s3">
+    <div class="res-w" id="resultContent">
+    </div>
+</div>
+
+<div class="gal hide" id="s4">
+    <div class="gal-w">
+        <h2>全16の本能タイプ</h2>
+        <p>あなたの診断に関わらず、全ての本能タイプの特性を探索してください</p>
+        <div class="gg" id="typeGallery">
+        </div>
+    </div>
+</div>
+
+<nav class="nav" id="nav" style="display: none;">
+    <a href="javascript:void(0)" class="nav-home" data-page="0">ホーム</a>
+    <a href="javascript:void(0)" class="nav-quiz" data-page="1">診断</a>
+    <a href="javascript:void(0)" class="nav-result" data-page="3" style="display: none;">結果</a>
+    <a href="javascript:void(0)" class="nav-gallery" data-page="4">ギャラリー</a>
+</nav>
+
+<script>
+const TYPES = {
+    SHDR: {
+        name: "ヒグマの山岳ガイド",
+        icon: "🐻",
+        color: "#6B2D5B",
+        gradient: "linear-gradient(135deg, #6B2D5B 0%, #5a2450 100%)",
+        sub: "生存本能・身体感覚・一つを極める・エネルギー放出",
+        desc: "大地に根ざした実践者。身体能力と経験の極致を求め、自然との一体化の中で自分を磨き続ける。生存に必要な知恵を身体で学び、それを他者に伝える導き手。",
+        inst: "生存本能（Self-preservation）が強く、身体的な安全と実用的な知恵を重視。社会的承認より自分たちの小さな共同体の繁栄を優先します。",
+        jung: "感覚機能（Se）が優位で、現在の体の感覚と外部環境に敏感。集合的無意識の身体的な知恵にアクセスします。",
+        adler: "自分の領域を極めることで劣等感を補償。小さなコミュニティ内での有用型。",
+        tao: "老子『道徳経』第48章『為すことに在りて、無為に至る』。行動の中から無為の心境へ。",
+        str: ["実践的知恵", "身体的卓越性", "環境への適応", "着実な教育", "自然との調和"],
+        shd: "頑固さと変化への抵抗。身体的経験を過度に信奉し、新しい思想を受け付けない傾向。",
+        grw: "直感的な知恵も大切にすること。身体と心の統合。新しい可能性への開放性。",
+        good: ["SHDI", "SHCR"],
+        ax: {ho: 80, co: 30, de: 85, ac: 85}
+    },
+    SHDI: {
+        name: "カメの武道家",
+        icon: "🐢",
+        color: "#F0A500",
+        gradient: "linear-gradient(135deg, #F0A500 0%, #d48600 100%)",
+        sub: "生存本能・身体感覚・一つを極める・エネルギー蓄積",
+        desc: "忍耐と鍛錬を重ねる求道者。一つの道（武道）に身を捧げ、完成度を目指す。身体的習練を通じて内面の静寂を得る。",
+        inst: "生存本能が基本だが、内的修行の価値を知っている。社会的な評価より、自らの向上を優先。",
+        jung: "感覚と内向的感情の統合。身体の実感と心の静けさの両立。",
+        adler: "完璧性への追求を通じた自己実現。孤独な道を歩みながらも誠実さで社会に貢献。",
+        tao: "荘子の『無用の用』。一見、世のためにならぬようだが、深い修行が究極の有用性を持つ。",
+        str: ["深い忍耐力", "完成度への執着", "内的静寂", "信念の強さ", "精神的深さ"],
+        shd: "世の中との乖離。現実的課題への対応が弱い。閉鎖性。",
+        grw: "社会との接点を持つこと。自分の知恵を他者と共有する喜び。",
+        good: ["SHDR", "SHBR"],
+        ax: {ho: 75, co: 35, de: 85, ac: 35}
+    },
+    SHBR: {
+        name: "チーターの冒険家",
+        icon: "🐆",
+        color: "#0B6E4F",
+        gradient: "linear-gradient(135deg, #0B6E4F 0%, #084a38 100%)",
+        sub: "生存本能・身体感覚・多くを体験・エネルギー放出",
+        desc: "本能のまま走り続ける野生の挑戦者。新しい環境を求め、身体的な興奮と自由を何より大切にする。一つの場所に留まることができない冒険心。",
+        inst: "生存本能的な野性さ。安定より刺激を求める。小さなグループでの冒険を求める。",
+        jung: "外向的感覚（Se）が強く、新しい刺激と体験を求め続ける。行動的で即座性を重視。",
+        adler: "変化と刺激を通じた生命力の発揮。社会的枠を超えた自由への渇望。",
+        tao: "『道徳経』第15章『古の善く道を為せる者』。自然の流れに身を任せ、どこへでも行く。",
+        str: ["身体的能力", "瞬間的判断", "環境への適応", "挑戦精神", "自由への渇望"],
+        shd: "無責任さと浮気性。深くコミットできない傾向。衝動的な決断。",
+        grw: "責任感の育成。自由と約束のバランス。他者への配慮。",
+        good: ["SHBR", "SHDI"],
+        ax: {ho: 65, co: 25, de: 40, ac: 85}
+    },
+    SHCR: {
+        name: "リスの備蓄マスター",
+        icon: "🐿️",
+        color: "#F0A500",
+        gradient: "linear-gradient(135deg, #F0A500 0%, #d48600 100%)",
+        sub: "生存本能・身体感覚・多くを体験・エネルギー蓄積",
+        desc: "実用的な知恵を幅広く蓄える実務家。様々な経験から学んだ実用的な知識を大切に保管し、必要な時に活用する。",
+        inst: "生存本能の典型。食料の備蓄のように知識と経験を蓄える。実用性重視。",
+        jung: "感覚機能が強く、多くの具体的な経験を記憶。実務的な知恵。",
+        adler: "生存の確保を通じた安心感。小さな成功の積み重ね。",
+        tao: "『道徳経』第59章『早く収めれば...堅いもの強い』。備蓄と堅さの知恵。",
+        str: ["実務的能力", "多角的知識", "計画性", "安定志向", "効率性"],
+        shd: "柔軟性の欠落。新しい思想への抵抗。保守性。",
+        grw: "創造的思考の育成。未知への好奇心。",
+        good: ["SHBR", "SHDR"],
+        ax: {ho: 70, co: 40, de: 50, ac: 60}
+    },
+    SIDR: {
+        name: "オオカミの霊媒師",
+        icon: "🐺",
+        color: "#6B2D5B",
+        gradient: "linear-gradient(135deg, #6B2D5B 0%, #5a2450 100%)",
+        sub: "生存本能・直感・一つを極める・エネルギー放出",
+        desc: "危険を直感で察知し仲間を導く。集団の雰囲気を敏感に感じ取り、未来の危機を予感する。本能的な直感力で仲間を保護。",
+        inst: "生存本能だが直感的。集団の一員として機能。仲間意識が強い。",
+        jung: "直感機能（Ni）が強く、潜在的な危険や可能性を感知。無意識との繋がりが深い。",
+        adler: "集団への貢献を通じた自己実現。保護者的役割。",
+        tao: "荘子『無為而化』。何もしないで自然と仲間を導く。",
+        str: ["直感的洞察", "仲間意識", "危機管理", "導き手としての力", "共感能力"],
+        shd: "疑い深さと不安。論理的な説明ができない。他者への要求が厳しい。",
+        grw: "論理的思考の育成。多様な視点への理解。",
+        good: ["SIDR", "SIDI"],
+        ax: {ho: 75, co: 60, de: 80, ac: 80}
+    },
+    SIDI: {
+        name: "ヘビの錬金術師",
+        icon: "🐍",
+        color: "#0B6E4F",
+        gradient: "linear-gradient(135deg, #0B6E4F 0%, #084a38 100%)",
+        sub: "生存本能・直感・一つを極める・エネルギー蓄積",
+        desc: "深い直感を内に秘め変容を見守る。表には出さない深い知恵。時間をかけて自己を変容させ、他者の成長も静かに支援。",
+        inst: "生存本能的な慎重さと直感の統合。隠れた知恵。小さなコミュニティ内での深い影響。",
+        jung: "内向的直感（Ni）が主機能。潜在的な可能性と変容の道筋を見る。",
+        adler: "自己の完成と他者への無言の教え。静かな有用型。",
+        tao: "『道徳経』『荘子』。『得意忘言』。言葉を忘れ、本質を伝える。",
+        str: ["深い知恵", "忍耐力", "変容の促進", "内的強さ", "沈黙の力"],
+        shd: "孤立と神秘性への過度な執着。コミュニケーション不足。",
+        grw: "自分の知恵を言語化し共有する力。他者との対話。",
+        good: ["SIDR", "SIBR"],
+        ax: {ho: 70, co: 55, de: 85, ac: 30}
+    },
+    SIBR: {
+        name: "カラスの占い師",
+        icon: "🐦‍⬛",
+        color: "#F0A500",
+        gradient: "linear-gradient(135deg, #F0A500 0%, #d48600 100%)",
+        sub: "生存本能・直感・多くを体験・エネルギー放出",
+        desc: "広い直感で未来を読み解く。多くの象徴と物語から真実を感知。社会の動きを直感的に読み取り、他者に知恵をもたらす。",
+        inst: "生存本能で様々な情報を集め、直感で意味を読み取る。社会への貢献意識がある。",
+        jung: "外向的直感（Ne）と内向的直感（Ni）の統合。多くの情報から本質を抽出。",
+        adler: "知識の共有と他者の啓蒙を通じた貢献。",
+        tao: "荘子『蝴蝶の夢』。多くの姿の中の真実。",
+        str: ["広い視野", "直感的洞察", "知識の統合", "コミュニケーション", "予測能力"],
+        shd: "表面的な知識の蓄積。根拠のない確信。信頼性の問題。",
+        grw: "論理的な根拠の習得。専門分野の深化。",
+        good: ["SIBR", "SIBCR"],
+        ax: {ho: 65, co: 50, de: 50, ac: 75}
+    },
+    SIBCR: {
+        name: "ハリネズミの薬草師",
+        icon: "🦔",
+        color: "#6B2D5B",
+        gradient: "linear-gradient(135deg, #6B2D5B 0%, #5a2450 100%)",
+        sub: "生存本能・直感・多くを体験・エネルギー蓄積",
+        desc: "直感的に安全を確保する知恵者。危険から身を守る知識を広く蓄え、必要な時に活用。自分と仲間の生存を守る。",
+        inst: "生存本能が強く、防衛的。直感で危険を察知し対策を蓄える。",
+        jung: "直感と感覚の統合。潜在的な危険を感知し、具体的な対策を講じる。",
+        adler: "安全の確保を通じた共同体への貢献。",
+        tao: "『道徳経』『荘子』。『柔弱』と『堅強』の使い分け。",
+        str: ["安全管理", "直感的判断", "防衛能力", "知識の活用", "共同体への配慮"],
+        shd: "過度な不安。防衛的になりすぎる。新しい環境への拒否。",
+        grw: "信頼感の育成。冒険への開放性。",
+        good: ["SIBR", "SIDR"],
+        ax: {ho: 60, co: 70, de: 55, ac: 40}
+    },
+    CODR: {
+        name: "ゴリラの体育教師",
+        icon: "🦍",
+        color: "#0B6E4F",
+        gradient: "linear-gradient(135deg, #0B6E4F 0%, #084a38 100%)",
+        sub: "社会本能・身体感覚・一つを極める・エネルギー放出",
+        desc: "身体を使って仲間と絆を深める。集団のリーダーとして、身体的活動を通じて人々を統率。",
+        inst: "社会本能が強く、グループ内での力と統率を求める。身体的な表現と接触を重視。",
+        jung: "感覚機能（Se）と外向的感情の統合。現在の仲間との繋がりを重視。",
+        adler: "グループ内での優越性追求。有用型のリーダー。",
+        tao: "『道徳経』『荘子』。自然な力の発揮。",
+        str: ["統率力", "身体的力", "仲間意識", "行動力", "決断力"],
+        shd: "粗暴さと感情的配慮の欠落。個人の声を無視しやすい。",
+        grw: "感情的配慮。多様な意見への尊重。",
+        good: ["CODR", "CODI"],
+        ax: {ho: 40, co: 80, de: 85, ac: 85}
+    },
+    CODI: {
+        name: "ペンギンの料理長",
+        icon: "🐧",
+        color: "#F0A500",
+        gradient: "linear-gradient(135deg, #F0A500 0%, #d48600 100%)",
+        sub: "社会本能・身体感覚・一つを極める・エネルギー蓄積",
+        desc: "仲間のために技を磨き続ける。集団への貢献を通じて完成度を目指す。一つのスキルを極めることで仲間に喜びを与える。",
+        inst: "社会本能で集団への貢献を優先。身体的スキルの完成を通じた貢献。",
+        jung: "感覚と内向的感情の統合。実践的で思慮深い。",
+        adler: "共同体への献身。完璧性への追求が貢献の形。",
+        tao: "『道徳経』『荘子』。技の完成が道の表現。",
+        str: ["高い技術力", "献身的精神", "完成度", "信頼性", "地道な努力"],
+        shd: "自己犠牲への陥落。自分のニーズの見失い。完璧性への過度な執着。",
+        grw: "自己ケアの重要性。個人の価値の認識。",
+        good: ["CODR", "COBR"],
+        ax: {ho: 35, co: 85, de: 85, ac: 40}
+    },
+    COBR: {
+        name: "イルカのダンスインストラクター",
+        icon: "🐬",
+        color: "#6B2D5B",
+        gradient: "linear-gradient(135deg, #6B2D5B 0%, #5a2450 100%)",
+        sub: "社会本能・身体感覚・多くを体験・エネルギー放出",
+        desc: "身体で人とつながる社交家。様々な人との接触を通じて喜びを広める。楽しさの中での繋がりを創造。",
+        inst: "社会本能が強く、多くの人との繋がりを求める。楽しさと喜びが動機。",
+        jung: "外向的感覚（Se）と外向的感情の統合。今この瞬間の楽しさを共有。",
+        adler: "社会との接続を通じた自己実現。楽しさの共有が有用性。",
+        tao: "『荘子』『逍遥遊』。自由と楽しさの中での調和。",
+        str: ["社交性", "身体的魅力", "楽しさの発信", "適応力", "チームワーク"],
+        shd: "浮薄さと信頼性の欠落。深い関係性の欠如。責任の回避。",
+        grw: "深い関係性の構築。責任感の育成。",
+        good: ["COBR", "COCR"],
+        ax: {ho: 35, co: 75, de: 50, ac: 80}
+    },
+    COCR: {
+        name: "ミツバチの農園長",
+        icon: "🐝",
+        color: "#0B6E4F",
+        gradient: "linear-gradient(135deg, #0B6E4F 0%, #084a38 100%)",
+        sub: "社会本能・身体感覚・多くを体験・エネルギー蓄積",
+        desc: "社会のために実務力を蓄える。集団への実用的な貢献を重視。多くの役割を器用にこなし、社会の安定に寄与。",
+        inst: "社会本能で公的な役割を重視。実用性と効率性による貢献。",
+        jung: "感覚機能（Se/Si）が強く、実務的で効率的。",
+        adler: "社会的責任の遂行。有用型の典型。",
+        tao: "『道徳経』『荘子』。無為自然の中での社会的役割。",
+        str: ["実務能力", "効率性", "多角的スキル", "安定志向", "社会への貢献"],
+        shd: "個人性の喪失。自分のニーズの無視。管理的になりすぎる。",
+        grw: "個人的価値観の確立。柔軟性の育成。",
+        good: ["COBR", "CODR"],
+        ax: {ho: 30, co: 80, de: 60, ac: 60}
+    },
+    CODIR: {
+        name: "ライオンのカリスマ指導者",
+        icon: "🦁",
+        color: "#F0A500",
+        gradient: "linear-gradient(135deg, #F0A500 0%, #d48600 100%)",
+        sub: "社会本能・直感・一つを極める・エネルギー放出",
+        desc: "直感で人の心を掴むリーダー。大きなビジョンで多くの人を巻き込み、社会的影響力を行使。",
+        inst: "社会本能が強く、社会的地位と影響力を求める。カリスマ性。",
+        jung: "外向的直観（Ne）と外向的感情の統合。新しい可能性を人々に示す。",
+        adler: "優越性の追求と社会的貢献の融合。",
+        tao: "『道徳経』『荘子』。『為さずして為す』指導。",
+        str: ["カリスマ性", "ビジョンの提示", "人を惹きつける力", "決断力", "社会的影響力"],
+        shd: "傲慢さと他者への支配欲。感情的配慮の欠落。",
+        grw: "謙虚さの育成。他者の多様性への尊重。",
+        good: ["CODIR", "COCIR"],
+        ax: {ho: 40, co: 85, de: 85, ac: 85}
+    },
+    CODCR: {
+        name: "フクロウの僧侶",
+        icon: "🦉",
+        color: "#6B2D5B",
+        gradient: "linear-gradient(135deg, #6B2D5B 0%, #5a2450 100%)",
+        sub: "社会本能・直感・一つを極める・エネルギー蓄積",
+        desc: "深い直感で人の苦しみを受け止める。精神的な深さを通じて多くの人を導く。瞑想的だが社会への貢献志向。",
+        inst: "社会本能だが直感的。精神的な深さを通じた社会貢献。",
+        jung: "内向的直感（Ni）と外向的感情の統合。本質的な苦しみを理解。",
+        adler: "共同体への精神的な貢献。",
+        tao: "『道徳経』『荘子』。無為の中での教え。",
+        str: ["精神的深さ", "共感能力", "教える力", "忍耐力", "内的権威"],
+        shd: "現実的課題への対応弱さ。自分のニーズの無視。",
+        grw: "現実的スキルの習得。自己ケア。",
+        good: ["CODIR", "COBCR"],
+        ax: {ho: 35, co: 80, de: 85, ac: 40}
+    },
+    COBIR: {
+        name: "オウムのラジオパーソナリティ",
+        icon: "🦜",
+        color: "#0B6E4F",
+        gradient: "linear-gradient(135deg, #0B6E4F 0%, #084a38 100%)",
+        sub: "社会本能・直感・多くを体験・エネルギー放出",
+        desc: "社会の空気を読み発信する。多くの情報と直感を組み合わせ、社会への影響を最大化。時代の波を読むメッセンジャー。",
+        inst: "社会本能で多くの人への影響力を求める。直感的で表現志向。",
+        jung: "外向的直感（Ne）が主機能。可能性と多くの視点。",
+        adler: "社会的表現と影響力を通じた自己実現。",
+        tao: "『荘子』『逍遥遊』。自由な表現。",
+        str: ["表現力", "社会感応性", "多角的視点", "コミュニケーション", "影響力"],
+        shd: "表面的な知識。根拠のない発信。信頼性の欠落。",
+        grw: "論理的思考の習得。専門性の深化。",
+        good: ["COBIR", "COBCR"],
+        ax: {ho: 30, co: 75, de: 55, ac: 80}
+    },
+    COBCR: {
+        name: "ネコの茶道家",
+        icon: "🐈",
+        color: "#F0A500",
+        gradient: "linear-gradient(135deg, #F0A500 0%, #d48600 100%)",
+        sub: "社会本能・直感・多くを体験・エネルギー蓄積",
+        desc: "静かに場の調和を整える達人。社会の一員として微妙なバランスを保ち、多くの人の間を優雅に行き来する。",
+        inst: "社会本能だが直感的で静か。調和と美への感応性。",
+        jung: "内向的直感（Ni）と外向的感情の統合。場の本質を感知。",
+        adler: "社会的調和を通じた貢献。",
+        tao: "『道徳経』『荘子』。『無為而治』『得意忘言』。",
+        str: ["調和感応性", "美的感覚", "多様性への対応", "優雅さ", "精妙さ"],
+        shd: "主張の弱さ。決断の不確実性。受動性。",
+        grw: "自己主張の育成。決断力の強化。",
+        good: ["COBIR", "CODIR"],
+        ax: {ho: 30, co: 75, de: 60, ac: 50}
+    }
+};
+
+const QUESTIONS = [
+    // 幼稚園 (Kindergarten) - 2 scenario + 1 Likert
+    {
+        type: "scenario",
+        era: "k",
+        en: "幼稚園",
+        ei: "🌱",
+        q: "怖いものに出会った時の本能的な行動は？",
+        opts: [
+            {a: "その場で対応して、自分を守る", ax: {ho: 1, co: 0, de: 1, ac: 1}},
+            {a: "友達に助けを求める", ax: {ho: 0, co: 1, de: 0, ac: 1}},
+            {a: "注意深く見守る", ax: {ho: 1, co: 0, de: 0, ac: 0}},
+            {a: "内なる直感で危険を察知する", ax: {ho: 1, co: 0, de: 0, ac: 0}}
+        ]
+    },
+    {
+        type: "scenario",
+        era: "k",
+        en: "幼稚園",
+        ei: "🌱",
+        q: "新しい場所に行った時、本能的に？",
+        opts: [
+            {a: "即座に探索し、次々と新しい発見を求める", ax: {ho: 1, co: 0, de: 0, ac: 1}},
+            {a: "グループの中で安心できる居場所を見つける", ax: {ho: 0, co: 1, de: 0, ac: 0}},
+            {a: "一つの興味深い場所に集中する", ax: {ho: 1, co: 0, de: 1, ac: 0}},
+            {a: "周りの雰囲気をそっと観察する", ax: {ho: 0, co: 0, de: 0, ac: 0}}
+        ]
+    },
+    {
+        type: "likert",
+        era: "k",
+        en: "幼稚園",
+        ei: "🌱",
+        q: "周りの子の気持ちを察して、行動することが多かった",
+        labels: ["全く思わない", "思わない", "どちらでもない", "思う", "とても思う"],
+        ax_vals: [{ho: -1, co: 1, de: 0, ac: 0}, {ho: -0.5, co: 0.5, de: 0, ac: 0}, {ho: 0, co: 0, de: 0, ac: 0}, {ho: 0.5, co: -0.5, de: 0, ac: 0}, {ho: 1, co: -1, de: 0, ac: 0}]
+    },
+    // 小学校 (Elementary School) - 2 scenario + 1 Likert
+    {
+        type: "scenario",
+        era: "e",
+        en: "小学校",
+        ei: "🌿",
+        q: "運動会で一番燃えた瞬間は？",
+        opts: [
+            {a: "自分が得意なことで活躍できた時", ax: {ho: 1, co: 0, de: 1, ac: 1}},
+            {a: "みんなで力を合わせて成功した時", ax: {ho: 0, co: 1, de: 1, ac: 1}},
+            {a: "新しい挑戦に成功した時", ax: {ho: 1, co: 0, de: 0, ac: 1}},
+            {a: "静かにだが確実に貢献できた時", ax: {ho: 0, co: 1, de: 1, ac: 0}}
+        ]
+    },
+    {
+        type: "scenario",
+        era: "e",
+        en: "小学校",
+        ei: "🌿",
+        q: "友達とのケンカで本能的な行動は？",
+        opts: [
+            {a: "すぐに話し合って解決する", ax: {ho: 0, co: 1, de: 0, ac: 1}},
+            {a: "一人で冷静に考え、相手を理解する", ax: {ho: 1, co: 0, de: 1, ac: 0}},
+            {a: "興奮して対抗する", ax: {ho: 1, co: 0, de: 0, ac: 1}},
+            {a: "時間をかけて、静かに関係を修復する", ax: {ho: 0, co: 1, de: 1, ac: 0}}
+        ]
+    },
+    {
+        type: "likert",
+        era: "e",
+        en: "小学校",
+        ei: "🌿",
+        q: "グループ活動では、他者を励ましたり気遣ったりすることが自然だった",
+        labels: ["全く思わない", "思わない", "どちらでもない", "思う", "とても思う"],
+        ax_vals: [{ho: -1, co: 1, de: 0, ac: 0}, {ho: -0.5, co: 0.5, de: 0, ac: 0}, {ho: 0, co: 0, de: 0, ac: 0}, {ho: 0.5, co: -0.5, de: 0, ac: 0}, {ho: 1, co: -1, de: 0, ac: 0}]
+    },
+    // 中学校 (Junior High) - 2 scenario + 1 Likert
+    {
+        type: "scenario",
+        era: "j",
+        en: "中学校",
+        ei: "🌳",
+        q: "直感的に「これだ」と思った経験で、あなたはどうする？",
+        opts: [
+            {a: "すぐに実行に移す", ax: {ho: 1, co: 0, de: 0, ac: 1}},
+            {a: "みんなに相談して進める", ax: {ho: 0, co: 1, de: 0, ac: 1}},
+            {a: "時間をかけてそれを極める", ax: {ho: 1, co: 0, de: 1, ac: 0}},
+            {a: "静かに考え続ける", ax: {ho: 0, co: 0, de: 1, ac: 0}}
+        ]
+    },
+    {
+        type: "scenario",
+        era: "j",
+        en: "中学校",
+        ei: "🌳",
+        q: "誘い断ったり、自分の気持ちを言う時は？",
+        opts: [
+            {a: "はっきり自分の意見を言う", ax: {ho: 1, co: -1, de: 1, ac: 1}},
+            {a: "相手の気持ちを大事にしながら調整する", ax: {ho: 0, co: 1, de: 0, ac: 0}},
+            {a: "自分の感覚に従う", ax: {ho: 1, co: 0, de: 0, ac: 1}},
+            {a: "時間をかけて考えて、丁寧に伝える", ax: {ho: 0, co: 1, de: 1, ac: 0}}
+        ]
+    },
+    {
+        type: "likert",
+        era: "j",
+        en: "中学校",
+        ei: "🌳",
+        q: "複雑な人間関係を読み取り、調整するのが得意だと思う",
+        labels: ["全く思わない", "思わない", "どちらでもない", "思う", "とても思う"],
+        ax_vals: [{ho: -1, co: 1, de: 0, ac: 0}, {ho: -0.5, co: 0.5, de: 0, ac: 0}, {ho: 0, co: 0, de: 0, ac: 0}, {ho: 0.5, co: -0.5, de: 0, ac: 0}, {ho: 1, co: -1, de: 0, ac: 0}]
+    },
+    // 高校 (High School) - 2 scenario + 1 Likert
+    {
+        type: "scenario",
+        era: "h",
+        en: "高校",
+        ei: "🌲",
+        q: "何時間でも没頭できることは？",
+        opts: [
+            {a: "身体的な活動や実践的な作業", ax: {ho: 1, co: 0, de: 0, ac: 1}},
+            {a: "仲間と一緒に取り組むプロジェクト", ax: {ho: 0, co: 1, de: 0, ac: 1}},
+            {a: "一つの技能や学問を極める追求", ax: {ho: 1, co: 0, de: 1, ac: 0}},
+            {a: "思考や瞑想、創作活動", ax: {ho: 0, co: 0, de: 1, ac: 0}}
+        ]
+    },
+    {
+        type: "scenario",
+        era: "h",
+        en: "高校",
+        ei: "🌲",
+        q: "ストレスを感じた時の本能的な反応は？",
+        opts: [
+            {a: "運動や身体活動で発散する", ax: {ho: 1, co: 0, de: 0, ac: 1}},
+            {a: "友達や信頼できる人に話す", ax: {ho: 0, co: 1, de: 0, ac: 1}},
+            {a: "一人で深く考える", ax: {ho: 1, co: 0, de: 1, ac: 0}},
+            {a: "静かに心を落ち着ける", ax: {ho: 0, co: 0, de: 1, ac: 0}}
+        ]
+    },
+    {
+        type: "likert",
+        era: "h",
+        en: "高校",
+        ei: "🌲",
+        q: "将来のキャリアは、自分の情熱を貫くか、社会への貢献かで迷うことがある",
+        labels: ["全く思わない", "思わない", "どちらでもない", "思う", "とても思う"],
+        ax_vals: [{ho: 1, co: -1, de: 0, ac: 0}, {ho: 0.5, co: -0.5, de: 0, ac: 0}, {ho: 0, co: 0, de: 0, ac: 0}, {ho: -0.5, co: 0.5, de: 0, ac: 0}, {ho: -1, co: 1, de: 0, ac: 0}]
+    }
+];
+
+let currentPage = 0;
+let answers = [];
+let currentQuestion = 0;
+let currentScores = {ho: 0, co: 0, de: 0, ac: 0};
+
+function init() {
+    document.getElementById('startBtn').addEventListener('click', startQuiz);
+
+    document.querySelectorAll('.nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            goToPage(parseInt(this.dataset.page));
+        });
+    });
+}
+
+function goToPage(page) {
+    document.querySelectorAll('[id^="s"]').forEach(el => el.classList.add('hide'));
+    document.getElementById('s' + page).classList.remove('hide');
+    currentPage = page;
+
+    if(page === 1) {
+        showQuestion();
+    } else if(page === 3) {
+        showResult();
+    } else if(page === 4) {
+        showGallery();
+    }
+}
+
+function startQuiz() {
+    answers = [];
+    currentQuestion = 0;
+    currentScores = {ho: 0, co: 0, de: 0, ac: 0};
+    goToPage(1);
+}
+
+function showQuestion() {
+    if(currentQuestion >= QUESTIONS.length) {
+        goToPage(2);
+        setTimeout(() => goToPage(3), 2000);
+        return;
+    }
+
+    const q = QUESTIONS[currentQuestion];
+    const percent = (currentQuestion / QUESTIONS.length) * 100;
+    document.getElementById('pbar').style.width = percent + '%';
+    document.getElementById('qNum').textContent = currentQuestion + 1;
+    document.getElementById('quizTitle').textContent = '本能を探求する';
+    document.getElementById('eraLabel').textContent = q.en + ' ' + q.ei;
+
+    let html = '<div class="qq-text">' + q.q + '</div>';
+
+    if(q.type === 'scenario') {
+        html += '<div class="qsc">';
+        q.opts.forEach((opt, idx) => {
+            html += '<div class="opt" data-idx="' + idx + '"><span class="om"></span>' + opt.a + '</div>';
+        });
+        html += '</div>';
+    } else if(q.type === 'likert') {
+        html += '<div class="likert-row">';
+        for(let i = 0; i < 5; i++) {
+            html += '<button class="likert-btn" data-idx="' + i + '">' + (i+1) + '</button>';
+        }
+        html += '</div>';
+        html += '<div class="likert-labels">';
+        q.labels.forEach(label => html += '<span>' + label + '</span>');
+        html += '</div>';
+    }
+
+    document.getElementById('questionContainer').innerHTML = html;
+
+    if(q.type === 'scenario') {
+        document.querySelectorAll('.opt').forEach(opt => {
+            opt.addEventListener('click', function() {
+                const idx = parseInt(this.dataset.idx);
+                answers.push({q: currentQuestion, ans: idx});
+                const ax = q.opts[idx].ax;
+                currentScores.ho += ax.ho;
+                currentScores.co += ax.co;
+                currentScores.de += ax.de;
+                currentScores.ac += ax.ac;
+                currentQuestion++;
+                showQuestion();
+            });
+        });
+    } else if(q.type === 'likert') {
+        document.querySelectorAll('.likert-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const idx = parseInt(this.dataset.idx);
+                answers.push({q: currentQuestion, ans: idx});
+                const ax = q.ax_vals[idx];
+                currentScores.ho += ax.ho;
+                currentScores.co += ax.co;
+                currentScores.de += ax.de;
+                currentScores.ac += ax.ac;
+                currentQuestion++;
+                showQuestion();
+            });
+        });
+    }
+}
+
+function getTypeCode() {
+    let code = '';
+    code += currentScores.ho > 0 ? 'S' : 'C';
+    code += currentScores.co > 0 ? 'O' : 'I';
+    code += currentScores.de > 0 ? 'D' : 'B';
+    code += currentScores.ac > 0 ? 'R' : 'C';
+    return code;
+}
+
+function showResult() {
+    const typeCode = getTypeCode();
+    const type = TYPES[typeCode];
+
+    if(!type) {
+        document.getElementById('resultContent').innerHTML = '<p>申し訳ありません。タイプが見つかりませんでした。</p>';
+        return;
+    }
+
+    const ho_pct = Math.round(((currentScores.ho + 20) / 40) * 100);
+    const co_pct = Math.round(((currentScores.co + 20) / 40) * 100);
+    const de_pct = Math.round(((currentScores.de + 20) / 40) * 100);
+    const ac_pct = Math.round(((currentScores.ac + 20) / 40) * 100);
+
+    let html = '<div class="rcard">';
+    html += '<div class="rban" style="background: ' + type.gradient + '">';
+    html += '<div class="rcode">' + typeCode + '</div>';
+    html += '<div class="ricon">' + type.icon + '</div>';
+    html += '<div class="rname">' + type.name + '</div>';
+    html += '<div class="rsub">' + type.sub + '</div>';
+    html += '</div>';
+    html += '<div class="rbody">';
+    html += '<h3>あなたの本能タイプ</h3>';
+    html += '<p>' + type.desc + '</p>';
+    html += '<h3>理論的背景</h3>';
+    html += '<h4>エニアグラム本能の亜型</h4>';
+    html += '<p>' + type.inst + '</p>';
+    html += '<h4>ユング心理学</h4>';
+    html += '<p>' + type.jung + '</p>';
+    html += '<h4>アドラー心理学</h4>';
+    html += '<p>' + type.adler + '</p>';
+    html += '<h4>老荘思想</h4>';
+    html += '<p>' + type.tao + '</p>';
+    html += '<h3>本能軸の配置</h3>';
+    html += '<div class="axes">';
+    html += '<div class="ax"><div class="ax-l"><span>生存本能</span><span>社会本能</span></div><div class="ax-bar"><div class="ax-fill" style="width: ' + co_pct + '%"></div></div><div class="ax-ends"><span>生</span><span>社</span></div></div>';
+    html += '<div class="ax"><div class="ax-l"><span>身体感覚</span><span>直感</span></div><div class="ax-bar"><div class="ax-fill" style="width: ' + de_pct + '%"></div></div><div class="ax-ends"><span>体</span><span>心</span></div></div>';
+    html += '<div class="ax"><div class="ax-l"><span>深める</span><span>広げる</span></div><div class="ax-bar"><div class="ax-fill" style="width: ' + ac_pct + '%"></div></div><div class="ax-ends"><span>深</span><span>広</span></div></div>';
+    html += '<div class="ax"><div class="ax-l"><span>放出</span><span>蓄積</span></div><div class="ax-bar"><div class="ax-fill" style="width: ' + ho_pct + '%"></div></div><div class="ax-ends"><span>放</span><span>蓄</span></div></div>';
+    html += '</div>';
+    html += '<h3>強み</h3>';
+    html += '<ul>';
+    type.str.forEach(s => html += '<li>' + s + '</li>');
+    html += '</ul>';
+    html += '<h3>影（Shadow）</h3>';
+    html += '<p>' + type.shd + '</p>';
+    html += '<h3>成長の道</h3>';
+    html += '<p>' + type.grw + '</p>';
+    html += '<h3>相性の良いタイプ</h3>';
+    html += '<div class="compat"><div class="comp-g">';
+    type.good.forEach(t => {
+        const gtype = TYPES[t];
+        if(gtype) {
+            html += '<div class="comp"><div class="comp-c">' + gtype.icon + '</div><div class="comp-n">' + gtype.name.split('の')[1] || gtype.name + '</div></div>';
+        }
+    });
+    html += '</div></div>';
+    html += '<div class="acts"><button class="btn" id="retakeBtn">もう一度診断</button><button class="shr" id="galleryBtn">ギャラリーを見る</button></div>';
+    html += '</div>';
+
+    document.getElementById('resultContent').innerHTML = html;
+    document.getElementById('retakeBtn').addEventListener('click', startQuiz);
+    document.getElementById('galleryBtn').addEventListener('click', () => goToPage(4));
+
+    document.querySelector('[data-page="3"]').style.display = '';
+}
+
+function showGallery() {
+    let html = '';
+    Object.keys(TYPES).forEach(code => {
+        const t = TYPES[code];
+        html += '<div class="gc"><div class="gc-h" style="background: ' + t.gradient + '"><div class="gc-i">' + t.icon + '</div><div class="gc-n">' + t.name + '</div></div><div class="gc-b"><div class="gc-s">' + code + '</div><div class="gc-d">' + t.desc + '</div></div></div>';
+    });
+    document.getElementById('typeGallery').innerHTML = html;
+}
+
+init();
+</script>
+
+</body>
+</html>

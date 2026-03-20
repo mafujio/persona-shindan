@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="7つの性格診断 | あなたの多面的な性格を解き明かす">
+    <meta property="og:description" content="ユング心理学・老荘思想・アドラー心理学を統合した7つの性格診断。動物×職業の16タイプで診断。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="description" content="ユング心理学・老荘思想・アドラー心理学を統合した7つの性格診断。動物×職業の16タイプで診断。">
+    <meta name="twitter:card" content="summary">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>7つの診断 - あなたの多面的パーソナリティを科学で解き明かす</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'ヒラギノ角ゴ', 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* SECTION: Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #2d3561 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+            top: -50%;
+            left: -50%;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .emoji-cluster {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5rem;
+            animation: float 3s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .emoji-cluster span {
+            display: inline-block;
+            animation: bounce 0.6s ease-in-out infinite;
+        }
+
+        .emoji-cluster span:nth-child(1) { animation-delay: 0s; }
+        .emoji-cluster span:nth-child(2) { animation-delay: 0.1s; }
+        .emoji-cluster span:nth-child(3) { animation-delay: 0.2s; }
+        .emoji-cluster span:nth-child(4) { animation-delay: 0.3s; }
+        .emoji-cluster span:nth-child(5) { animation-delay: 0.4s; }
+        .emoji-cluster span:nth-child(6) { animation-delay: 0.5s; }
+        .emoji-cluster span:nth-child(7) { animation-delay: 0.6s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #faf8f5;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #d4c5b9;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(232, 168, 124, 0.3);
+            margin-bottom: 3rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(232, 168, 124, 0.4);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #faf8f5;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background: rgba(232, 168, 124, 0.15);
+            border: 1px solid rgba(232, 168, 124, 0.3);
+            color: #e8a87c;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SECTION: Concept */
+        .concept {
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f1eb 100%);
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: #1a1a2e;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .concept-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid #e8a87c;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .concept-card .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .concept-card h3 {
+            font-size: 1.3rem;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .concept-card p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* SECTION: Diagnosis Grid */
+        .diagnosis-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 5rem 2rem;
+        }
+
+        .diagnosis-section .section-title {
+            color: #faf8f5;
+            margin-bottom: 3rem;
+        }
+
+        .diagnosis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .diagnosis-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .diagnosis-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 45px rgba(232, 168, 124, 0.25);
+        }
+
+        .diagnosis-card-header {
+            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            padding: 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .diagnosis-card-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .diagnosis-card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .diagnosis-card-body {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .diagnosis-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .diagnosis-theory {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem;
+            background: #f5f1eb;
+            border-left: 3px solid #e8a87c;
+            border-radius: 5px;
+        }
+
+        .diagnosis-button {
+            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+            margin-top: auto;
+            margin-bottom: 1rem;
+        }
+
+        .diagnosis-button:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(232, 168, 124, 0.4);
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-incomplete {
+            background: #f0f0f0;
+            color: #999;
+        }
+
+        .status-complete {
+            background: #d4f1d4;
+            color: #2d8a2d;
+        }
+
+        .new-badge {
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            background: #e8a87c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(232, 168, 124, 0.3);
+        }
+
+        /* SECTION: Flow */
+        .flow-section {
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f1eb 100%);
+            padding: 5rem 2rem;
+        }
+
+        .flow-section .section-title {
+            color: #1a1a2e;
+        }
+
+        .flow-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .flow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .flow-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .flow-step-number {
+            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 0 auto 1rem;
+        }
+
+        .flow-step h4 {
+            color: #1a1a2e;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .flow-step p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* SECTION: Psychology */
+        .psychology-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 5rem 2rem;
+        }
+
+        .psychology-section .section-title {
+            color: #faf8f5;
+        }
+
+        .psychology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .psychology-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .psychology-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(232, 168, 124, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .psychology-card h4 {
+            color: #e8a87c;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .psychology-card p {
+            color: #d4c5b9;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* SECTION: Footer */
+        .footer {
+            background: #0f1419;
+            color: #faf8f5;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-cta {
+            background: linear-gradient(135deg, #e8a87c 0%, #d4995e 100%);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(232, 168, 124, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .footer-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(232, 168, 124, 0.4);
+        }
+
+        .progress-footer {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .progress-footer p {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e8a87c 0%, #d4995e 100%);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .footer-credits {
+            color: #999;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Floating Progress Indicator */
+        .floating-progress {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .floating-progress:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating-progress-circle {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: conic-gradient(#e8a87c 0deg, #e8a87c var(--progress-deg), #f0f0f0 var(--progress-deg));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-progress-number {
+            font-weight: 700;
+            color: #1a1a2e;
+            font-size: 1.4rem;
+            z-index: 1;
+        }
+
+        /* Scroll Reveal Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .emoji-cluster {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .diagnosis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                gap: 1rem;
+            }
+
+            .stat-item {
+                font-size: 0.85rem;
+                padding: 0.6rem 1rem;
+            }
+
+            .floating-progress {
+                bottom: 1rem;
+                right: 1rem;
+                width: 70px;
+                height: 70px;
+            }
+
+            .floating-progress-circle {
+                width: 60px;
+                height: 60px;
+            }
+
+            .floating-progress-number {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 1rem;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .emoji-cluster {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .concept {
+                padding: 3rem 1rem;
+            }
+
+            .diagnosis-section {
+                padding: 3rem 1rem;
+            }
+
+            .flow-section {
+                padding: 3rem 1rem;
+            }
+
+            .psychology-section {
+                padding: 3rem 1rem;
+            }
+
+            .footer {
+                padding: 2rem 1rem;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .floating-progress {
+                bottom: 1rem;
+                right: 1rem;
+                width: 65px;
+                height: 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="emoji-cluster">
+                <span>🧠</span>
+                <span>💖</span>
+                <span>🎭</span>
+                <span>🔥</span>
+                <span>🎯</span>
+                <span>🧬</span>
+                <span>🤝</span>
+            </div>
+            <h1>あなたの7つの顔を、科学で解き明かす</h1>
+            <p class="subtitle">ユング心理学 × アドラー心理学 × 老荘思想が導く、多面的パーソナリティ診断</p>
+            <button class="cta-button" data-scroll="diagnosis">診断をはじめる</button>
+            <div class="stats-bar">
+                <div class="stat-item">16タイプ × 7診断 = あなただけのプロフィール</div>
+                <div class="stat-item">
+                    <span class="badge">所要時間: 各診断 約3-5分 | 全12問</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEPT SECTION -->
+    <section class="concept">
+        <h2 class="section-title scroll-reveal">なぜ7つの診断が必要なのか？</h2>
+        <div class="concept-grid">
+            <div class="concept-card scroll-reveal">
+                <span class="emoji">🧩</span>
+                <h3>人は一面では語れない</h3>
+                <p>私たちは複数の顔を持っています。家族の中での自分、職場での自分、友人の前での自分 ─ 状況や関係によって表現される側面は変わります。多面的なパーソナリティを理解することは、自己認識の深化に繋がります。</p>
+            </div>
+            <div class="concept-card scroll-reveal">
+                <span class="emoji">🔬</span>
+                <h3>3つの心理学理論の融合</h3>
+                <p>ユング心理学の認知機能、アドラー心理学の共同体感覚、そして老荘思想の自然さ ─ 異なる理論的背景を組み合わせることで、より立体的で深い人格分析が実現します。</p>
+            </div>
+            <div class="concept-card scroll-reveal">
+                <span class="emoji">🎯</span>
+                <h3>4軸 × 2極 = 16タイプ</h3>
+                <p>各診断で得られた軸と極を組み合わせることで、16の独特なパーソナリティタイプが生成されます。あなた自身の複合的な特性が、統合プロフィールとして可視化されます。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAGNOSIS SECTION -->
+    <section class="diagnosis-section" id="diagnosis">
+        <h2 class="section-title scroll-reveal">7つの診断</h2>
+        <div class="diagnosis-grid">
+            <!-- 1. 成長記憶性格診断 -->
+            <div class="diagnosis-card scroll-reveal">
+                <div class="diagnosis-card-header">
+                    <div class="diagnosis-card-emoji">🎒</div>
+                    <div class="diagnosis-card-title">成長記憶性格診断</div>
+                </div>
+                <div class="diagnosis-card-body">
+                    <p class="diagnosis-description">幼少期〜青年期の経験が形作った基本的思考パターンを測定します。</p>
+                    <div class="diagnosis-theory">ユング心理学 | 認知機能 × 心理的タイプ論</div>
+                    <button class="diagnosis-button">診断する</button>
+                    <span class="status-indicator status-incomplete">未完了</span>
+                </div>
+            </div>
+
+            <!-- 2. 親子関係性格診断 -->
+            <div class="diagnosis-card scroll-reveal">
+                <div class="diagnosis-card-header">
+                    <div class="diagnosis-card-emoji">👨‍👩‍👧</div>
+                    <div class="diagnosis-card-title">親子関係性格診断</div>
+                </div>
+                <div class="diagnosis-card-body">
+                    <p class="diagnosis-description">親との関係で培われた無意識の反応パターンを分析します。</p>
+                    <div class="diagnosis-theory">ボウルビィ愛着理論 | 安全基地と内的作業モデル</div>
+                    <button class="diagnosis-button">診断する</button>
+                    <span class="status-indicator status-incomplete">未完了</span>
+                </div>
+            </div>
+
+            <!-- 3. 友達関係性格診断 -->
+            <div class="diagnosis-card scroll-reveal">
+                <div class="diagnosis-card-header">
+                    <div class="diagnosis-card-emoji">🤝</div>
+                    <div class="diagnosis-card-title">友達関係性格診断</div>
+                </div>
+                <div class="diagnosis-card-body">
+                    <p class="diagnosis-description">友人関係における自分の役割と行動パターンを明らかにします。</p>
+                    <div class="diagnosis-theory">サリヴァン対人関係論 | 人間関係のダイナミクス</div>
+                    <button class="diagnosis-button">診断する</button>
+                    <span class="status-indicator status-incomplete">未完了</span>
+                </div>
+            </div>
+
+            <!-- 4. 好きなこと性格診断 -->
+            <div class="diagnosis-card scroll-reveal">
+                <div class="diagnosis-card-header">
+                    <div class="diagnosis-card-emoji">🔥</div>
+                    <div class="diagnosis-card-title">好きなこと性格診断</div>
+                </div>
+                <div class="diagnosis-card-body">
+                    <p class="diagnosis-description">情熱を注ぐ領域と本来的な興味・才能を探索します。</p>
+                    <div class="diagnosis-theory">チクセントミハイ フロー理論 | 最適体験と没頭状態</div>
+                    <button class="diagnosis-button">診断する</button>
+                    <span class="status-indicator status-incomplete">未完了</span>
+                </div>
+            </div>
+
+            <!-- 5. 譲れないこと性格診断 -->
+            <div class="diagnosis-card scroll-reveal">
+                <div class="diagnosis-card-header">
+                    <div class="diagnosis-card-emoji">🎯</div>
+                    <div class="diagnosis-card-title">譲れないこと性格診断</div>
+                </div>
+                <div class="diagnosis-card-body">
+                    <p class="diagnosis-description">核となる価値観と守りたい原則を特定します。</p>
+                    <div class="diagnosis-theory">シュワルツ価値理論 | 普遍的価値体系</div>
+                    <button class="diagnosis-button">診断する</button>
+                    <span class="status-indicator status-incomplete">未完了</span>
+                </div>
+            </div>
+
+            <!-- 6. 本能タイプ診断 -->
+            <div class="diagnosis-card scroll-reveal">
+                <div class="diagnosis-card-header">
+                    <div class="diagnosis-card-emoji">🧬</div>
+                    <div class="diagnosis-card-title">本能タイプ診断</div>
+                </div>
+                <div class="diagnosis-card-body">
+                    <p class="diagnosis-description">根本的な思考様式と無意識の反応傾向を解き明かします。</p>
+                    <div class="diagnosis-theory">エニアグラム | 9つの基本タイプと本能の亜型</div>
+                    <button class="diagnosis-button">診断する</button>
+                    <span class="status-indicator status-incomplete">未完了</span>
+                </div>
+            </div>
+
+            <!-- 7. 好きなもの深掘り診断 -->
+            <div class="diagnosis-card scroll-reveal">
+                <div class="new-badge">NEW</div>
+                <div class="diagnosis-card-header">
+                    <div class="diagnosis-card-emoji">💖</div>
+                    <div class="diagnosis-card-title">好きなもの深掘り診断</div>
+                </div>
+                <div class="diagnosis-card-body">
+                    <p class="diagnosis-description">本質的に好ましいと感じるものの源泉を発見します。</p>
+                    <div class="diagnosis-theory">自己決定理論 | 内発的動機づけと自律性</div>
+                    <button class="diagnosis-button">診断する</button>
+                    <span class="status-indicator status-incomplete">未完了</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOW SECTION -->
+    <section class="flow-section">
+        <h2 class="section-title scroll-reveal">診断の流れ</h2>
+        <div class="flow-container">
+            <div class="flow-steps">
+                <div class="flow-step scroll-reveal">
+                    <div class="flow-step-number">1</div>
+                    <h4>7つの診断を受ける</h4>
+                    <p>各12問・約3-5分。自分のペースで進められます。</p>
+                </div>
+                <div class="flow-step scroll-reveal">
+                    <div class="flow-step-number">2</div>
+                    <h4>結果タイプを確認する</h4>
+                    <p>16タイプから判定される、あなたのタイプが表示されます。</p>
+                </div>
+                <div class="flow-step scroll-reveal">
+                    <div class="flow-step-number">3</div>
+                    <h4>統合プロフィールを作成</h4>
+                    <p>7つの診断結果が統合されたあなたのプロフィールが完成。</p>
+                </div>
+                <div class="flow-step scroll-reveal">
+                    <div class="flow-step-number">4</div>
+                    <h4>友達に招待コードを送る</h4>
+                    <p>LINE共有 × 招待制で、あなたのコミュニティを構築。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PSYCHOLOGY SECTION -->
+    <section class="psychology-section">
+        <h2 class="section-title scroll-reveal">理論的背景</h2>
+        <div class="psychology-grid">
+            <div class="psychology-card scroll-reveal">
+                <h4>ユング心理学</h4>
+                <p>認知機能と心理的タイプ論に基づき、個人の基本的な思考パターンと対外的な行動様式を分析します。</p>
+            </div>
+            <div class="psychology-card scroll-reveal">
+                <h4>アドラー心理学</h4>
+                <p>共同体感覚、課題の分離、ライフスタイルの概念を通じて、対人関係と人生の意味を探索します。</p>
+            </div>
+            <div class="psychology-card scroll-reveal">
+                <h4>老荘思想</h4>
+                <p>無為自然と道の思想から、本来の自分らしさと調和的な生き方の原理を学びます。</p>
+            </div>
+            <div class="psychology-card scroll-reveal">
+                <h4>ボウルビィ愛着理論</h4>
+                <p>安全基地と内的作業モデルの概念を通じて、親子関係が作る心的基盤を理解します。</p>
+            </div>
+            <div class="psychology-card scroll-reveal">
+                <h4>チクセントミハイ フロー理論</h4>
+                <p>最適体験と没頭状態を定義し、自分の情熱と才能が活躍する領域を明らかにします。</p>
+            </div>
+            <div class="psychology-card scroll-reveal">
+                <h4>シュワルツ価値理論</h4>
+                <p>人類普遍の価値体系を示し、個人の核となる価値観と譲れない原則を特定します。</p>
+            </div>
+            <div class="psychology-card scroll-reveal">
+                <h4>エニアグラム</h4>
+                <p>9つの基本タイプと本能の3つの亜型を通じて、根本的な思考様式を解き明かします。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <button class="footer-cta" data-navigate="profile.html">統合プロフィールを作成する</button>
+            <div class="progress-footer">
+                <p>診断進捗: <span id="completion-count">0</span>/7 完了</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+            <div class="footer-credits">
+                <p>&copy; 2024 7つの診断 | あなたの多面的パーソナリティを科学で解き明かす</p>
+                <p>Powered by Jung × Adler × Laozi Psychology Framework</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING PROGRESS INDICATOR -->
+    <div class="floating-progress" id="floating-progress" data-navigate="profile.html">
+        <div class="floating-progress-circle">
+            <span class="floating-progress-number" id="progress-number">0/7</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeScrollReveal();
+            initializeProgressTracking();
+            initializeEventListeners();
+            updateProgressDisplay();
+        });
+
+        // Scroll Reveal Animation
+        function initializeScrollReveal() {
+            const revealElements = document.querySelectorAll('.scroll-reveal');
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(function(element) {
+                observer.observe(element);
+            });
+        }
+
+        // Progress Tracking
+        function initializeProgressTracking() {
+            const diagnoses = [
+                'diagnosis',
+                'parent-child',
+                'friendship',
+                'passion',
+                'values',
+                'instinct',
+                'deep-likes'
+            ];
+
+            diagnoses.forEach(function(diagnosis) {
+                const storageKey = 'diagnosis_' + diagnosis + '_completed';
+                const cards = document.querySelectorAll('[data-diagnosis="' + diagnosis + '"]');
+
+                if (localStorage.getItem(storageKey) === 'true') {
+                    cards.forEach(function(card) {
+                        const statusIndicator = card.querySelector('.status-indicator');
+                        if (statusIndicator) {
+                            statusIndicator.classList.remove('status-incomplete');
+                            statusIndicator.classList.add('status-complete');
+                            statusIndicator.textContent = '完了';
+                        }
+                    });
+                }
+            });
+        }
+
+        // Event Listeners
+        function initializeEventListeners() {
+            // CTA Buttons - Scroll to diagnosis
+            const scrollButtons = document.querySelectorAll('[data-scroll]');
+            scrollButtons.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    const targetId = button.getAttribute('data-scroll');
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Navigation Buttons
+            const navButtons = document.querySelectorAll('[data-navigate]');
+            navButtons.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    const targetFile = button.getAttribute('data-navigate');
+                    window.location.href = targetFile;
+                });
+            });
+
+            // Diagnosis Buttons
+            const diagnosisButtons = document.querySelectorAll('.diagnosis-button');
+            diagnosisButtons.forEach(function(button, index) {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const diagnoses = [
+                        'diagnosis.html',
+                        'parent-child.html',
+                        'friendship.html',
+                        'passion.html',
+                        'values.html',
+                        'instinct.html',
+                        'deep-likes.html'
+                    ];
+
+                    if (index < diagnoses.length) {
+                        window.location.href = diagnoses[index];
+                    }
+                });
+            });
+
+            // Floating Progress - Click to profile
+            const floatingProgress = document.getElementById('floating-progress');
+            if (floatingProgress) {
+                floatingProgress.addEventListener('click', function() {
+                    const targetFile = floatingProgress.getAttribute('data-navigate');
+                    if (targetFile) {
+                        window.location.href = targetFile;
+                    }
+                });
+            }
+        }
+
+        // Update Progress Display
+        function updateProgressDisplay() {
+            const diagnoses = [
+                'diagnosis',
+                'parent-child',
+                'friendship',
+                'passion',
+                'values',
+                'instinct',
+                'deep-likes'
+            ];
+
+            let completedCount = 0;
+            diagnoses.forEach(function(diagnosis) {
+                const storageKey = 'diagnosis_' + diagnosis + '_completed';
+                if (localStorage.getItem(storageKey) === 'true') {
+                    completedCount++;
+                }
+            });
+
+            const totalDiagnoses = diagnoses.length;
+            const progressPercentage = (completedCount / totalDiagnoses) * 100;
+
+            const completionCount = document.getElementById('completion-count');
+            if (completionCount) {
+                completionCount.textContent = completedCount;
+            }
+
+            const progressFill = document.getElementById('progress-fill');
+            if (progressFill) {
+                progressFill.style.width = progressPercentage + '%';
+            }
+
+            const progressNumber = document.getElementById('progress-number');
+            if (progressNumber) {
+                progressNumber.textContent = completedCount + '/' + totalDiagnoses;
+            }
+
+            const floatingProgress = document.getElementById('floating-progress');
+            if (floatingProgress) {
+                const progressDeg = (completedCount / totalDiagnoses) * 360;
+                floatingProgress.style.setProperty('--progress-deg', progressDeg + 'deg');
+            }
+        }
+
+        // Listen for storage changes (for progress updates from other pages)
+        window.addEventListener('storage', function() {
+            updateProgressDisplay();
+            initializeProgressTracking();
+        });
+    </script>
+</body>
+</html>

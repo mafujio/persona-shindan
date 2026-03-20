@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="親子関係性格診断">
+    <meta property="og:description" content="愛着理論に基づく親子関係16タイプ診断。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="description" content="愛着理論に基づく親子関係16タイプ診断。">
+    <meta name="twitter:card" content="summary">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>親子関係性格診断 v2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'ヒラギノ角ゴ Pro', 'メイリオ', sans-serif;
+            background: #faf8f5;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        .show {
+            display: block !important;
+        }
+
+        /* ===== S0: HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .hero-sym {
+            font-size: 72px;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+            letter-spacing: 8px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin: 20px 0;
+            color: #2c3e50;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .hero-tag {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .hero-meta {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            max-width: 700px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .hero-meta h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #8B4513;
+            font-weight: 700;
+        }
+
+        .hero-meta ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .hero-meta li {
+            margin: 15px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .hero-meta strong {
+            color: #8B4513;
+            font-weight: 600;
+        }
+
+        .hero-cta {
+            padding: 16px 48px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.3);
+        }
+
+        .hero-cta:active {
+            transform: translateY(0);
+        }
+
+        /* ===== S1: QUIZ ===== */
+        .quiz {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px;
+        }
+
+        .quiz-w {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-top {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-top h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .era {
+            display: inline-block;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .quiz-n {
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .pbar {
+            width: 100%;
+            height: 6px;
+            background: #ecf0f1;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .pfill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B4513 0%, #2E86AB 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .qq {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .qq-text {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* Scenario questions (4-choice) */
+        .qsc {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .opt {
+            padding: 16px;
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+        }
+
+        .opt:hover {
+            background: #efefef;
+            border-color: #8B4513;
+        }
+
+        .opt.active {
+            background: #8B4513;
+            color: white;
+            border-color: #8B4513;
+        }
+
+        .om {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 2px solid #bbb;
+            border-radius: 50%;
+            margin-right: 12px;
+            vertical-align: middle;
+            transition: all 0.2s ease;
+        }
+
+        .opt.active .om {
+            background: white;
+            border-color: white;
+            box-shadow: inset 0 0 0 4px #8B4513;
+        }
+
+        /* Likert questions (5-point scale) */
+        .likert-row {
+            display: flex;
+            gap: 6px;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .likert-btn {
+            flex: 1;
+            min-width: 50px;
+            padding: 12px 8px;
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            color: #555;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .likert-btn:hover {
+            background: #efefef;
+            border-color: #8B4513;
+        }
+
+        .likert-btn.selected {
+            background: #8B4513;
+            color: white;
+            border-color: #8B4513;
+        }
+
+        .likert-labels {
+            display: flex;
+            gap: 6px;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 11px;
+            color: #999;
+            flex-wrap: wrap;
+        }
+
+        .likert-labels span {
+            flex: 1;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        /* ===== S2: LOADING ===== */
+        .ld {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px;
+        }
+
+        .ld-vis {
+            margin-bottom: 30px;
+        }
+
+        .ld-r {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+
+        .ld-c {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid #8B4513;
+            border-radius: 50%;
+            opacity: 0;
+            animation: ldanim 1.2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+        }
+
+        .ld-c:nth-child(1) {
+            animation-delay: -0.36s;
+        }
+
+        .ld-c:nth-child(2) {
+            animation-delay: -0.24s;
+        }
+
+        .ld-c:nth-child(3) {
+            animation-delay: -0.12s;
+        }
+
+        @keyframes ldanim {
+            0% {
+                top: 36px;
+                left: 36px;
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                top: 0;
+                left: 0;
+                width: 72px;
+                height: 72px;
+                opacity: 0;
+            }
+        }
+
+        .ld-t {
+            font-size: 18px;
+            color: #2c3e50;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ===== S3: RESULT ===== */
+        .res {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px 60px;
+        }
+
+        .res-w {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .rcard {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            margin-bottom: 30px;
+        }
+
+        .rban {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            color: white;
+        }
+
+        .rcode {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .ricon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .rname {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .rsub {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .rbody {
+            padding: 40px;
+        }
+
+        .rbody h3 {
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #8B4513;
+            font-weight: 700;
+        }
+
+        .rbody p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .rbody h4 {
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .rbody ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .rbody li {
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* Axes display */
+        .axes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 600px) {
+            .axes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ax {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .ax-l {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .ax-bar {
+            width: 100%;
+            height: 8px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .ax-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B4513 0%, #2E86AB 100%);
+            width: 50%;
+            transition: width 0.5s ease;
+        }
+
+        .ax-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        /* Result sections */
+        .rsec {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            border-left: 4px solid #8B4513;
+        }
+
+        .rsec-t {
+            font-size: 16px;
+            font-weight: 700;
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+
+        .rtxt {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Compatibility */
+        .compat {
+            margin-top: 30px;
+        }
+
+        .compat h4 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .comp-g {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .comp {
+            padding: 12px;
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .comp:hover {
+            border-color: #8B4513;
+            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+        }
+
+        .comp-c {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .comp-n {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Action buttons */
+        .acts {
+            display: flex;
+            gap: 12px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .shr {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px 28px;
+            background: white;
+            color: #8B4513;
+            border: 2px solid #8B4513;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .shr:hover {
+            background: #f5f5f5;
+        }
+
+        /* ===== S4: GALLERY ===== */
+        .gal {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px;
+        }
+
+        .gal-w {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gal-w h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .gal-w > p {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .gg {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .gc {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gc:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .gc-h {
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .gc-i {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .gc-n {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .gc-b {
+            padding: 20px;
+        }
+
+        .gc-s {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .gc-d {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+            height: 80px;
+            overflow: hidden;
+        }
+
+        /* Bottom navigation */
+        .nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #ecf0f1;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav a {
+            padding: 8px 16px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            background: #8B4513;
+            color: white;
+        }
+
+        .nav a.active {
+            background: #8B4513;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-sym {
+                font-size: 56px;
+            }
+
+            .hero-meta {
+                padding: 20px;
+            }
+
+            .rban {
+                padding: 30px 20px;
+            }
+
+            .ricon {
+                font-size: 60px;
+            }
+
+            .rname {
+                font-size: 24px;
+            }
+
+            .gg {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+
+            .nav {
+                gap: 8px;
+                padding: 8px 12px;
+            }
+
+            .nav a {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero-sym {
+                font-size: 48px;
+            }
+
+            .qq {
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .qq-text {
+                font-size: 16px;
+            }
+
+            .opt {
+                padding: 14px;
+                font-size: 13px;
+            }
+
+            .likert-btn {
+                min-width: 40px;
+                padding: 10px 6px;
+                font-size: 11px;
+            }
+
+            .likert-labels span {
+                font-size: 10px;
+            }
+
+            .rban {
+                padding: 20px;
+            }
+
+            .ricon {
+                font-size: 48px;
+            }
+
+            .rname {
+                font-size: 20px;
+            }
+
+            .rbody {
+                padding: 20px;
+            }
+
+            .axes {
+                gap: 12px;
+            }
+
+            .gg {
+                grid-template-columns: 1fr;
+            }
+
+            .acts {
+                flex-direction: column;
+            }
+
+            .btn, .shr {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero show" id="s0">
+    <div class="hero-sym">絆 愛 育</div>
+    <h1>親子の絆を、16の動物に映す。</h1>
+    <div class="hero-tag">BOWLBY × MAHLER × ADLER</div>
+
+    <div class="hero-meta">
+        <h2>本診断の3つの理論的柱</h2>
+        <ul>
+            <li><strong>ボウルビィの愛着理論</strong>：J.ボウルビィの愛着理論（1958年『愛着と喪失』）に基づき、乳幼児期から現在までの親子間の安全基地（Secure Base）の形成と内的作業モデル（Internal Working Model）を測定します。安全型・不安型・回避型・無秩序型の愛着スタイルがあなたの関係性にどう現れているかを理解します。</li>
+            <li><strong>マーラーの分離個体化理論</strong>：M.マーラーの分離個体化理論（1975年『心理的誕生』）に基づき、親からの心理的独立と個人的アイデンティティの発達段階を追跡します。共生段階から個人的自律性への発達プロセスにおけるあなたの位置を測定します。</li>
+            <li><strong>アドラー心理学と家族布置</strong>：A.アドラーの出生順位理論と家族布置（Family Constellation）に基づき、親子関係の中で形成されたライフスタイルと共同体感覚を測定します。親への向き合い方が人生の課題へのアプローチパターンを決定します。</li>
+        </ul>
+    </div>
+
+    <button class="hero-cta" id="startBtn">診断をはじめる</button>
+
+    <div style="margin-top: 30px; text-align: center; color: #999; font-size: 13px;">
+        所要時間：約3〜5分 | 12の質問に答えます
+    </div>
+</div>
+
+<div class="quiz hide" id="s1">
+    <div class="quiz-w">
+        <div class="quiz-top">
+            <h2 id="quizTitle">あなたと親の物語</h2>
+            <div class="era" id="eraLabel">幼児期 🍼</div>
+        </div>
+        <div class="quiz-n"><span id="qNum">1</span>/12</div>
+        <div class="pbar">
+            <div class="pfill" id="pbar"></div>
+        </div>
+        <div class="qq" id="questionContainer">
+        </div>
+    </div>
+</div>
+
+<div class="ld hide" id="s2">
+    <div class="ld-vis">
+        <div class="ld-r">
+            <div class="ld-c"></div>
+            <div class="ld-c"></div>
+            <div class="ld-c"></div>
+        </div>
+    </div>
+    <div class="ld-t">診断結果を生成中...</div>
+</div>
+
+<div class="res hide" id="s3">
+    <div class="res-w" id="resultContent">
+    </div>
+</div>
+
+<div class="gal hide" id="s4">
+    <div class="gal-w">
+        <h2>全16タイプのギャラリー</h2>
+        <p>あなたの診断に関わらず、全てのタイプの特性を探索してください</p>
+        <div class="gg" id="typeGallery">
+        </div>
+    </div>
+</div>
+
+<nav class="nav" id="nav" style="display: none;">
+    <a href="javascript:void(0)" class="nav-home" data-page="0">ホーム</a>
+    <a href="javascript:void(0)" class="nav-quiz" data-page="1">診断</a>
+    <a href="javascript:void(0)" class="nav-result" data-page="3" style="display: none;">結果</a>
+    <a href="javascript:void(0)" class="nav-gallery" data-page="4">ギャラリー</a>
+</nav>
+
+<script>
+const TYPES = {
+    "安近開主": { name: "ゴールデンレトリバーのホームドクター", icon: "🐕", color: "#8B4513", gradient: "linear-gradient(135deg, #8B4513 0%, #6B3410 100%)", sub: "安全な愛着・親密・表現的・主導的 — 温かいリーダー型", desc: "親との安全な愛着に支えられ、親密さを保ちながら表現的に関わり、主導的に人間関係を構築する温かいリーダー。ボウルビィの安全型愛着の典型で、親を安全基地として活動を展開します。マーラーの分離個体化において健全な段階を経て、独立と親への恋慕のバランスが取れています。", bowlby: "安全型愛着（Secure Attachment）の典型。親に対する内的作業モデルが肯定的で、親を信頼し、親からの分離も容易です。ストレス下でも親への接近が適切に機能します。Ainsworthの奇異状況測定では『安定型反応』を示します。", mahler: "分離個体化の健全な完成段階にあり、親からの心理的独立と親への肯定的な関係が両立しています。親への愛情と自己の個性の発現がバランスしています。", adler: "有用型のライフスタイルを持ち、親への感謝と共同体感覚が強い。出生順位の影響を適応的に受け、兄弟姉妹との関係も良好。劣等感を建設的に補償します。", jung: "Jung的には外向的感情型的対応で、親との関係を通じて他者への温かさを学習しています。自己と他者の感情的なニュアンスへの理解が優れています。", str: ["親への信頼と愛情", "安全基地の確立", "表現的なコミュニケーション", "リーダーシップ", "他者への共感能力"], shd: "影（Shadow）として、親への過度な依存の可能性と、親からの過度な期待による圧力。親の決定に合わせすぎて、自分の本当の欲求を見失う危険性。", grw: "親との関係をより深い内省的レベルで理解し、親の影響を自覚的に選択する成熟段階へ。Jung的個体化プロセスにおいて、親のアーキタイプをより統合的に受け入れることが課題。", good: ["安近開受", "安遠開主"], caut: ["警近閉主", "警遠閉受"], ax: {trust: 85, dist: 20, expr: 85, agency: 85} },
+    "安近開受": { name: "パンダの幼稚園先生", icon: "🐼", color: "#2E86AB", gradient: "linear-gradient(135deg, #2E86AB 0%, #1A4D6D 100%)", sub: "安全な愛着・親密・表現的・受容的 — 癒しの存在型", desc: "親との安全な愛着の中で、親密さと表現性を保ちながら、相手の主導性を受け入れる穏やかな癒し型。ボウルビィの安全型愛着で、親との関係が心理的な栄養源。マーラーの分離個体化において、親との親密さを保ちながら自分の道を歩みます。アドラーの協働型で、他者へのサポートを通じて自己実現。", bowlby: "安全型愛着で、親との関係が心理的安定の基盤。親への接近行動が適切で、親と離れても安心して活動できます。内的作業モデルにおいて親が肯定的かつ利用可能に内在化されています。", mahler: "分離個体化において、親との適切な距離を取りながらも親との精神的繋がりを保ちます。親からの独立と親への恋慕のバランスが取れた段階。", adler: "協働型のライフスタイルで、他者への貢献を通じた自己実現。共同体感覚が自然に表現されます。出生順位の影響を建設的に統合。", jung: "外向的感情型的対応で、他者の感情的ニーズに敏感。親の感情的なサポートが内面化され、他者へのサポート行動として表現されます。", str: ["高い共感能力", "親との親密さの保持", "表現的なコミュニケーション", "他者への支援", "情感的な知性"], shd: "影（Shadow）として、自己主張の欠落と他者への依存傾向。親の期待に沿うあまり、自分の本来の欲求を後回しにする。自己犠牲的行動への陥落。", grw: "自己主張と個人的価値観の明確化。Jung的個体化における個人的無意識への深い対面が課題。親の影響を認識しながらも、自分独自のアイデンティティの構築。", good: ["安近開主", "安近閉受"], caut: ["警遠開主", "警遠開受"], ax: {trust: 80, dist: 25, expr: 80, agency: 35} },
+    "安近閉主": { name: "クマの大工棟梁", icon: "🐻", color: "#A23B72", gradient: "linear-gradient(135deg, #A23B72 0%, #7D2A56 100%)", sub: "安全な愛着・親密・内向的・主導的 — 行動で愛を示す堅実型", desc: "親との安全な愛着を内面に深く保ちながら、親密さの中で言葉より行動で愛を示す堅実で主導的なタイプ。ボウルビィの安全型愛着で、親への信頼は絶対的だが表現は控えめ。マーラーの分離個体化において、親からの自立を行動で示します。アドラーの有用型で、親への恩返しを実践を通じて表現。", bowlby: "安全型愛着で、親を心から信頼しています。愛着の内面化が深く、親への表現的な示現よりも行動的な信頼の示現が特徴。親からの分離不安が低く、自律的に活動できます。", mahler: "分離個体化の完成段階において、親からの心理的独立は達成されていますが、精神的繋がりは深く保たれています。親への愛情を行動で示します。", adler: "有用型のライフスタイルで、仕事や実践を通じた社会への貢献。親への孝行を実際の行動で実践。劣等感の補償が建設的で持続的。", jung: "内向的思考・感情型の特徴を持ち、内面的には深い親への愛情がありながらも、外向的表現は控えめ。無意識的には親のアーキタイプが統合されています。", str: ["信頼できる行動力", "堅実な実行", "言葉より行動の信頼性", "親への忠誠心", "実践的な問題解決"], shd: "影（Shadow）として、感情的表現の欠落による関係の冷たさ。親や他者の感情的ニーズへの理解不足。内面的には親への愛があるのに、それが伝わらない可能性。", grw: "感情的表現能力の開発。Jung的個体化における感情関数（Feeling function）の統合が課題。内面の深さを言語化し、他者に伝える技能の習得。", good: ["安近開主", "安近閉受"], caut: ["警近開主", "警遠閉主"], ax: {trust: 80, dist: 25, expr: 35, agency: 80} },
+    "安近閉受": { name: "カピバラの図書館司書", icon: "🦫", color: "#2E86AB", gradient: "linear-gradient(135deg, #2E86AB 0%, #1A4D6D 100%)", sub: "安全な愛着・親密・内向的・受容的 — 静かに穏やかに見守る安定型", desc: "親との安全な愛着を静かに保ちながら、親密さと内向性の中で相手の主導を穏やかに受け入れる安定型。ボウルビィの安全型愛着で、親への信頼は絶対的で深い。マーラーの分離個体化において、親との適切な距離を保ちながら自分の世界を築きます。アドラーの協働型で、親への感謝を深い親密さで示す。", bowlby: "安全型愛着の典型で、親への信頼が深く絶対的です。内向的ながらも親への接近行動は適切に機能。親からの分離に伴う不安が少なく、自律的な活動と親への親密さのバランスが取れています。", mahler: "分離個体化の健全な完成。親からの心理的独立と親への深い愛情が両立。内向的な方法で親との親密さを保ちます。", adler: "協働型のライフスタイル。親への恩返しを静かな行動と精神的繋がりで実践。共同体感覚は深いが表現は控えめ。", jung: "内向的感情型で、親との関係が深い内向的世界の中で構築されています。無意識的に親のアーキタイプと深く統合されています。", str: ["深い親への愛情", "心理的安定性", "穏やかな関係構築", "親密さの保持", "静かな強さ"], shd: "影（Shadow）として、受動性と自己主張の欠落。親への依存が深すぎて、個人的な自律性の発展が制限される可能性。変化や挑戦への躊躇。", grw: "自己主張と個人的プロジェクトへのコミットメント。Jung的個体化における思考関数（Thinking function）の発達が課題。内向的世界から外向的活動への拡張。", good: ["安近開受", "安近閉主"], caut: ["警近閉主", "警遠閉受"], ax: {trust: 85, dist: 30, expr: 25, agency: 30} },
+    "安遠開主": { name: "チョウの冒険家", icon: "🦋", color: "#8B4513", gradient: "linear-gradient(135deg, #8B4513 0%, #6B3410 100%)", sub: "安全な愛着・心理的距離・表現的・主導的 — 自由に表現する自立者", desc: "親との安全な愛着を心理的基盤としながらも、親からの心理的距離を保ち、自由に表現し主導的に人生を切り拓く表現者。ボウルビィの安全型愛着で、親が安全基地として機能しながらも、自分の翼を広げます。マーラーの分離個体化において完全な自律性を達成。アドラーの勇敢型で、親への感謝と自己の自由の実現が両立。", bowlby: "安全型愛着でありながら、親からの心理的距離が大きい。親を信頼しつつも、独立した活動への志向が強い。親への接近の必要性が低く、自律的活動が前面。", mahler: "分離個体化の完全な成熟段階。親からの心理的分離が達成され、個人的アイデンティティが確立。親への愛情は存在しますが、個人的自律が優先。", adler: "勇敢型のライフスタイルで、親への感謝と自己の道の追求のバランスが取れています。出生順位の影響を建設的に超越。", jung: "外向的直観型的対応で、新しい可能性と自由な表現への志向。親のアーキタイプを内化しながらも、自分独自の道を開拓します。", str: ["自立性と自律性", "表現的な創造性", "親からの健全な分離", "新しい挑戦への勇敢さ", "個人的ビジョンの追求"], shd: "影（Shadow）として、親への感謝不足や親への冷淡さの可能性。自由への志向が強すぎて、親の心情への配慮が欠落。親への心理的な繋がりの弱さ。", grw: "親への感謝と親への心理的繋がりの再構築。Jung的個体化における両親アーキタイプの統合的理解が課題。自由と責任のバランス。", good: ["安遠開受", "安近開主"], caut: ["警近開主", "警遠閉受"], ax: {trust: 70, dist: 70, expr: 85, agency: 85} },
+    "安遠開受": { name: "イルカの外交官", icon: "🐬", color: "#2E86AB", gradient: "linear-gradient(135deg, #2E86AB 0%, #1A4D6D 100%)", sub: "安全な愛着・心理的距離・表現的・受容的 — 距離を保ちつつ感謝を忘れない", desc: "親との安全な愛着を内面に持ちながら、親からの心理的距離を保ち、自分の道を表現的に歩みつつ、相手の主導を受け入れる柔軟な外交官型。ボウルビィの安全型愛着で、親への信頼と親からの心理的距離の両立。マーラーの分離個体化の成熟段階で、親への愛情と個人的自律がバランス。アドラーの協働型で、親への感謝を保ちながら自分の人生を表現。", bowlby: "安全型愛着で、親への基本的な信頼と愛情は深い。しかし親からの心理的距離が大きく、自律的活動が優先。親への接近行動は適切ですが頻度は低い。", mahler: "分離個体化の成熟段階で、親からの心理的独立が達成されながらも、親への感情的繋がりは保持。親への『言葉なき理解』が成立。", adler: "協働型のライフスタイルで、親への感謝と自己の表現が統合。共同体感覚は自分の人生圏へ拡張。", jung: "外向的感情型的応答で、親との関係から学んだ共感能力を社会的活動に活かします。親のアーキタイプから得た叡智を自分の方法で表現。", str: ["親への感謝の保持", "心理的独立", "表現的な柔軟性", "外交的スキル", "バランスの取れたアプローチ"], shd: "影（Shadow）として、親への感謝の不具体的な表現。距離が大きすぎて、親の心情への配慮が不十分な可能性。親孝行への消極性。", grw: "親への感謝の具体的な表現と行動化。Jung的個体化において、親との関係の再考と深化が課題。親への心理的接近と自律性の再統合。", good: ["安遠開主", "安近開受"], caut: ["警近開受", "警遠開主"], ax: {trust: 75, dist: 75, expr: 80, agency: 45} },
+    "安遠閉主": { name: "ユキヒョウの登山家", icon: "🐆", color: "#8B4513", gradient: "linear-gradient(135deg, #8B4513 0%, #6B3410 100%)", sub: "安全な愛着・心理的距離・内向的・主導的 — 孤高に自分の道を切り開く", desc: "親との安全な愛着を静かに心に持ちながら、親からの心理的距離を大きく取り、内向的で主導的に自分の道を切り開く孤高の自立者。ボウルビィの安全型愛着で親への信頼は絶対的ですが、表現は最小限。マーラーの分離個体化の完全達成で、親からの心理的独立が明確。アドラーの有用型で、親への感謝は深いが表現は控えめ。", bowlby: "安全型愛着の内向的表現。親への信頼は深いですが、親との関係性の表現が最小限。親からの心理的距離が最大。自律的活動が徹底。", mahler: "分離個体化の完全な成熟で、親からの心理的独立が完成。親への感情的繋がりは深いが、行動レベルでの表現はほぼ無し。", adler: "有用型のライフスタイルで、自分の領域での卓越さを通じた社会への貢献。親への感謝を静かに心に秘める。", jung: "内向的思考・直観型で、深い内向的世界の中で自分の人生設計。親のアーキタイプから学びながらも、自分の独自の道を歩みます。", str: ["絶対的な自立性", "親への不動の信頼", "内向的強さ", "自分の道への集中", "静かなカリスマ性"], shd: "影（Shadow）として、親への感謝の不具体化と親へのコンタクトの欠落。親への愛情が伝わらず、親が心配する可能性。冷淡さへの評価。", grw: "親への感謝と親へのコンタクトの再構築。Jung的個体化において、親への心理的繋がりの意識的な再認識が課題。", good: ["安遠閉受", "安近閉主"], caut: ["警近開主", "警遠開主"], ax: {trust: 75, dist: 85, expr: 20, agency: 80} },
+    "安遠閉受": { name: "フクロウの天文台長", icon: "🦉", color: "#2E86AB", gradient: "linear-gradient(135deg, #2E86AB 0%, #1A4D6D 100%)", sub: "安全な愛着・心理的距離・内向的・受容的 — 静かに自立し世界を観察", desc: "親との安全な愛着を静かに深く持ちながら、親からの心理的距離を保ち、内向的で相手の主導を受け入れる知者型。ボウルビィの安全型愛着で、親への信頼は不動。マーラーの分離個体化の成熟段階で、親からの心理的独立と親への深い愛情が両立。アドラーの有用型で、思索を通じた社会への貢献。", bowlby: "安全型愛着の最も静かな形態。親への信頼は深く、親を心理的安全基地として機能させながらも、親からの距離が大きい。内向的な活動を優先。", mahler: "分離個体化の成熟で、親からの心理的独立が達成されながらも、親への深い感情的繋がりは維持。親への『無言の愛』が特徴。", adler: "有用型のライフスタイルで、思想的・知的貢献を通じた社会への参加。親への恩返しを内向的な方法で実践。", jung: "内向的思考・直観型で、深い思索の中で親との関係性を理解します。親のアーキタイプから学んだ叡智を内面に統合。", str: ["深い親への愛情", "心理的独立", "思索的な深さ", "静かな観察力", "内向的な叡智"], shd: "影（Shadow）として、行動力の欠落と外向的活動への不参加。内向的世界への深い没入による社会への孤立。親への心理的繋がりが内向的すぎる。", grw: "内向的思索を外向的活動へ変換する能力の開発。Jung的個体化における外向的関数の発展が課題。親との関係を現在的に再構築。", good: ["安遠閉主", "安近閉受"], caut: ["警遠閉主", "警近閉受"], ax: {trust: 80, dist: 80, expr: 20, agency: 30} },
+    "警近開主": { name: "オオカミの救急隊員", icon: "🐺", color: "#A23B72", gradient: "linear-gradient(135deg, #A23B72 0%, #7D2A56 100%)", sub: "不安な愛着・親密・表現的・主導的 — 不安を抱えつつ激しく愛を求める", desc: "親との関係に不安を抱えながらも、親密さを求め、激しく表現し主導的に関わろうとするタイプ。Ainsoworthの『不安型愛着』（Anxious Attachment）で、親への接近行動が過度で、親との分離に強い不安。マーラーの分離個体化が未完成で、親からの心理的独立が困難。アドラーの不完全な勇敢型で、劣等感を激しい愛の求めで補償。", bowlby: "不安型愛着（Anxious Attachment）で、親への接近行動が過度で執拗。親との分離に強い分離不安を示し、親の愛情確認への執着が強い。内的作業モデルにおいて、親は不安定で利用不可能に内在化。", mahler: "分離個体化が不完全で、親からの心理的独立が困難な段階に留まる。親への再接近行動が反復的で、親への『心理的しがみつき』が特徴。", adler: "劣等感が強く、親への愛されたいという願いが過度に表現される。共同体感覚が不完全で、自分の価値を他者の承認に依存。", jung: "外向的感情型的応答が過度になり、親の反応に過度に反応性が高い。無意識的には親への愛着不安が支配的。", str: ["深い親への愛情欲求", "高い表現力", "親への執着的な主導性", "感情的な強さ", "愛されたいという純粋さ"], shd: "影（Shadow）として、愛情欲求の過度さによる他者への圧迫感。親への執着が見守る側に心理的負担をかける。愛情の執拗さが関係を破壊する危険性。", grw: "親との関係の不安を処理し、親への依存的愛着から自立的愛着への移行が課題。Jung的個体化において、無意識的な親への執着から自我の確立。親への愛情の成熟化。", good: ["警近開受", "安近開主"], caut: ["警遠閉主", "安遠閉主"], ax: {trust: 30, dist: 30, expr: 85, agency: 85} },
+    "警近開受": { name: "ウサギのセラピスト", icon: "🐰", color: "#A23B72", gradient: "linear-gradient(135deg, #A23B72 0%, #7D2A56 100%)", sub: "不安な愛着・親密・表現的・受容的 — 傷つきながらも絆を信じ続ける", desc: "親との関係に不安を抱えながらも、親密さと表現性を求め、相手の主導に柔軟に応じようとするタイプ。Ainsoworthの『不安型愛着』で、親との分離に対する不安が強く、親の反応に過度に反応。マーラーの分離個体化において、親への回帰への願いが強い。アドラーの協働型ですが、劣等感の影響下で自己犠牲的になる傾向。", bowlby: "不安型愛着で、親への接近欲求と親からの拒否への恐怖が交錯。親との分離に強い不安を感じ、親への関係改善への過度な試み。", mahler: "分離個体化の回帰段階に留まり、親への再接近欲求が強い。親からの心理的距離を縮めることへの執拗な試み。", adler: "協働型のライフスタイルですが、自己犠牲的で、親からの承認を強く求める。劣等感が共同体感覚を歪める可能性。", jung: "外向的感情型で、親の反応への過度な反応性。無意識的には親との関係修復への深い願いが支配的。", str: ["親への純粋な愛情", "表現的な柔軟性", "他者への共感能力", "親への信頼の保持", "傷つきながらも続ける勇気"], shd: "影（Shadow）として、自己犠牲と境界線の欠落。親の期待に無限に応じようとし、自分の心理的健康を損なう危険性。親への執着が自己否定へ繋がる。", grw: "親との関係の不安を処理し、自分の価値を親からの承認に依存させない成熟。Jung的個体化において、親への執着から自我の確立へ。親への愛情と自己ケアのバランス。", good: ["警近開主", "安近開受"], caut: ["警遠開主", "安遠閉受"], ax: {trust: 35, dist: 35, expr: 80, agency: 40} },
+    "警近閉主": { name: "サイの警備隊長", icon: "🦏", color: "#A23B72", gradient: "linear-gradient(135deg, #A23B72 0%, #7D2A56 100%)", sub: "不安な愛着・親密・内向的・主導的 — 感情を鎧で隠しながら認められたい", desc: "親との関係に不安を抱えながらも、親密さを求め、感情を鎧で隠しながら主導的に関わるタイプ。Ainsoworthの『不安回避型愛着』（Anxious Avoidant）の一種で、親との接近欲求と回避欲求の葛藤。マーラーの分離個体化において、親への接近と回避の対立。アドラーの有用型ですが、劣等感から自分の価値を実績で証明しようとする。", bowlby: "不安型愛着で、親への接近欲求と回避欲求が交錯。親からの拒否への防衛的対応として感情表現を最小限に。", mahler: "分離個体化の葛藤段階で、親への接近と回避が反復。親への心理的距離を自分で調整しようとする試み。", adler: "有用型で、親から認められることを求めるが、直接的な接近は避ける。劣等感を実績で補償しようとする傾向。", jung: "内向的思考型で、親への不安を内向的に処理しようとする。感情表現の抑制による心理的防衛。", str: ["親への認められたい欲求", "実績への駆動力", "内的な強さ", "主導的な問題解決", "心理的防衛力"], shd: "影（Shadow）として、感情的孤立と他者からの理解不足。親への真の接近の欠落による関係の表面性。親への愛情が伝わらず、冷淡に評価される可能性。", grw: "親との関係の不安を処理し、感情表現の再構築が課題。Jung的個体化において、抑圧された感情への対面と統合。親への直接的な愛情表現の学習。", good: ["警近閉受", "警近開主"], caut: ["安遠開受", "安近開受"], ax: {trust: 35, dist: 40, expr: 35, agency: 80} },
+    "警近閉受": { name: "ハリネズミの時計職人", icon: "🦔", color: "#A23B72", gradient: "linear-gradient(135deg, #A23B72 0%, #7D2A56 100%)", sub: "不安な愛着・親密・内向的・受容的 — 警戒心を持ちながら静かに愛を待つ", desc: "親との関係に不安を抱えながらも、親密さと内向性を保ち、相手の主導を受け入れながら静かに愛を待つタイプ。Ainsoworthの『回避型愛着』（Avoidant Attachment）で、親との分離に関する不安を内向化。マーラーの分離個体化において、親からの心理的距離を保ちながらも親への依存が残存。アドラーの協働型ですが、劣等感の影響下で受動的になる傾向。", bowlby: "回避型愛着で、親との関係に対する不安を内向的に処理。親への表現的な接近を避け、静かに親の反応を待つ傾向。", mahler: "分離個体化の不完全段階で、親からの心理的独立が困難ながらも親との距離を取ろうとする矛盾的状態。", adler: "協働型ですが、自分の価値を認識できず、受動的に親の評価を待つ傾向。共同体感覚が弱い。", jung: "内向的感情型で、親への不安を内向的な感情として保持。無意識的には親への依存が残存。", str: ["親への警戒心の中での信頼模索", "内向的な静かさ", "他者への配慮", "柔軟な受容性", "防衛的な自己保護"], shd: "影（Shadow）として、受動性と自己主張の欠落。親からの愛情確認への受動的待ちが、親の心配や不満を生じさせる可能性。", grw: "親との関係の不安を処理し、自分の価値を肯定的に認識することが課題。Jung的個体化における主導的思考の発展。親への直接的なコミュニケーション。", good: ["警近閉主", "警近開受"], caut: ["安遠開主", "安近開主"], ax: {trust: 30, dist: 45, expr: 30, agency: 35} },
+    "警遠開主": { name: "タカの探検家", icon: "🦅", color: "#8B4513", gradient: "linear-gradient(135deg, #8B4513 0%, #6B3410 100%)", sub: "不安な愛着・心理的距離・表現的・主導的 — 親との距離を取りつつ自分の声で生きる", desc: "親との関係に不安を抱えながらも、親からの心理的距離を大きく取り、表現的に主導的に自分の人生を切り開くタイプ。Ainsoworthの『回避型愛着』で、親への接近回避が特徴。マーラーの分離個体化の過度な達成で、親からの心理的独立が時に完全で、親への感情的繋がりが希薄。アドラーの勇敢型で、親への依存を拒否し自分の道を追求。", bowlby: "回避型愛着で、親との関係に対する不安を距離によって回避。親からの心理的分離が明確で、親への接近行動は最小限。", mahler: "分離個体化の過度な達成で、親からの完全な心理的独立が成立。親への感情的繋がりの欠落。", adler: "勇敢型のライフスタイルで、親への依存を拒否し、自分の道の追求が優先。共同体感覚から自我の優先。", jung: "外向的直観型で、新しい可能性への志向が親との関係を超越。親のアーキタイプを無視する傾向。", str: ["親からの心理的独立", "自分の人生への主導性", "表現的な自由", "新しい可能性への開放性", "親への依存拒否"], shd: "影（Shadow）として、親への感謝と心理的繋がりの完全な欠落。親への冷淡さが評価される可能性。親からの心理的拒否への防衛としての距離の可能性。", grw: "親との関係の不安の処理と親への感謝の再構築。Jung的個体化における親のアーキタイプの統合的理解。親との関係の再考。", good: ["警遠開受", "警近開主"], caut: ["安近閉主", "安遠閉受"], ax: {trust: 25, dist: 75, expr: 85, agency: 85} },
+    "警遠開受": { name: "クラゲの写真家", icon: "🪼", color: "#2E86AB", gradient: "linear-gradient(135deg, #2E86AB 0%, #1A4D6D 100%)", sub: "不安な愛着・心理的距離・表現的・受容的 — 漂いながら穏やかに自分を守る", desc: "親との関係に不安を抱えながらも、親からの心理的距離を保ち、表現的でありながら相手の主導を受け入れるタイプ。Ainsoworthの『回避型愛着』で、親への不安を距離によって対処。マーラーの分離個体化において、親からの距離を保ちながらも親への感情的反応は残存。アドラーの協働型ですが、親との関係から自分を保護。", bowlby: "回避型愛着で、親との関係に対する不安を距離によって処理。親への表現的接近は避けながらも、完全な分離には至らない。", mahler: "分離個体化において、親からの距離は取るが完全な独立には至らない。親との関係への不安が距離を要求。", adler: "協働型ですが、親との関係から自分を保護する傾向。親へのコミットメントよりも自己保護が優先。", jung: "外向的感情型で、親への不安を距離と表現によって処理。無意識的には親への不安が支配的。", str: ["親からの柔軟な距離取り", "表現的な自分の護り", "穏やかな自己保護", "柔軟な受容性", "親との適切な分離"], shd: "影（Shadow）として、親への不安の完全な処理がされず、距離による一時的な緩和に留まる可能性。親への真の向き合いの欠落。", grw: "親との関係の不安の根本的な処理。Jung的個体化において、親への不安への対面と統合。親との関係の再構築の可能性。", good: ["警遠開主", "警近開受"], caut: ["安近開主", "安遠閉受"], ax: {trust: 30, dist: 80, expr: 75, agency: 40} },
+    "警遠閉主": { name: "カメの城主", icon: "🐢", color: "#8B4513", gradient: "linear-gradient(135deg, #8B4513 0%, #6B3410 100%)", sub: "不安な愛着・心理的距離・内向的・主導的 — 強固な壁で自分を守る独立型", desc: "親との関係に不安を抱えながらも、親からの心理的距離を大きく取り、内向的に強固に自分を守りながら主導的に生きるタイプ。Ainsoworthの『無秩序型愛着』（Disorganized）の要素を含み、親への接近と回避が完全に矛盾。マーラーの分離個体化が過度に達成され、親からの完全な心理的独立と親への感情的関係の完全な喪失。アドラーの有用型で、親との関係を超越し自分の領域の卓越さを追求。", bowlby: "無秩序型愛着の特性で、親との関係に対する不安が強く、親との関係自体が構造化されていない。親への接近と回避の矛盾的行動パターン。", mahler: "分離個体化の完全達成と親への感情的繋がりの完全喪失。親から完全に独立し、親への心理的依存が消滅。", adler: "有用型で、親との関係を超越し、自分の領域での卓越さに専念。親への関係性の否定。", jung: "内向的思考型で、親のアーキタイプを強く抑圧。無意識的には親への不安と怒りが支配的。", str: ["絶対的な自立性", "強い自己保護", "親からの完全な独立", "自分の道への徹底的な集中", "内向的な強さ"], shd: "影（Shadow）として、親への完全な感情的断絶と親への冷淡さ。親への不安が完全に抑圧されたままの可能性。親への心理的修復の困難さ。", grw: "親との関係の不安の根本的な処理と親への感情的繋がりの再構築が大きな課題。Jung的個体化において、親のアーキタイプの抑圧された側面への対面。親との和解の可能性。", good: ["警遠閉受", "警近閉主"], caut: ["安近開主", "安遠開主"], ax: {trust: 20, dist: 85, expr: 20, agency: 85} },
+    "警遠閉受": { name: "深海魚の研究者", icon: "🐡", color: "#2E86AB", gradient: "linear-gradient(135deg, #2E86AB 0%, #1A4D6D 100%)", sub: "不安な愛着・心理的距離・内向的・受容的 — 最も内向的で自己保全的なタイプ", desc: "親との関係に不安を抱えながらも、親からの心理的距離を最大限に取り、内向的に強く自分を守り、相手の主導に従う最も内向的で自己保全的なタイプ。Ainsoworthの『無秩序型愛着』で、親との関係への根本的な不信感。マーラーの分離個体化において、親からの完全な心理的独立と親への感情的関係の喪失。アドラーの協働型ですが、親との関係から完全に自分を隔離。", bowlby: "無秩序型愛着で、親との関係に対する根本的な不信感と避け。親への接近を完全に回避し、心理的距離を最大化。", mahler: "分離個体化の完全達成と親への感情的繋がりの完全喪失。親からの最大限の心理的独立。", adler: "協働型のライフスタイルが破綻し、親との関係から完全に隔離。自己保護が最優先。", jung: "内向的感情型で、親への不安と不信を深い内向的世界に閉じ込める。無意識的には親への深い傷つきが存在する可能性。", str: ["最大限の自己保護", "内向的な深さ", "親からの心理的独立", "自分の世界への没入", "内的な自律性"], shd: "影（Shadow）として、親への深い不信と心理的拒否。内向的世界への過度な没入による社会的孤立。親との関係修復の可能性の見失い。", grw: "親との関係の不安と不信の根本的な処理が最大の課題。Jung的個体化において、親のアーキタイプの統合的理解と許し。親との関係の再考と修復の可能性。", good: ["警遠閉主", "警近閉受"], caut: ["安近開受", "安遠開受"], ax: {trust: 20, dist: 90, expr: 15, agency: 30} }
+};
+
+const QUESTIONS = [
+    { type: "scenario", era: "幼児期", ei: "🍼", q: "母親に抱っこされたり、スキンシップを取るとき、あなたは？", opts: [{a: "とても安心して、母親にしがみついていた", ax: {trust: 1, dist: -1, expr: 1, agency: 0}}, {a: "落ち着きがなく、すぐに離れたくなった", ax: {trust: -1, dist: 1, expr: 0, agency: 0}}, {a: "時々スキンシップが必要になったが、自分で決めたい気持ちもあった", ax: {trust: 0, dist: 0, expr: 0, agency: 1}}, {a: "おとなしく受け入れていたが、特に強く求めることはなかった", ax: {trust: 0, dist: 0, expr: -1, agency: 0}}] },
+    { type: "scenario", era: "幼児期", ei: "🍼", q: "新しい環境（保育園など）に入るとき、あなたの親の対応で一番安心したことは？", opts: [{a: "親が一緒にいてくれて、困った時にいつでも親を頼れることが安心だった", ax: {trust: 1, dist: -1, expr: 1, agency: 0}}, {a: "親がいなくても、自分でなんとかしようとしていた", ax: {trust: 0, dist: 1, expr: 0, agency: 1}}, {a: "親から離れるときは不安でしたが、すぐに新しい環境に夢中になった", ax: {trust: 0, dist: 1, expr: 1, agency: 0}}, {a: "親から離れることが大きなストレスで、親の存在が常に必要だった", ax: {trust: -1, dist: -1, expr: 0, agency: 0}}] },
+    { type: "likert", era: "幼児期", ei: "🍼", q: "幼い頃、母親（主な養育者）のそばにいると安心できた", axes: {trust: 1} },
+    { type: "scenario", era: "小学校期", ei: "📚", q: "親に叱られたとき、あなたの反応は？", opts: [{a: "悔しかったり悲しかったりしたが、親に寄り添って関係を修復しようとした", ax: {trust: 1, dist: -1, expr: 1, agency: 0}}, {a: "親を避けたり、親に対して反抗的になったりした", ax: {trust: -1, dist: 1, expr: 0, agency: 1}}, {a: "叱られた理由をよく考えて、自分で納得しようとしていた", ax: {trust: 0, dist: 0, expr: 0, agency: 1}}, {a: "悔しさや悲しさを心に秘めたまま、親の前では静かにしていた", ax: {trust: 0, dist: 1, expr: -1, agency: 0}}] },
+    { type: "scenario", era: "小学校期", ei: "📚", q: "親が仕事で忙しくて、構ってもらえないとき、あなたは？", opts: [{a: "親に何とか注目してもらおうと色々と試みたり、甘えたりしていた", ax: {trust: 1, dist: -1, expr: 1, agency: 0}}, {a: "親に頼らず、自分で時間を過ごす工夫をしていた", ax: {trust: 0, dist: 1, expr: 0, agency: 1}}, {a: "親が忙しいことを理解して、親の手伝いをしたり、サポートしたりしていた", ax: {trust: 1, dist: -1, expr: 0, agency: 0}}, {a: "親に構ってもらえないことが気になるが、親の前では言わずに我慢していた", ax: {trust: -1, dist: 0, expr: -1, agency: 0}}] },
+    { type: "likert", era: "小学校期", ei: "📚", q: "親との関係で、親からの信頼や支援を感じていた", axes: {trust: 1} },
+    { type: "scenario", era: "思春期", ei: "🔥", q: "思春期に反抗期があったとき、親との衝突はどのような形だった？", opts: [{a: "親に強く反発したり、言い争ったりすることが多かった", ax: {trust: -1, dist: 1, expr: 1, agency: 1}}, {a: "親から距離を取り、親に話さなくなり、自分の世界に閉じこもっていた", ax: {trust: -1, dist: 1, expr: -1, agency: 0}}, {a: "親との意見の相違があったが、話し合って理解しようとしていた", ax: {trust: 1, dist: 0, expr: 1, agency: 1}}, {a: "反抗心はあったが、親を傷つけたくなくて、心の中に秘めていた", ax: {trust: 0, dist: 0, expr: -1, agency: 0}}] },
+    { type: "scenario", era: "思春期", ei: "🔥", q: "親に言いにくい秘密や悩みがあったとき、あなたは？", opts: [{a: "思い切って親に話して、サポートをもらおうとしていた", ax: {trust: 1, dist: -1, expr: 1, agency: 0}}, {a: "親には話さず、友人や他の大人に相談していた", ax: {trust: 0, dist: 1, expr: 1, agency: 1}}, {a: "親から距離を取り、誰にも相談せず、自分で抱え込んでいた", ax: {trust: -1, dist: 1, expr: -1, agency: 0}}, {a: "親に話そうか話すまいか悩みながら、最終的には親に話していなかった", ax: {trust: 0, dist: 0, expr: -1, agency: 0}}] },
+    { type: "likert", era: "思春期", ei: "🔥", q: "親に対して、本当の気持ちを言いにくいと感じていた", axes: {trust: -1, expr: -1} },
+    { type: "scenario", era: "現在", ei: "🌱", q: "親に感謝を伝えることについて、あなたの習慣は？", opts: [{a: "定期的に、あるいは機会があるときに、親に感謝を伝えている", ax: {trust: 1, dist: -1, expr: 1, agency: 1}}, {a: "親に感謝の気持ちはあるが、言葉にして伝えることは少ない", ax: {trust: 1, dist: -1, expr: -1, agency: 0}}, {a: "親との関係に余裕があり、感謝も控えめになっている", ax: {trust: 0, dist: 1, expr: 0, agency: 1}}, {a: "感謝の気持ちはあるが、親との関係が複雑で伝えづらい", ax: {trust: -1, dist: 0, expr: 0, agency: 0}}] },
+    { type: "scenario", era: "現在", ei: "🌱", q: "親の人生上の決断や悩みについて、あなたはどう向き合っていますか？", opts: [{a: "親の悩みをよく聞き、自分にできることをサポートしようとしている", ax: {trust: 1, dist: -1, expr: 1, agency: 0}}, {a: "親の事情は理解しつつも、自分の人生に集中している", ax: {trust: 0, dist: 1, expr: 0, agency: 1}}, {a: "親の悩みを聞くことは気になるが、どう関わったらいいか分からない", ax: {trust: 0, dist: 0, expr: 0, agency: 0}}, {a: "親の悩みには距離を保ち、自分を守ることを優先している", ax: {trust: -1, dist: 1, expr: -1, agency: 0}}] },
+    { type: "likert", era: "現在", ei: "🌱", q: "親に対して、基本的に信頼と安心感がある", axes: {trust: 1} }
+];
+
+let currentQuestion = 0;
+let scores = { trust: 0, dist: 0, expr: 0, agency: 0 };
+let resultType = "";
+
+function showPage(n) {
+    document.getElementById("s0").classList.toggle("hide", n !== 0);
+    document.getElementById("s1").classList.toggle("hide", n !== 1);
+    document.getElementById("s2").classList.toggle("hide", n !== 2);
+    document.getElementById("s3").classList.toggle("hide", n !== 3);
+    document.getElementById("s4").classList.toggle("hide", n !== 4);
+    document.getElementById("nav").style.display = n === 0 ? "none" : "flex";
+    if(n === 4) renderGallery();
+}
+
+function startQuiz() {
+    currentQuestion = 0;
+    scores = { trust: 0, dist: 0, expr: 0, agency: 0 };
+    showPage(1);
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const q = QUESTIONS[currentQuestion];
+    const pct = ((currentQuestion + 1) / QUESTIONS.length) * 100;
+    document.getElementById("pbar").style.width = pct + "%";
+    document.getElementById("qNum").textContent = currentQuestion + 1;
+    document.getElementById("eraLabel").textContent = q.era + " " + q.ei;
+    let html = '<div class="qq-text">' + q.q + '</div>';
+    if(q.type === "scenario") {
+        html += '<div class="qsc">';
+        q.opts.forEach((opt, i) => {
+            html += '<div class="opt" data-idx="' + i + '"><span class="om"></span>' + opt.a + '</div>';
+        });
+        html += '</div>';
+    } else if(q.type === "likert") {
+        html += '<div class="likert-row">';
+        const labels = ['強く同意', 'そう思う', 'どちらでもない', 'そう思わない', '強く反対'];
+        const values = [2, 1, 0, -1, -2];
+        labels.forEach((label, i) => {
+            html += '<button class="likert-btn" data-value="' + values[i] + '" title="' + label + '">' + label.slice(0, 2) + '</button>';
+        });
+        html += '</div><div class="likert-labels"><span>強く同意</span><span></span><span>どちらでも</span><span></span><span>強く反対</span></div>';
+    }
+    document.getElementById("questionContainer").innerHTML = html;
+    if(q.type === "scenario") {
+        document.querySelectorAll(".opt").forEach(el => {
+            el.addEventListener("click", function() {
+                const idx = parseInt(this.dataset.idx);
+                const axes = q.opts[idx].ax;
+                Object.keys(axes).forEach(key => { scores[key] += axes[key]; });
+                nextQuestion();
+            });
+        });
+    } else if(q.type === "likert") {
+        document.querySelectorAll(".likert-btn").forEach(el => {
+            el.addEventListener("click", function() {
+                const value = parseInt(this.dataset.value);
+                Object.keys(q.axes).forEach(key => { scores[key] += q.axes[key] * value; });
+                document.querySelectorAll(".likert-btn").forEach(b => b.classList.remove("selected"));
+                this.classList.add("selected");
+                setTimeout(nextQuestion, 500);
+            });
+        });
+    }
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if(currentQuestion < QUESTIONS.length) {
+        renderQuestion();
+    } else {
+        showPage(2);
+        setTimeout(generateResult, 1000);
+    }
+}
+
+function generateResult() {
+    const min = -40, max = 40;
+    const axes = {
+        trust: Math.round(((scores.trust - min) / (max - min)) * 100),
+        dist: Math.round(((scores.dist - min) / (max - min)) * 100),
+        expr: Math.round(((scores.expr - min) / (max - min)) * 100),
+        agency: Math.round(((scores.agency - min) / (max - min)) * 100)
+    };
+    const trustVal = axes.trust > 50 ? "安" : "警";
+    const distVal = axes.dist > 50 ? "遠" : "近";
+    const exprVal = axes.expr > 50 ? "開" : "閉";
+    const agencyVal = axes.agency > 50 ? "主" : "受";
+    resultType = trustVal + distVal + exprVal + agencyVal;
+    const typeData = TYPES[resultType] || TYPES["安近開主"];
+    let html = '<div class="rcard"><div class="rban" style="background: ' + typeData.gradient + '"><div class="rcode">' + resultType + '</div><div class="ricon">' + typeData.icon + '</div><div class="rname">' + typeData.name + '</div><div class="rsub">' + typeData.sub + '</div></div><div class="rbody"><h3>あなたのタイプ</h3><p>' + typeData.desc + '</p><h3>4つの軸</h3><div class="axes"><div class="ax"><div class="ax-l"><span>信頼軸</span><span>' + axes.trust + '/100</span></div><div class="ax-bar"><div class="ax-fill" style="width:' + axes.trust + '%"></div></div><div class="ax-ends"><span>警（不安）</span><span>安（信頼）</span></div></div><div class="ax"><div class="ax-l"><span>距離軸</span><span>' + axes.dist + '/100</span></div><div class="ax-bar"><div class="ax-fill" style="width:' + axes.dist + '%"></div></div><div class="ax-ends"><span>近（親密）</span><span>遠（自立）</span></div></div><div class="ax"><div class="ax-l"><span>表現軸</span><span>' + axes.expr + '/100</span></div><div class="ax-bar"><div class="ax-fill" style="width:' + axes.expr + '%"></div></div><div class="ax-ends"><span>閉（内向）</span><span>開（表現）</span></div></div><div class="ax"><div class="ax-l"><span>対応軸</span><span>' + axes.agency + '/100</span></div><div class="ax-bar"><div class="ax-fill" style="width:' + axes.agency + '%"></div></div><div class="ax-ends"><span>受（受容）</span><span>主（主導）</span></div></div></div><h3>心理学的深層分析</h3><div class="rsec"><div class="rsec-t">🔴 ボウルビィの愛着理論からの分析</div><div class="rtxt">' + typeData.bowlby + '</div></div><div class="rsec"><div class="rsec-t">🟡 マーラーの分離個体化理論からの分析</div><div class="rtxt">' + typeData.mahler + '</div></div><div class="rsec"><div class="rsec-t">🔵 アドラー心理学と家族布置からの分析</div><div class="rtxt">' + typeData.adler + '</div></div><div class="rsec"><div class="rsec-t">🟣 Jung心理学的分析</div><div class="rtxt">' + typeData.jung + '</div></div><h3>あなたの強み</h3><ul>';
+    typeData.str.forEach(s => { html += '<li>• ' + s + '</li>'; });
+    html += '</ul><h3>影（Shadow）と成長課題</h3><p>' + typeData.shd + '</p><p style="margin-top: 10px;"><strong>成長のための実践：</strong> ' + typeData.grw + '</p><div class="compat"><h4>相性の良いタイプ</h4><div class="comp-g">';
+    typeData.good.forEach(code => {
+        const t = TYPES[code];
+        html += '<div class="comp"><div class="comp-c">' + t.icon + '</div><div class="comp-n">' + code + '</div></div>';
+    });
+    html += '</div><h4>チャレンジングなタイプ</h4><div class="comp-g">';
+    typeData.caut.forEach(code => {
+        const t = TYPES[code];
+        html += '<div class="comp"><div class="comp-c">' + t.icon + '</div><div class="comp-n">' + code + '</div></div>';
+    });
+    html += '</div></div><div class="acts"><button class="btn" id="shareBtn">結果を共有する</button><button class="shr" id="galleryBtn">全タイプを見る</button></div></div>';
+    document.getElementById("resultContent").innerHTML = html;
+    document.getElementById("shareBtn").addEventListener("click", shareResult);
+    document.getElementById("galleryBtn").addEventListener("click", function() { showPage(4); });
+    showPage(3);
+    document.querySelector(".nav-result").style.display = "inline-block";
+}
+
+function shareResult() {
+    const type = TYPES[resultType];
+    const text = resultType + " / " + type.name + " — 親子の絆を、16の動物に映す性格診断で、あなたと親の関係を理解してみませんか？";
+    if(navigator.share) {
+        navigator.share({ title: "親子関係性格診断", text: text }).catch(err => console.log(err));
+    } else {
+        alert(text + "\n\nこのテキストをコピーして共有してください。");
+    }
+}
+
+function renderGallery() {
+    let html = '';
+    Object.keys(TYPES).forEach(code => {
+        const t = TYPES[code];
+        html += '<div class="gc"><div class="gc-h" style="background: ' + t.gradient + '"><div class="gc-i">' + t.icon + '</div><div class="gc-n">' + t.name + '</div></div><div class="gc-b"><div class="gc-s">' + code + '</div><div class="gc-d">' + t.sub + '</div></div></div>';
+    });
+    document.getElementById("typeGallery").innerHTML = html;
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("startBtn").addEventListener("click", startQuiz);
+    document.querySelectorAll("[data-page]").forEach(el => {
+        el.addEventListener("click", function(e) {
+            e.preventDefault();
+            const page = parseInt(this.dataset.page);
+            showPage(page);
+        });
+    });
+});
+</script>
+
+</body>
+</html>

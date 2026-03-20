@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="統合プロフィール">
+    <meta property="og:description" content="7つの診断結果を1枚のカードに統合。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="description" content="7つの診断結果を1枚のカードに統合。">
+    <meta name="twitter:card" content="summary">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>統合プロフィール - 性格診断</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #faf8f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* PAGE -1: Invitation Gate */
+        .page-gate {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gate-content {
+            background: rgba(26, 26, 46, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            padding: 60px 40px;
+            color: white;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .gate-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .gate-subtitle {
+            font-size: 16px;
+            color: #bbb;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .gate-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .gate-form label {
+            font-size: 14px;
+            color: #ddd;
+            text-align: left;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .gate-form input {
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-family: inherit;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .gate-form input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .gate-form input:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-gate-submit {
+            padding: 14px;
+            background: #c0392b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-gate-submit:hover {
+            background: #a93226;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(192, 57, 43, 0.3);
+        }
+
+        .gate-divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+            color: #666;
+        }
+
+        .gate-divider::before,
+        .gate-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-trial {
+            padding: 12px 24px;
+            background: transparent;
+            color: #bbb;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: inline-block;
+        }
+
+        .btn-trial:hover {
+            color: white;
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .gate-footer {
+            font-size: 13px;
+            color: #888;
+            margin-top: 30px;
+        }
+
+        .trial-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(255, 193, 7, 0.2);
+            border: 1px solid rgba(255, 193, 7, 0.5);
+            color: #ffc107;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* PAGE 0: Input Form */
+        .page-input {
+            background: #faf8f5;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .form-section.new-diagnosis::after {
+            content: 'NEW';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #c0392b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .form-section-title span {
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #1a1a2e;
+        }
+
+        .name-section {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4a 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .name-section label {
+            color: white;
+            font-weight: 600;
+        }
+
+        .name-section input {
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+        }
+
+        .name-section input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .name-section input:focus {
+            border-color: white;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .button-group {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #c0392b;
+            color: white;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .btn-primary:hover {
+            background: #a93226;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(192,57,43,0.3);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        /* PAGE 1: Profile Card */
+        .page-profile {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4a 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .profile-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(26, 26, 46, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .profile-nickname {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .profile-title {
+            font-size: 20px;
+            color: #bbb;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .profile-date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .radar-section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .radar-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .radar-bars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .radar-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radar-bar-label {
+            font-size: 12px;
+            color: #aaa;
+            text-align: center;
+        }
+
+        .radar-bar-visual {
+            width: 40px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .radar-bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .color-growth { --color: #c0392b; }
+        .color-parent { --color: #8B4513; }
+        .color-friend { --color: #1B9AAA; }
+        .color-passion { --color: #FF6B35; }
+        .color-values { --color: #8B0000; }
+        .color-instinct { --color: #6B2D5B; }
+        .color-deepLikes { --color: #E91E63; }
+
+        .radar-bar-fill {
+            background: var(--color);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .result-tile {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 20px;
+            border-top: 3px solid;
+        }
+
+        .result-tile-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #aaa;
+        }
+
+        .result-tile-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .result-tile-desc {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .result-tile.growth { border-top-color: #c0392b; }
+        .result-tile.parent { border-top-color: #8B4513; }
+        .result-tile.friend { border-top-color: #1B9AAA; }
+        .result-tile.passion { border-top-color: #FF6B35; }
+        .result-tile.values { border-top-color: #8B0000; }
+        .result-tile.instinct { border-top-color: #6B2D5B; }
+        .result-tile.deepLikes { border-top-color: #E91E63; }
+
+        .analysis-section {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .analysis-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .analysis-text {
+            font-size: 14px;
+            color: #ddd;
+            line-height: 1.8;
+        }
+
+        .keywords-section {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .keywords-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #aaa;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .keywords-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .keyword-tag {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .invitation-section {
+            background: rgba(233, 30, 99, 0.1);
+            border: 2px solid #E91E63;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .invitation-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #E91E63;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .invitation-codes {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .invitation-code-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(233, 30, 99, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .invitation-code-text {
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #E91E63;
+        }
+
+        .invitation-code-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-copy {
+            padding: 8px 14px;
+            background: rgba(233, 30, 99, 0.2);
+            border: 1px solid #E91E63;
+            color: #E91E63;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-copy:hover {
+            background: rgba(233, 30, 99, 0.3);
+        }
+
+        .invitation-counter {
+            font-size: 13px;
+            color: #bbb;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .share-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .share-section button {
+            padding: 14px 20px;
+            font-size: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .btn-line {
+            background: #00B900;
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .btn-line:hover {
+            background: #009900;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+
+        .btn-twitter {
+            background: #1DA1F2;
+            color: white;
+        }
+
+        .btn-twitter:hover {
+            background: #1a8cd8;
+        }
+
+        .btn-save {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #d68910;
+        }
+
+        .btn-retry {
+            background: #95a5a6;
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .btn-retry:hover {
+            background: #7f8c8d;
+        }
+
+        .share-flow {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 185, 0, 0.1);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .share-flow-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .share-flow-step {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        @media (max-width: 600px) {
+            .profile-card {
+                padding: 30px 20px;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .radar-bars {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .share-section {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-line {
+                grid-column: 1 / -1;
+            }
+
+            .gate-content {
+                padding: 40px 25px;
+            }
+
+            .gate-title {
+                font-size: 24px;
+            }
+        }
+
+        /* PAGE 2: About */
+        .page-about {
+            background: #faf8f5;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .about-content h2 {
+            font-size: 24px;
+            color: #1a1a2e;
+            margin-bottom: 20px;
+        }
+
+        .about-content h3 {
+            font-size: 18px;
+            color: #1a1a2e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .diagnosis-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .diagnosis-list li {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #faf8f5;
+            border-left: 4px solid #c0392b;
+            border-radius: 4px;
+        }
+
+        .about-nav {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .about-nav button {
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-about-back {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-about-back:hover {
+            background: #d0d0d0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE -1: Invitation Gate -->
+<div class="page page-gate active">
+    <div class="gate-content">
+        <div class="gate-title">招待制パーソナリティ診断</div>
+        <div class="gate-subtitle">あなたの多面的な性格を、7つの診断で統合的に分析</div>
+
+        <div class="gate-form">
+            <label>招待コードを入力</label>
+            <input type="text" id="invitationCode" placeholder="例: ABC123" maxlength="6">
+            <button class="btn-gate-submit" id="submitCodeBtn">招待コードを入力</button>
+        </div>
+
+        <div class="gate-divider">または</div>
+
+        <button class="btn-trial" id="trialBtn">体験版で始める</button>
+
+        <div class="gate-footer">
+            招待コードをお持ちでない方は、診断済みの友人から受け取ってください
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 0: Input Form -->
+<div class="page page-input">
+    <div class="container">
+        <div class="header">
+            <h1>あなたの7つの顔を、1枚に。</h1>
+            <p>7つの診断結果を入力して、あなただけの統合プロフィールカードを作りましょう。</p>
+        </div>
+
+        <form id="profileForm">
+            <div class="form-grid">
+                <!-- Growth Memory Diagnosis -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span>🎒</span>
+                        <div>成長記憶診断</div>
+                    </div>
+                    <div class="form-group">
+                        <label>あなたのタイプを選択</label>
+                        <select id="growth" required>
+                            <option value="">-- 選択してください --</option>
+                            <option value="ライオン教官">ライオン教官</option>
+                            <option value="ゴールデンレトリバー保育士">ゴールデンレトリバー保育士</option>
+                            <option value="フクロウ天文学者">フクロウ天文学者</option>
+                            <option value="シロハナ研究者">シロハナ研究者</option>
+                            <option value="クマ陶芸家">クマ陶芸家</option>
+                            <option value="オオカミ検事">オオカミ検事</option>
+                            <option value="トナカイ運送屋">トナカイ運送屋</option>
+                            <option value="イルカ漁師">イルカ漁師</option>
+                            <option value="キツネ香水職人">キツネ香水職人</option>
+                            <option value="ワニ庭師">ワニ庭師</option>
+                            <option value="ダチョウ画家">ダチョウ画家</option>
+                            <option value="ハト平和主義者">ハト平和主義者</option>
+                            <option value="ヒグマ山岳ガイド">ヒグマ山岳ガイド</option>
+                            <option value="アルパカ占い師">アルパカ占い師</option>
+                            <option value="ペンギン氷河職人">ペンギン氷河職人</option>
+                            <option value="カワウソ音楽家">カワウソ音楽家</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Parent Relationship Diagnosis -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span>👨‍👩‍👧</span>
+                        <div>親子関係診断</div>
+                    </div>
+                    <div class="form-group">
+                        <label>あなたのタイプを選択</label>
+                        <select id="parent" required>
+                            <option value="">-- 選択してください --</option>
+                            <option value="清流の癒者">清流の癒者</option>
+                            <option value="炎の戦士">炎の戦士</option>
+                            <option value="森の哲学者">森の哲学者</option>
+                            <option value="星の夢見人">星の夢見人</option>
+                            <option value="山の建築家">山の建築家</option>
+                            <option value="海の冒険家">海の冒険家</option>
+                            <option value="風の解放者">風の解放者</option>
+                            <option value="石の堅守者">石の堅守者</option>
+                            <option value="光の導き手">光の導き手</option>
+                            <option value="月の思索家">月の思索家</option>
+                            <option value="花の育成者">花の育成者</option>
+                            <option value="嵐の革新者">嵐の革新者</option>
+                            <option value="根の繋ぎ手">根の繋ぎ手</option>
+                            <option value="虹の虹">虹の虹</option>
+                            <option value="雪の静寂">雪の静寂</option>
+                            <option value="砂漠の旅人">砂漠の旅人</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Friend Relationship Diagnosis -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span>🤝</span>
+                        <div>友達関係診断</div>
+                    </div>
+                    <div class="form-group">
+                        <label>あなたのタイプを選択</label>
+                        <select id="friend" required>
+                            <option value="">-- 選択してください --</option>
+                            <option value="懐旧の語り部">懐旧の語り部</option>
+                            <option value="青年の開拓者">青年の開拓者</option>
+                            <option value="賢人の思索者">賢人の思索者</option>
+                            <option value="詩人の瞑想者">詩人の瞑想者</option>
+                            <option value="職人の磨き人">職人の磨き人</option>
+                            <option value="正義の執行者">正義の執行者</option>
+                            <option value="使者の仲立ち人">使者の仲立ち人</option>
+                            <option value="漁師の道標">漁師の道標</option>
+                            <option value="魔術師の幻想者">魔術師の幻想者</option>
+                            <option value="庭師の調整者">庭師の調整者</option>
+                            <option value="芸術家の躍動者">芸術家の躍動者</option>
+                            <option value="僧侶の瞑想者">僧侶の瞑想者</option>
+                            <option value="登山家の冒険者">登山家の冒険者</option>
+                            <option value="占い師の導き手">占い師の導き手</option>
+                            <option value="工作師の革新者">工作師の革新者</option>
+                            <option value="音楽家の調和者">音楽家の調和者</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Passion Diagnosis -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span>🔥</span>
+                        <div>好きなこと診断</div>
+                    </div>
+                    <div class="form-group">
+                        <label>あなたのタイプを選択</label>
+                        <select id="passion" required>
+                            <option value="">-- 選択してください --</option>
+                            <option value="探偵の謎解き">探偵の謎解き</option>
+                            <option value="英雄の冒険">英雄の冒険</option>
+                            <option value="学者の研究">学者の研究</option>
+                            <option value="詩人の表現">詩人の表現</option>
+                            <option value="職人の創造">職人の創造</option>
+                            <option value="戦士の闘争">戦士の闘争</option>
+                            <option value="商人の取引">商人の取引</option>
+                            <option value="漁師の収穫">漁師の収穫</option>
+                            <option value="魔術師の実験">魔術師の実験</option>
+                            <option value="庭師の育成">庭師の育成</option>
+                            <option value="喜劇俳優の娯楽">喜劇俳優の娯楽</option>
+                            <option value="僧侶の修行">僧侶の修行</option>
+                            <option value="登山家の達成">登山家の達成</option>
+                            <option value="占い師の洞察">占い師の洞察</option>
+                            <option value="建築家の構築">建築家の構築</option>
+                            <option value="音楽家の演奏">音楽家の演奏</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Values Diagnosis -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span>🎯</span>
+                        <div>譲れないこと診断</div>
+                    </div>
+                    <div class="form-group">
+                        <label>あなたのタイプを選択</label>
+                        <select id="values" required>
+                            <option value="">-- 選択してください --</option>
+                            <option value="真実の追求者">真実の追求者</option>
+                            <option value="自由の求道者">自由の求道者</option>
+                            <option value="知識の堅守者">知識の堅守者</option>
+                            <option value="美の愛好者">美の愛好者</option>
+                            <option value="完璧の追求者">完璧の追求者</option>
+                            <option value="正義の擁護者">正義の擁護者</option>
+                            <option value="調和の創出者">調和の創出者</option>
+                            <option value="豊かさの開拓者">豊かさの開拓者</option>
+                            <option value="可能性の探究者">可能性の探究者</option>
+                            <option value="自然の保護者">自然の保護者</option>
+                            <option value="喜びの伝播者">喜びの伝播者</option>
+                            <option value="心の平穏者">心の平穏者</option>
+                            <option value="成長の求進者">成長の求進者</option>
+                            <option value="愛の実践者">愛の実践者</option>
+                            <option value="秩序の維持者">秩序の維持者</option>
+                            <option value="創意の発現者">創意の発現者</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Instinct Type Diagnosis -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span>🧬</span>
+                        <div>本能タイプ診断</div>
+                    </div>
+                    <div class="form-group">
+                        <label>あなたのタイプを選択</label>
+                        <select id="instinct" required>
+                            <option value="">-- 選択してください --</option>
+                            <option value="思考の静寂">思考の静寂</option>
+                            <option value="感覚の舞踏">感覚の舞踏</option>
+                            <option value="直感の光">直感の光</option>
+                            <option value="本能の炎">本能の炎</option>
+                            <option value="理性の塔">理性の塔</option>
+                            <option value="感情の泉">感情の泉</option>
+                            <option value="身体の脈動">身体の脈動</option>
+                            <option value="精神の連鎖">精神の連鎖</option>
+                            <option value="時間の流れ">時間の流れ</option>
+                            <option value="空間の広がり">空間の広がり</option>
+                            <option value="関係の網">関係の網</option>
+                            <option value="意味の探求">意味の探求</option>
+                            <option value="価値の計量">価値の計量</option>
+                            <option value="力の顕現">力の顕現</option>
+                            <option value="影の深み">影の深み</option>
+                            <option value="光の輝き">光の輝き</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Deep Likes Diagnosis - NEW 7TH DIAGNOSIS -->
+                <div class="form-section new-diagnosis">
+                    <div class="form-section-title">
+                        <span>💖</span>
+                        <div>好きなもの深掘り</div>
+                    </div>
+                    <div class="form-group">
+                        <label>あなたのタイプを選択</label>
+                        <select id="deepLikes" required>
+                            <option value="">-- 選択してください --</option>
+                            <option value="カワウソの映画監督">カワウソの映画監督</option>
+                            <option value="イルカのイベントプランナー">イルカのイベントプランナー</option>
+                            <option value="ゴールデンレトリバーのソムリエ">ゴールデンレトリバーのソムリエ</option>
+                            <option value="インコのDJ">インコのDJ</option>
+                            <option value="ハヤブサの建築家">ハヤブサの建築家</option>
+                            <option value="キツネの起業家">キツネの起業家</option>
+                            <option value="フクロウのワインコレクター">フクロウのワインコレクター</option>
+                            <option value="タカのジャーナリスト">タカのジャーナリスト</option>
+                            <option value="ネコの陶芸家">ネコの陶芸家</option>
+                            <option value="ウサギの水彩画家">ウサギの水彩画家</option>
+                            <option value="コアラの茶道家">コアラの茶道家</option>
+                            <option value="リスの植物採集家">リスの植物採集家</option>
+                            <option value="クジラの哲学者">クジラの哲学者</option>
+                            <option value="カメレオンのプログラマー">カメレオンのプログラマー</option>
+                            <option value="フクロウの古書収集家">フクロウの古書収集家</option>
+                            <option value="ヤマネコの天体観測者">ヤマネコの天体観測者</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Name Input -->
+                <div class="name-section">
+                    <div class="form-group">
+                        <label>あなたの名前（ニックネーム）</label>
+                        <input type="text" id="nickname" placeholder="例：田中太郎" required>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="submit" class="btn-primary">プロフィールを生成</button>
+                    <button type="button" class="btn-secondary" id="aboutBtn">詳しく知る</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- PAGE 1: Profile Card -->
+<div class="page page-profile">
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-nickname" id="displayNickname">田中太郎</div>
+                <div class="profile-title">さんの性格プロフィール</div>
+                <div class="profile-date" id="displayDate"></div>
+            </div>
+
+            <div class="radar-section">
+                <div class="radar-title">7つの顔のバランス</div>
+                <div class="radar-bars">
+                    <div class="radar-bar">
+                        <div class="radar-bar-label">成長記憶</div>
+                        <div class="radar-bar-visual">
+                            <div class="radar-bar-fill color-growth" style="height: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="radar-bar">
+                        <div class="radar-bar-label">親子関係</div>
+                        <div class="radar-bar-visual">
+                            <div class="radar-bar-fill color-parent" style="height: 70%;"></div>
+                        </div>
+                    </div>
+                    <div class="radar-bar">
+                        <div class="radar-bar-label">友達関係</div>
+                        <div class="radar-bar-visual">
+                            <div class="radar-bar-fill color-friend" style="height: 75%;"></div>
+                        </div>
+                    </div>
+                    <div class="radar-bar">
+                        <div class="radar-bar-label">好きなこと</div>
+                        <div class="radar-bar-visual">
+                            <div class="radar-bar-fill color-passion" style="height: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="radar-bar">
+                        <div class="radar-bar-label">譲れないこと</div>
+                        <div class="radar-bar-visual">
+                            <div class="radar-bar-fill color-values" style="height: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="radar-bar">
+                        <div class="radar-bar-label">本能タイプ</div>
+                        <div class="radar-bar-visual">
+                            <div class="radar-bar-fill color-instinct" style="height: 78%;"></div>
+                        </div>
+                    </div>
+                    <div class="radar-bar">
+                        <div class="radar-bar-label">好きなもの深掘り</div>
+                        <div class="radar-bar-visual">
+                            <div class="radar-bar-fill color-deepLikes" style="height: 82%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-tile growth">
+                    <div class="result-tile-title">
+                        <span>🎒</span>
+                        <span>成長記憶</span>
+                    </div>
+                    <div class="result-tile-type">
+                        <span id="growthIcon">🦁</span>
+                        <span id="growthType">ライオン教官</span>
+                    </div>
+                    <div class="result-tile-desc" id="growthDesc">堂々と先頭に立ち論理的に導くリーダー</div>
+                </div>
+
+                <div class="result-tile parent">
+                    <div class="result-tile-title">
+                        <span>👨‍👩‍👧</span>
+                        <span>親子関係</span>
+                    </div>
+                    <div class="result-tile-type">
+                        <span id="parentIcon">🌊</span>
+                        <span id="parentType">清流の癒者</span>
+                    </div>
+                    <div class="result-tile-desc" id="parentDesc">柔らかく穏やかに受け入れる癒しの存在</div>
+                </div>
+
+                <div class="result-tile friend">
+                    <div class="result-tile-title">
+                        <span>🤝</span>
+                        <span>友達関係</span>
+                    </div>
+                    <div class="result-tile-type">
+                        <span id="friendIcon">🦉</span>
+                        <span id="friendType">賢人の思索者</span>
+                    </div>
+                    <div class="result-tile-desc" id="friendDesc">深い思考と知恵で友人を導く存在</div>
+                </div>
+
+                <div class="result-tile passion">
+                    <div class="result-tile-title">
+                        <span>🔥</span>
+                        <span>好きなこと</span>
+                    </div>
+                    <div class="result-tile-type">
+                        <span id="passionIcon">🎨</span>
+                        <span id="passionType">芸術家の躍動者</span>
+                    </div>
+                    <div class="result-tile-desc" id="passionDesc">創意と表現で輝きを放つ存在</div>
+                </div>
+
+                <div class="result-tile values">
+                    <div class="result-tile-title">
+                        <span>🎯</span>
+                        <span>譲れないこと</span>
+                    </div>
+                    <div class="result-tile-type">
+                        <span id="valuesIcon">⚖️</span>
+                        <span id="valuesType">正義の擁護者</span>
+                    </div>
+                    <div class="result-tile-desc" id="valuesDesc">原則を貫き正しさを守る者</div>
+                </div>
+
+                <div class="result-tile instinct">
+                    <div class="result-tile-title">
+                        <span>🧬</span>
+                        <span>本能タイプ</span>
+                    </div>
+                    <div class="result-tile-type">
+                        <span id="instinctIcon">🏔️</span>
+                        <span id="instinctType">身体の脈動</span>
+                    </div>
+                    <div class="result-tile-desc" id="instinctDesc">感覚と身体を大切にする者</div>
+                </div>
+
+                <div class="result-tile deepLikes">
+                    <div class="result-tile-title">
+                        <span>💖</span>
+                        <span>好きなもの深掘り</span>
+                    </div>
+                    <div class="result-tile-type">
+                        <span id="deepLikesIcon">🦦</span>
+                        <span id="deepLikesType">カワウソの映画監督</span>
+                    </div>
+                    <div class="result-tile-desc" id="deepLikesDesc">外向的で感覚的、創造的で深い没入を好む</div>
+                </div>
+            </div>
+
+            <div class="analysis-section">
+                <div class="analysis-title">総合分析</div>
+                <div class="analysis-text" id="analysisText">
+                    あなたは外の世界ではリーダーシップを発揮しながら、親との関係では穏やかに受け入れるなど、多面的な人物です。友達の間では信頼される存在で、好きなことには情熱を傾け、譲れないことに関しては信念を貫きます。
+                </div>
+            </div>
+
+            <div class="keywords-section">
+                <div class="keywords-title">私はこんな人です</div>
+                <div class="keywords-list" id="keywordsList">
+                    <div class="keyword-tag">リーダーシップ</div>
+                    <div class="keyword-tag">創意的</div>
+                    <div class="keyword-tag">信念の人</div>
+                    <div class="keyword-tag">感性豊か</div>
+                </div>
+            </div>
+
+            <div id="invitationContainer" style="display: none;">
+                <div class="invitation-section">
+                    <div class="invitation-title">
+                        <span>💖</span>
+                        <span>友達を招待する</span>
+                    </div>
+                    <div class="invitation-codes" id="invitationCodesList">
+                    </div>
+                    <div class="invitation-counter" id="invitationCounter">
+                        残り3名招待できます
+                    </div>
+                </div>
+            </div>
+
+            <div class="share-section" id="shareSection">
+                <button class="btn-line" id="lineBtn">LINE友だち2人に送る</button>
+                <button class="btn-twitter" id="twitterBtn">𝕏でシェア</button>
+                <button class="btn-save" id="saveBtn">画像として保存</button>
+                <button class="btn-retry" id="retryBtn">もう一度作成</button>
+            </div>
+
+            <div id="shareFlow" style="display: none;">
+                <div class="share-flow">
+                    <div class="share-flow-title" id="shareFlowTitle">1人目の友達に送ります</div>
+                    <div class="share-flow-step" id="shareFlowStep">LINEアプリが開きます。シェアボタンをタップしてください。</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 2: About -->
+<div class="page page-about">
+    <div class="container">
+        <div class="about-content">
+            <h2>7つの診断について</h2>
+            <p>このプロフィールシステムは、心理学と人格理論に基づいた7つの診断を組み合わせています。</p>
+
+            <h3>🎒 成長記憶診断</h3>
+            <p>あなたの幼少期から青年期の経験が形作った、基本的な思考パターンと行動様式を診断します。これは「社会的自己」を表現します。</p>
+
+            <h3>👨‍👩‍👧 親子関係診断</h3>
+            <p>親との関係の中で培われた、無意識の反応パターンと心理的な傾向を診断します。これは「家族的自己」を表現します。</p>
+
+            <h3>🤝 友達関係診断</h3>
+            <p>友人や同朋との関係における自分の役割や行動パターンを診断します。これは「社交的自己」を表現します。</p>
+
+            <h3>🔥 好きなこと診断</h3>
+            <p>あなたが情熱を注ぎやすい領域や、本来的な興味・才能を診断します。これは「創造的自己」を表現します。</p>
+
+            <h3>🎯 譲れないこと診断</h3>
+            <p>あなたの核となる価値観や、どんな状況でも守りたい原則を診断します。これは「本質的自己」を表現します。</p>
+
+            <h3>🧬 本能タイプ診断</h3>
+            <p>あなたの根本的な思考様式や、無意識の反応傾向を診断します。これは「本能的自己」を表現します。</p>
+
+            <h3>💖 好きなもの深掘り診断</h3>
+            <p>あなたが本当に没頭できるテーマや、深い興味を持つ領域を診断します。これは「こだわりの自己」を表現し、あなたの多面性をさらに豊かに描き出します。</p>
+
+            <h3>統合プロフィールの意義</h3>
+            <p>これら7つの自己を統合的に見ることで、あなたの複雑で多面的な性格が浮き彫りになります。人間は単一の「type」では説明できない複雑性を持っています。このプロフィールは、その複雑さを認め、尊重するためのツールです。</p>
+
+            <div class="about-nav">
+                <button class="btn-about-back" id="backBtn">戻る</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== INVITATION SYSTEM =====
+    const VALID_CODES = ['LAUNCH1', 'BETA22', 'START3'];
+    let userCodes = [];
+    let isTrial = false;
+
+    function generateInvitationCode() {
+        return Math.random().toString(36).substr(2, 6).toUpperCase();
+    }
+
+    function initializeInvitationSystem() {
+        const storedCodes = localStorage.getItem('userInvitationCodes');
+        if (storedCodes) {
+            userCodes = JSON.parse(storedCodes);
+        }
+    }
+
+    document.getElementById('submitCodeBtn').addEventListener('click', function() {
+        const code = document.getElementById('invitationCode').value.toUpperCase().trim();
+
+        if (VALID_CODES.includes(code)) {
+            localStorage.setItem('invitationAccepted', 'true');
+            proceedToForm();
+        } else {
+            alert('招待コードが正しくありません。もう一度確認してください。');
+        }
+    });
+
+    document.getElementById('trialBtn').addEventListener('click', function() {
+        isTrial = true;
+        localStorage.setItem('isTrial', 'true');
+        proceedToForm();
+    });
+
+    document.getElementById('invitationCode').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            document.getElementById('submitCodeBtn').click();
+        }
+    });
+
+    function proceedToForm() {
+        document.querySelector('.page-gate').classList.remove('active');
+        document.querySelector('.page-input').classList.add('active');
+        currentPage = 0;
+        window.scrollTo(0, 0);
+    }
+
+    function checkGateAccess() {
+        const hasAccess = localStorage.getItem('invitationAccepted');
+        if (hasAccess) {
+            proceedToForm();
+        }
+    }
+
+    // ===== TYPE DATA =====
+    const TYPES = {
+        growth: {
+            "ライオン教官": { icon: "🦁", desc: "堂々と先頭に立ち論理的に導くリーダー" },
+            "ゴールデンレトリバー保育士": { icon: "🐕", desc: "温かく行動的な共感者・育成者" },
+            "フクロウ天文学者": { icon: "🦉", desc: "思考的で客観的な分析者・学者" },
+            "シロハナ研究者": { icon: "🔬", desc: "細部にこだわる正確性の追求者" },
+            "クマ陶芸家": { icon: "🐻", desc: "創造性と感性を大切にする職人" },
+            "オオカミ検事": { icon: "🐺", desc: "正義と原則に厳しい批評家" },
+            "トナカイ運送屋": { icon: "🦌", desc: "柔軟性と実行力を兼ねた実務家" },
+            "イルカ漁師": { icon: "🐬", desc: "社交的で瞬発力に優れた行動派" },
+            "キツネ香水職人": { icon: "🦊", desc: "洗練された感覚と独自の視点を持つ者" },
+            "ワニ庭師": { icon: "🐊", desc: "冷静で環境を整える調整者" },
+            "ダチョウ画家": { icon: "🚶", desc: "自由奔放で創意的な表現者" },
+            "ハト平和主義者": { icon: "🕊️", desc: "調和と安定を求める平和愛好者" },
+            "ヒグマ山岳ガイド": { icon: "🏔️", desc: "経験と身体感覚を大切にする者" },
+            "アルパカ占い師": { icon: "🦙", desc: "直感と精神性を重視する瞑想者" },
+            "ペンギン氷河職人": { icon: "🐧", desc: "堅実で規律正しい職人・職業人" },
+            "カワウソ音楽家": { icon: "🦦", desc: "遊び心と躍動感に満ちた創造者" }
+        },
+        parent: {
+            "清流の癒者": { icon: "🌊", desc: "柔らかく穏やかに受け入れる癒しの存在" },
+            "炎の戦士": { icon: "🔥", desc: "情熱的で力強く立ち向かう戦闘的な存在" },
+            "森の哲学者": { icon: "🌲", desc: "思索的で深い智慧を持つ瞑想者" },
+            "星の夢見人": { icon: "⭐", desc: "理想主義的で夢見がちな憧れの存在" },
+            "山の建築家": { icon: "⛰️", desc: "構造的で基盤を整える建築者" },
+            "海の冒険家": { icon: "🌊", desc: "冒険心と開放性に満ちた冒険者" },
+            "風の解放者": { icon: "💨", desc: "自由と柔軟性を重視する解放者" },
+            "石の堅守者": { icon: "🪨", desc: "不動で堅実な原則の守り手" },
+            "光の導き手": { icon: "💡", desc: "明確な方向を示す指導者" },
+            "月の思索家": { icon: "🌙", desc: "内省的で感受性豊かな思想家" },
+            "花の育成者": { icon: "🌸", desc: "優しく育てる保育者的存在" },
+            "嵐の革新者": { icon: "⛈️", desc: "激動と変化をもたらす革新者" },
+            "根の繋ぎ手": { icon: "🌿", desc: "関係を深める絆の創造者" },
+            "虹の虹": { icon: "🌈", desc: "多様性と包括性を体現する者" },
+            "雪の静寂": { icon: "❄️", desc: "静かで清潔な瞑想的存在" },
+            "砂漠の旅人": { icon: "🏜️", desc: "孤独を厭わない独立的な旅人" }
+        },
+        friend: {
+            "懐旧の語り部": { icon: "📖", desc: "過去を大切にする語り部" },
+            "青年の開拓者": { icon: "🔨", desc: "新しい道を切り開く開拓者" },
+            "賢人の思索者": { icon: "🧙", desc: "深い思考と知恵で友人を導く存在" },
+            "詩人の瞑想者": { icon: "✍️", desc: "感性的で内省的な芸術家" },
+            "職人の磨き人": { icon: "🛠️", desc: "技術を磨き完璧を求める職人" },
+            "正義の執行者": { icon: "⚖️", desc: "原則と正義を貫く執行者" },
+            "使者の仲立ち人": { icon: "📬", desc: "人と人を結ぶ橋渡し役" },
+            "漁師の道標": { icon: "🎣", desc: "実践的で方向を示す指標者" },
+            "魔術師の幻想者": { icon: "🎩", desc: "想像力と魔法で心を惹く者" },
+            "庭師の調整者": { icon: "🌱", desc: "調和と成長を促す調整者" },
+            "芸術家の躍動者": { icon: "🎨", desc: "創意と表現で輝きを放つ者" },
+            "僧侶の瞑想者": { icon: "🙏", desc: "精神性と悟りを求める修行者" },
+            "登山家の冒険者": { icon: "⛺", desc: "目標達成と冒険を愛する者" },
+            "占い師の導き手": { icon: "🔮", desc: "直感と洞察で道を照らす者" },
+            "工作師の革新者": { icon: "⚙️", desc: "変化と改革をもたらす革新者" },
+            "音楽家の調和者": { icon: "🎵", desc: "調和と共鳴を創造する者" }
+        },
+        passion: {
+            "探偵の謎解き": { icon: "🔍", desc: "謎と秘密を解き明かすことに夢中" },
+            "英雄の冒険": { icon: "⚔️", desc: "困難に立ち向かい勝利を目指す冒険" },
+            "学者の研究": { icon: "📚", desc: "知識を追求し理解を深める研究" },
+            "詩人の表現": { icon: "✨", desc: "感情と美を表現することに没頭" },
+            "職人の創造": { icon: "🎭", desc: "ものを作り完璧を求める創造" },
+            "戦士の闘争": { icon: "💪", desc: "目標に向かって全力で闘うこと" },
+            "商人の取引": { icon: "💼", desc: "価値交換と営利を追求する商売" },
+            "漁師の収穫": { icon: "🎣", desc: "豊かな収穫と実りを求める行為" },
+            "魔術師の実験": { icon: "🔬", desc: "可能性を試す実験と発見" },
+            "庭師の育成": { icon: "🌱", desc: "生命を育てることの喜び" },
+            "喜劇俳優の娯楽": { icon: "🎪", desc: "笑いと楽しみを創造すること" },
+            "僧侶の修行": { icon: "🧘", desc: "精神修養と悟りの追求" },
+            "登山家の達成": { icon: "🏔️", desc: "目標達成の充実感と達成感" },
+            "占い師の洞察": { icon: "🔮", desc: "人間と世界の理解を深めること" },
+            "建築家の構築": { icon: "🏗️", desc: "大きなものを構築すること" },
+            "音楽家の演奏": { icon: "🎵", desc: "音と調和で心を動かすこと" }
+        },
+        values: {
+            "真実の追求者": { icon: "💎", desc: "嘘のない真実を絶対視する" },
+            "自由の求道者": { icon: "🕊️", desc: "規制なき自由を何より大切にする" },
+            "知識の堅守者": { icon: "📖", desc: "学習と理解を生涯追求する" },
+            "美の愛好者": { icon: "🌸", desc: "美しさと優雅さを何より重視する" },
+            "完璧の追求者": { icon: "✨", desc: "最高の完成度を常に目指す" },
+            "正義の擁護者": { icon: "⚖️", desc: "原則と正義を何が何でも守る" },
+            "調和の創出者": { icon: "🎵", desc: "平和と調和を最優先とする" },
+            "豊かさの開拓者": { icon: "🌾", desc: "豊かな生活と発展を追求する" },
+            "可能性の探究者": { icon: "🚀", desc: "限界を超える可能性を求める" },
+            "自然の保護者": { icon: "🌍", desc: "自然と生態系の保護に注力する" },
+            "喜びの伝播者": { icon: "😊", desc: "自他の喜びと幸福を最優先" },
+            "心の平穏者": { icon: "🧘", desc: "内的な平静と落ち着きを重視" },
+            "成長の求進者": { icon: "📈", desc: "継続的成長と進歩を価値とする" },
+            "愛の実践者": { icon: "💕", desc: "愛と思いやりを行動で示す" },
+            "秩序の維持者": { icon: "🗂️", desc: "秩序と組織性を保つことが重要" },
+            "創意の発現者": { icon: "🎨", desc: "独創性と新しさの創造を重視" }
+        },
+        instinct: {
+            "思考の静寂": { icon: "🧠", desc: "思考と論理で世界を解釈する" },
+            "感覚の舞踏": { icon: "💃", desc: "五感と物質的快適さを重視する" },
+            "直感の光": { icon: "⚡", desc: "直感と瞬時の判断を信頼する" },
+            "本能の炎": { icon: "🔥", desc: "原始的な欲求と情動を大切にする" },
+            "理性の塔": { icon: "🗼", desc: "純粋な理性と客観性を最優先" },
+            "感情の泉": { icon: "💧", desc: "感情と心情を最大の指標とする" },
+            "身体の脈動": { icon: "💓", desc: "身体感覚と運動感を信頼する" },
+            "精神の連鎖": { icon: "⛓️", desc: "精神的な繋がりを重視する" },
+            "時間の流れ": { icon: "⏳", desc: "時系列と歴史的視点を重視" },
+            "空間の広がり": { icon: "🌌", desc: "空間認識と広大な視点を持つ" },
+            "関係の網": { icon: "🕸️", desc: "人間関係と相互作用を中心に" },
+            "意味の探求": { icon: "🎯", desc: "意味づけと価値判断を求める" },
+            "価値の計量": { icon: "⚖️", desc: "効率性と利益を計算する" },
+            "力の顕現": { icon: "💪", desc: "力と支配を本能的に求める" },
+            "影の深み": { icon: "🌑", desc: "無意識と深層心理に関心を持つ" },
+            "光の輝き": { icon: "☀️", desc: "希望と可能性に惹かれやすい" }
+        },
+        deepLikes: {
+            "カワウソの映画監督": { icon: "🦦", desc: "外向的で感覚的、創造的で深い没入を好む" },
+            "イルカのイベントプランナー": { icon: "🐬", desc: "社交的で多彩な創造を楽しむ" },
+            "ゴールデンレトリバーのソムリエ": { icon: "🐕", desc: "人と分かち合う深い体験を愛する" },
+            "インコのDJ": { icon: "🦜", desc: "刺激と楽しさを広く共有する" },
+            "ハヤブサの建築家": { icon: "🦅", desc: "論理的で壮大な創造に燃える" },
+            "キツネの起業家": { icon: "🦊", desc: "戦略的に多角展開する開拓者" },
+            "フクロウのワインコレクター": { icon: "🦉", desc: "知的な深い趣味を追求する" },
+            "タカのジャーナリスト": { icon: "🦅", desc: "広い世界を知的に楽しむ" },
+            "ネコの陶芸家": { icon: "🐱", desc: "静かで繊細な創造を好む" },
+            "ウサギの水彩画家": { icon: "🐰", desc: "柔らかく多様な表現を愛する" },
+            "コアラの茶道家": { icon: "🐨", desc: "静かに深く味わうことを好む" },
+            "リスの植物採集家": { icon: "🐿️", desc: "自然の中の小さな発見を愛する" },
+            "クジラの哲学者": { icon: "🐋", desc: "深遠な思考と創造に没頭する" },
+            "カメレオンのプログラマー": { icon: "🦎", desc: "多様な知的創造を楽しむ" },
+            "フクロウの古書収集家": { icon: "🦉", desc: "知の深い探求を好む" },
+            "ヤマネコの天体観測者": { icon: "🐱", desc: "静かに広い世界を観察する" }
+        }
+    };
+
+    // ===== STATE MANAGEMENT =====
+    let currentPage = 0;
+    let shareCount = 0;
+    let profileData = {};
+
+    const pages = document.querySelectorAll('.page');
+
+    function showPage(pageIndex) {
+        pages.forEach(p => p.classList.remove('active'));
+        pages[pageIndex].classList.add('active');
+        currentPage = pageIndex;
+        window.scrollTo(0, 0);
+    }
+
+    // ===== FORM HANDLING =====
+    document.getElementById('profileForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        profileData = {
+            nickname: document.getElementById('nickname').value,
+            growth: document.getElementById('growth').value,
+            parent: document.getElementById('parent').value,
+            friend: document.getElementById('friend').value,
+            passion: document.getElementById('passion').value,
+            values: document.getElementById('values').value,
+            instinct: document.getElementById('instinct').value,
+            deepLikes: document.getElementById('deepLikes').value,
+            date: new Date().toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' })
+        };
+
+        displayProfile();
+        generateInvitationCodes();
+        showPage(1);
+        shareCount = 0;
+    });
+
+    function displayProfile() {
+        document.getElementById('displayNickname').textContent = profileData.nickname;
+        document.getElementById('displayDate').textContent = '作成日：' + profileData.date;
+
+        // Growth
+        let growthData = TYPES.growth[profileData.growth];
+        document.getElementById('growthIcon').textContent = growthData.icon;
+        document.getElementById('growthType').textContent = profileData.growth;
+        document.getElementById('growthDesc').textContent = growthData.desc;
+
+        // Parent
+        let parentData = TYPES.parent[profileData.parent];
+        document.getElementById('parentIcon').textContent = parentData.icon;
+        document.getElementById('parentType').textContent = profileData.parent;
+        document.getElementById('parentDesc').textContent = parentData.desc;
+
+        // Friend
+        let friendData = TYPES.friend[profileData.friend];
+        document.getElementById('friendIcon').textContent = friendData.icon;
+        document.getElementById('friendType').textContent = profileData.friend;
+        document.getElementById('friendDesc').textContent = friendData.desc;
+
+        // Passion
+        let passionData = TYPES.passion[profileData.passion];
+        document.getElementById('passionIcon').textContent = passionData.icon;
+        document.getElementById('passionType').textContent = profileData.passion;
+        document.getElementById('passionDesc').textContent = passionData.desc;
+
+        // Values
+        let valuesData = TYPES.values[profileData.values];
+        document.getElementById('valuesIcon').textContent = valuesData.icon;
+        document.getElementById('valuesType').textContent = profileData.values;
+        document.getElementById('valuesDesc').textContent = valuesData.desc;
+
+        // Instinct
+        let instinctData = TYPES.instinct[profileData.instinct];
+        document.getElementById('instinctIcon').textContent = instinctData.icon;
+        document.getElementById('instinctType').textContent = profileData.instinct;
+        document.getElementById('instinctDesc').textContent = instinctData.desc;
+
+        // Deep Likes
+        let deepLikesData = TYPES.deepLikes[profileData.deepLikes];
+        document.getElementById('deepLikesIcon').textContent = deepLikesData.icon;
+        document.getElementById('deepLikesType').textContent = profileData.deepLikes;
+        document.getElementById('deepLikesDesc').textContent = deepLikesData.desc;
+
+        // Generate Analysis Text
+        generateAnalysisText();
+
+        // Generate Keywords
+        generateKeywords();
+    }
+
+    function generateAnalysisText() {
+        const growth = profileData.growth;
+        const parent = profileData.parent;
+        const friend = profileData.friend;
+        const passion = profileData.passion;
+        const values = profileData.values;
+        const instinct = profileData.instinct;
+        const deepLikes = profileData.deepLikes;
+
+        const analysisText = `あなたは外の世界では${growth}のようにリーダーシップを発揮しながら、親との関係では${parent}のように穏やかに関係を築きます。友達の間では${friend}として信頼され、好きなことには${passion}のように没頭します。譲れないことに関しては${values}のように信念を貫き、本能的には${instinct}として行動します。そして深い没頭のレベルでは${deepLikes}のような側面を持つ、${profileData.nickname}さんは、多面的で複雑な人格を持つ個性的な人物です。`;
+
+        document.getElementById('analysisText').textContent = analysisText;
+    }
+
+    function generateKeywords() {
+        const keywords = [];
+
+        // Growth keywords
+        if (profileData.growth.includes('ライオン') || profileData.growth.includes('英雄')) {
+            keywords.push('リーダーシップ');
+        }
+        if (profileData.growth.includes('ゴールデンレトリバー')) {
+            keywords.push('共感性');
+        }
+        if (profileData.growth.includes('フクロウ')) {
+            keywords.push('分析的');
+        }
+
+        // Passion keywords
+        if (profileData.passion.includes('創造')) {
+            keywords.push('創意的');
+        }
+        if (profileData.passion.includes('芸術')) {
+            keywords.push('表現力');
+        }
+        if (profileData.passion.includes('冒険')) {
+            keywords.push('冒険心');
+        }
+
+        // Values keywords
+        if (profileData.values.includes('正義')) {
+            keywords.push('信念の人');
+        }
+        if (profileData.values.includes('自由')) {
+            keywords.push('独立心');
+        }
+        if (profileData.values.includes('調和')) {
+            keywords.push('調和力');
+        }
+
+        // Add default keywords if needed
+        if (keywords.length < 4) {
+            keywords.push('多面的');
+            keywords.push('感性豊か');
+        }
+
+        const keywordsList = document.getElementById('keywordsList');
+        keywordsList.innerHTML = '';
+        keywords.slice(0, 4).forEach(kw => {
+            const tag = document.createElement('div');
+            tag.className = 'keyword-tag';
+            tag.textContent = kw;
+            keywordsList.appendChild(tag);
+        });
+    }
+
+    function generateInvitationCodes() {
+        const codes = [generateInvitationCode(), generateInvitationCode(), generateInvitationCode()];
+        userCodes = codes;
+        localStorage.setItem('userInvitationCodes', JSON.stringify(codes));
+
+        const codesList = document.getElementById('invitationCodesList');
+        codesList.innerHTML = '';
+
+        codes.forEach((code, index) => {
+            const card = document.createElement('div');
+            card.className = 'invitation-code-card';
+
+            const codeText = document.createElement('div');
+            codeText.className = 'invitation-code-text';
+            codeText.textContent = code;
+
+            const actions = document.createElement('div');
+            actions.className = 'invitation-code-actions';
+
+            const copyBtn = document.createElement('button');
+            copyBtn.className = 'btn-copy';
+            copyBtn.textContent = '招待コードをコピー';
+            copyBtn.type = 'button';
+
+            copyBtn.addEventListener('click', function() {
+                navigator.clipboard.writeText(code).then(() => {
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = 'コピーしました！';
+                    setTimeout(() => {
+                        copyBtn.textContent = originalText;
+                    }, 2000);
+                });
+            });
+
+            actions.appendChild(copyBtn);
+            card.appendChild(codeText);
+            card.appendChild(actions);
+            codesList.appendChild(card);
+        });
+
+        document.getElementById('invitationContainer').style.display = 'block';
+    }
+
+    // ===== LINE SHARING =====
+    document.getElementById('lineBtn').addEventListener('click', function() {
+        shareCount++;
+
+        if (shareCount === 1) {
+            openLineShare();
+            updateShareFlow();
+        } else if (shareCount === 2) {
+            openLineShare();
+            updateShareFlow();
+        } else if (shareCount > 2) {
+            showCompletion();
+        }
+    });
+
+    function openLineShare() {
+        const text = '【' + profileData.nickname + 'の性格プロフィール】\n\n' +
+            '🎒成長記憶: ' + profileData.growth + '\n' +
+            '👨‍👩‍👧親子関係: ' + profileData.parent + '\n' +
+            '🤝友達関係: ' + profileData.friend + '\n' +
+            '🔥好きなこと: ' + profileData.passion + '\n' +
+            '🎯譲れないこと: ' + profileData.values + '\n' +
+            '🧬本能タイプ: ' + profileData.instinct + '\n' +
+            '💖好きなもの深掘り: ' + profileData.deepLikes + '\n\n' +
+            'あなたも診断してみて！\n#性格診断プロフィール';
+
+        window.open('https://line.me/R/msg/text/?' + encodeURIComponent(text));
+    }
+
+    function updateShareFlow() {
+        const shareFlow = document.getElementById('shareFlow');
+        const shareBtn = document.getElementById('lineBtn');
+        const shareSection = document.getElementById('shareSection');
+
+        shareFlow.style.display = 'block';
+
+        if (shareCount === 1) {
+            document.getElementById('shareFlowTitle').textContent = '1人目に送信完了！';
+            document.getElementById('shareFlowStep').textContent = '2人目の友達に送ります。シェアボタンをタップしてください。';
+            shareBtn.textContent = 'LINE友だち2人目に送る';
+        } else if (shareCount === 2) {
+            document.getElementById('shareFlowTitle').textContent = '2人目に送信完了！';
+            document.getElementById('shareFlowStep').textContent = 'ご友人とシェアしていただきありがとうございます！';
+            shareBtn.textContent = 'シェア完了！';
+            shareBtn.disabled = true;
+            setTimeout(createConfetti, 300);
+        }
+    }
+
+    function showCompletion() {
+        const shareFlow = document.getElementById('shareFlow');
+        shareFlow.style.display = 'block';
+        document.getElementById('shareFlowTitle').textContent = '完了！';
+        document.getElementById('shareFlowStep').textContent = 'プロフィールをシェアしていただきありがとうございます。';
+    }
+
+    function createConfetti() {
+        for (let i = 0; i < 30; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = -10 + 'px';
+            confetti.textContent = ['🎉', '✨', '🌟', '💫'][Math.floor(Math.random() * 4)];
+            confetti.style.fontSize = '24px';
+            confetti.style.opacity = '1';
+            confetti.style.animation = 'fall ' + (2 + Math.random() * 1) + 's linear forwards';
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 3000);
+        }
+    }
+
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // ===== TWITTER SHARING =====
+    document.getElementById('twitterBtn').addEventListener('click', function() {
+        const text = profileData.nickname + 'の性格プロフィール: ' + profileData.growth + ' | ' + profileData.parent + ' | ' + profileData.friend + ' | ' + profileData.passion + ' | ' + profileData.values + ' | ' + profileData.instinct + ' | ' + profileData.deepLikes + ' #性格診断プロフィール';
+        window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text));
+    });
+
+    // ===== SAVE AS IMAGE =====
+    document.getElementById('saveBtn').addEventListener('click', function() {
+        alert('スクリーンショット機能：お使いのデバイスのスクリーンショット機能を使用して、プロフィールカードを画像として保存できます。');
+    });
+
+    // ===== RETRY BUTTON =====
+    document.getElementById('retryBtn').addEventListener('click', function() {
+        document.getElementById('profileForm').reset();
+        showPage(0);
+        shareCount = 0;
+    });
+
+    // ===== ABOUT PAGE =====
+    document.getElementById('aboutBtn').addEventListener('click', function() {
+        showPage(2);
+    });
+
+    document.getElementById('backBtn').addEventListener('click', function() {
+        showPage(0);
+    });
+
+    // ===== INITIALIZE =====
+    initializeInvitationSystem();
+    checkGateAccess();
+</script>
+
+</body>
+</html>

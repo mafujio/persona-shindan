@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta property="og:title" content="譲れないこと性格診断">
+    <meta property="og:description" content="価値観16タイプ診断。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="description" content="価値観16タイプ診断。">
+    <meta name="twitter:card" content="summary">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>譲れないもの性格診断 v2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'ヒラギノ角ゴ Pro', 'メイリオ', sans-serif;
+            background: #faf8f5;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        .show {
+            display: block !important;
+        }
+
+        /* ===== S0: HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .hero-sym {
+            font-size: 72px;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+            letter-spacing: 8px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin: 20px 0;
+            color: #2c3e50;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .hero-tag {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .hero-meta {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            max-width: 700px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .hero-meta h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #8B0000;
+            font-weight: 700;
+        }
+
+        .hero-meta ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .hero-meta li {
+            margin: 15px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .hero-meta strong {
+            color: #8B0000;
+            font-weight: 600;
+        }
+
+        .hero-cta {
+            padding: 16px 48px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #8B0000 0%, #660000 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.3);
+        }
+
+        .hero-cta:active {
+            transform: translateY(0);
+        }
+
+        /* ===== S1: QUIZ ===== */
+        .quiz {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px;
+        }
+
+        .quiz-w {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-top {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-top h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .era {
+            display: inline-block;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .quiz-n {
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        .pbar {
+            width: 100%;
+            height: 6px;
+            background: #ecf0f1;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .pfill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B0000 0%, #86BBD8 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .qq {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .qq-text {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* Scenario questions (4-choice) */
+        .qsc {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .opt {
+            padding: 16px;
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+        }
+
+        .opt:hover {
+            background: #efefef;
+            border-color: #8B0000;
+        }
+
+        .opt.active {
+            background: #8B0000;
+            color: white;
+            border-color: #8B0000;
+        }
+
+        .om {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 2px solid #bbb;
+            border-radius: 50%;
+            margin-right: 12px;
+            vertical-align: middle;
+            transition: all 0.2s ease;
+        }
+
+        .opt.active .om {
+            background: white;
+            border-color: white;
+            box-shadow: inset 0 0 0 4px #8B0000;
+        }
+
+        /* Likert questions (5-point scale) */
+        .likert-row {
+            display: flex;
+            gap: 6px;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .likert-btn {
+            flex: 1;
+            min-width: 50px;
+            padding: 12px 8px;
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            color: #555;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .likert-btn:hover {
+            background: #efefef;
+            border-color: #8B0000;
+        }
+
+        .likert-btn.selected {
+            background: #8B0000;
+            color: white;
+            border-color: #8B0000;
+        }
+
+        .likert-labels {
+            display: flex;
+            gap: 6px;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 11px;
+            color: #999;
+            flex-wrap: wrap;
+        }
+
+        .likert-labels span {
+            flex: 1;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        /* ===== S2: LOADING ===== */
+        .ld {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px;
+        }
+
+        .ld-vis {
+            margin-bottom: 30px;
+        }
+
+        .ld-r {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+
+        .ld-c {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid #8B0000;
+            border-radius: 50%;
+            opacity: 0;
+            animation: ldanim 1.2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+        }
+
+        .ld-c:nth-child(1) {
+            animation-delay: -0.36s;
+        }
+
+        .ld-c:nth-child(2) {
+            animation-delay: -0.24s;
+        }
+
+        .ld-c:nth-child(3) {
+            animation-delay: -0.12s;
+        }
+
+        @keyframes ldanim {
+            0% {
+                top: 36px;
+                left: 36px;
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                top: 0;
+                left: 0;
+                width: 72px;
+                height: 72px;
+                opacity: 0;
+            }
+        }
+
+        .ld-t {
+            font-size: 18px;
+            color: #2c3e50;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ===== S3: RESULT ===== */
+        .res {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px 60px;
+        }
+
+        .res-w {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .rcard {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            margin-bottom: 30px;
+        }
+
+        .rban {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #8B0000 0%, #660000 100%);
+            color: white;
+        }
+
+        .rcode {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .ricon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .rname {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .rsub {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .rbody {
+            padding: 40px;
+        }
+
+        .rbody h3 {
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #8B0000;
+            font-weight: 700;
+        }
+
+        .rbody p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .rbody h4 {
+            font-size: 16px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .rbody ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .rbody li {
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* Axes display */
+        .axes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 600px) {
+            .axes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ax {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .ax-l {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .ax-bar {
+            width: 100%;
+            height: 8px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .ax-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8B0000 0%, #86BBD8 100%);
+            width: 50%;
+            transition: width 0.5s ease;
+        }
+
+        .ax-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        /* Result sections */
+        .rsec {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            border-left: 4px solid #8B0000;
+        }
+
+        .rsec-t {
+            font-size: 16px;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 15px;
+        }
+
+        .dot {
+            margin-left: 15px;
+            padding: 10px 0;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .rtxt {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .ttag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #666;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .t-j {
+            background: rgba(139, 0, 0, 0.1);
+            color: #8B0000;
+        }
+
+        .t-a {
+            background: rgba(47, 72, 88, 0.1);
+            color: #2F4858;
+        }
+
+        .t-t {
+            background: rgba(134, 187, 216, 0.1);
+            color: #86BBD8;
+        }
+
+        /* Compatibility */
+        .compat {
+            margin-top: 30px;
+        }
+
+        .compat h4 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .comp-g {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .comp {
+            padding: 12px;
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .comp:hover {
+            border-color: #8B0000;
+            box-shadow: 0 4px 12px rgba(139, 0, 0, 0.2);
+        }
+
+        .comp-c {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .comp-n {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Premium section */
+        .prem {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff9f5 0%, #f9f5f0 100%);
+            border-radius: 12px;
+            border: 2px solid #86BBD8;
+        }
+
+        .prem-pr {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Action buttons */
+        .acts {
+            display: flex;
+            gap: 12px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #8B0000 0%, #660000 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .shr {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px 28px;
+            background: white;
+            color: #8B0000;
+            border: 2px solid #8B0000;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .shr:hover {
+            background: #f5f5f5;
+        }
+
+        /* ===== S4: GALLERY ===== */
+        .gal {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0e8 100%);
+            padding: 40px 20px;
+        }
+
+        .gal-w {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gal-w h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .gal-w > p {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .gg {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .gc {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gc:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .gc-h {
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .gc-i {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .gc-n {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .gc-b {
+            padding: 20px;
+        }
+
+        .gc-s {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+
+        .gc-d {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+            height: 80px;
+            overflow: hidden;
+        }
+
+        /* Bottom navigation */
+        .nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #ecf0f1;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .nav a {
+            padding: 8px 16px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            background: #8B0000;
+            color: white;
+        }
+
+        .nav a.active {
+            background: #8B0000;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-sym {
+                font-size: 56px;
+            }
+
+            .hero-meta {
+                padding: 20px;
+            }
+
+            .rban {
+                padding: 30px 20px;
+            }
+
+            .ricon {
+                font-size: 60px;
+            }
+
+            .rname {
+                font-size: 24px;
+            }
+
+            .gg {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+
+            .nav {
+                gap: 8px;
+                padding: 8px 12px;
+            }
+
+            .nav a {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero-sym {
+                font-size: 48px;
+            }
+
+            .qq {
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .qq-text {
+                font-size: 16px;
+            }
+
+            .opt {
+                padding: 14px;
+                font-size: 13px;
+            }
+
+            .likert-btn {
+                min-width: 40px;
+                padding: 10px 6px;
+                font-size: 11px;
+            }
+
+            .likert-labels span {
+                font-size: 10px;
+            }
+
+            .rban {
+                padding: 20px;
+            }
+
+            .ricon {
+                font-size: 48px;
+            }
+
+            .rname {
+                font-size: 20px;
+            }
+
+            .rbody {
+                padding: 20px;
+            }
+
+            .axes {
+                gap: 12px;
+            }
+
+            .gg {
+                grid-template-columns: 1fr;
+            }
+
+            .acts {
+                flex-direction: column;
+            }
+
+            .btn, .shr {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero show" id="s0">
+    <div class="hero-sym">信 芯 義</div>
+    <h1>譲れないものが、あなたの芯になる。</h1>
+    <div class="hero-tag">KOHLBERG × SCHWARTZ × JUNG</div>
+
+    <div class="hero-meta">
+        <h2>本診断の3つの理論的柱</h2>
+        <ul>
+            <li><strong>コールバーグ道徳発達理論</strong>：Lawrence Kohlbergの6段階の道徳性発達理論に基づき、あなたの倫理的判断の段階と価値観の成熟度を測定します。義務・正義・相互性の発達水準を理解します。</li>
+            <li><strong>シュワルツの価値理論</strong>：Shalom Schwartzの普遍的価値理論に基づき、内的価値（内なる声）vs 外的価値（社会的規範）、また調和重視 vs 正義重視の軸から、あなたが譲れない核心的価値を特定します。</li>
+            <li><strong>ユング心理学と道徳経</strong>：C.G.ユングの影の統合と老子『道徳経』の道徳観を組み合わせ、あなたが社会正義と個人的調和のいずれを優先するか、また内向的・外向的表現様式を理解します。</li>
+        </ul>
+    </div>
+
+    <button class="hero-cta" id="startBtn">診断をはじめる</button>
+
+    <div style="margin-top: 30px; text-align: center; color: #999; font-size: 13px;">
+        所要時間：約3〜5分 | 12の質問に答えます
+    </div>
+</div>
+
+<div class="quiz hide" id="s1">
+    <div class="quiz-w">
+        <div class="quiz-top">
+            <h2 id="quizTitle">あなたの価値観</h2>
+            <div class="era" id="eraLabel">幼稚園 🧸</div>
+        </div>
+        <div class="quiz-n"><span id="qNum">1</span>/12</div>
+        <div class="pbar">
+            <div class="pfill" id="pbar"></div>
+        </div>
+        <div class="qq" id="questionContainer">
+        </div>
+    </div>
+</div>
+
+<div class="ld hide" id="s2">
+    <div class="ld-vis">
+        <div class="ld-r">
+            <div class="ld-c"></div>
+            <div class="ld-c"></div>
+            <div class="ld-c"></div>
+        </div>
+    </div>
+    <div class="ld-t">あなたの譲れないものを分析中...</div>
+</div>
+
+<div class="res hide" id="s3">
+    <div class="res-w" id="resultContent">
+    </div>
+</div>
+
+<div class="gal hide" id="s4">
+    <div class="gal-w">
+        <h2>全16タイプのギャラリー</h2>
+        <p>あなたの診断に関わらず、全てのタイプの特性を探索してください</p>
+        <div class="gg" id="typeGallery">
+        </div>
+    </div>
+</div>
+
+<nav class="nav" id="nav" style="display: none;">
+    <a href="javascript:void(0)" class="nav-home" data-page="0">ホーム</a>
+    <a href="javascript:void(0)" class="nav-quiz" data-page="1">診断</a>
+    <a href="javascript:void(0)" class="nav-result" data-page="3" style="display: none;">結果</a>
+    <a href="javascript:void(0)" class="nav-gallery" data-page="4">ギャラリー</a>
+</nav>
+
+<script>
+const TYPES = {
+    "義内声自": { name: "オオカミの検事", icon: "🐺", color: "#8B0000", gradient: "linear-gradient(135deg, #8B0000 0%, #660000 100%)", sub: "内なる正義を貫く孤高の戦士", desc: "コールバーグの段階5-6（社会契約から普遍的倫理原則）にあり、内的良心に従って正義を実行する。社会的規範よりも自らの道徳的信念を優先し、たとえ孤立しても貫徹する。シュワルツの価値軸では自己超越と保全性を両立。ユングの陰影統合により、自己の暗い側面も含めて理解し、より成熟した正義感を持つ。", kohler: "段階5-6: 社会契約に基づきながらも、普遍的な道徳原則に従う。個人の良心が社会的規範を超越。", schwartz: "内的価値 × 正義重視: Schwartz理論における自己超越値が強く、普遍性・博愛を重視。", jung: "内向的思考(Ti)主機能で、自己の内的論理と道徳感を統合。影として外向的感情(Fe)の抑圧。", adler: "ライフタスク達成において正義への献身を優先。共同体感覚が強く、個人的利益を譲る。", tao: "『道徳経』第1章『道可道』の超越的正義観。無為自然ではなく、強い意志で正義を実践。", str: ["揺るがない正義感", "内的良心の厳格な実行", "不正への勇敢な異議申し立て", "原則を貫く強い意志", "自己犠牲的な献身"], shd: "影として感情的鈍感さと孤立傾向。正義の名の下に人間関係を損傷。完全さの追求による疲弊。", grw: "Jungの劣等機能である外向的感情(Fe)との統合を通じて、正義と共感のバランスを取る。", good: ["義内声他", "義外声自"], caut: ["和内黙自", "和外声他"], ax: {価値軸: 85, 源泉軸: 15, 表明軸: 75, 守護軸: 25} },
+    "義内声他": { name: "ライオンの弁護士", icon: "🦁", color: "#8B0000", gradient: "linear-gradient(135deg, #8B0000 0%, #660000 100%)", sub: "弱者のために立ち上がる正義の人", desc: "コールバーグ段階5-6の正義感を持ちながら、同時にシュワルツの博愛的価値を強く持つ。内向的に深く考察しながらも、他者の苦しみに反応して声を上げる。弱者のために自分の能力を使うことを人生の目的とする。ユングの外向的感情(Fe)との協働により、個人の論理と他者への共感を統合。", kohler: "段階5-6: 社会契約を超えた普遍的正義を、他者への配慮とともに追求。", schwartz: "内的価値 × 正義重視 + 博愛的価値: 他者への配慮と正義感を統合。", jung: "内向的思考(Ti)と外向的感情(Fe)の協働。Ti的正義原則をFe的共感で温かく表現。", adler: "最高のライフタスク達成型。愛・職業・社会貢献すべてで他者への貢献を通じた自己実現。", tao: "『道徳経』における理想的な『聖人』。『為さずして為す』の中で自然に他者を守る。", str: ["他者への深い共感", "弱者のための支援行動", "正義と慈悲の統合", "カリスマ的影響力", "社会正義への献身"], shd: "影として、自己犠牲の過度さと燃え尽き。自分の正義観を押し付ける傾向。", grw: "影の統合を通じて、自己犠牲と自己ケアのバランスを学ぶ。『道徳経』の『柔』を体現。", good: ["義内声自", "義外声他"], caut: ["和内声自", "和外黙他"], ax: {価値軸: 80, 源泉軸: 20, 表明軸: 80, 守護軸: 70} },
+    "義内黙自": { name: "クロヒョウの暗号解読者", icon: "🐈‍⬛", color: "#8B0000", gradient: "linear-gradient(135deg, #8B0000 0%, #660000 100%)", sub: "静かに信念を貫く", desc: "コールバーグ段階5-6の道徳性を持ちながら、シュワルツの自己指向性も強い。内的な正義感を持ちながら、それを外部に表現することなく、自らの行動で貫徹する。静かで孤独を好むが、その沈黙の中に揺るがない原則を持つ。ユングの内向的思考(Ti)が強く、他者の評価を必要としない。", kohler: "段階5-6: 内的道徳的信念に基づきながら、それを言語化・外部表現しない選択。", schwartz: "内的価値 × 正義重視 + 自己指向性: 内向的価値観の追求と個人的原則の遵守。", jung: "内向的思考(Ti)主機能で外部表現を最小化。影として外向的感情(Fe)や感覚(Se)の可能性。", adler: "ライフタスク達成において、正義への献身を通じた劣等感の補償。共同体感覚より個人的原則優先。", tao: "『道徳経』第15章『深く識すべからず』の体現。沈黙の中での深い知恵。", str: ["揺るがない信念", "静かな誠実さ", "単独での困難な選択遂行", "内向的深い思索", "一貫性のある行動"], shd: "影として人間関係の回避と孤立。完全さの追求による自己批判と疲弊。", grw: "Jungの劣等機能である外向的感情(Fe)との統合。瞑想と対話で他者とのつながりの価値を学ぶ。", good: ["義内声他", "義外黙他"], caut: ["和外声自", "和内声自"], ax: {価値軸: 80, 源泉軸: 10, 表明軸: 20, 守護軸: 30} },
+    "義内黙他": { name: "クジラの国境なき医師", icon: "🐋", color: "#8B0000", gradient: "linear-gradient(135deg, #8B0000 0%, #660000 100%)", sub: "静かに他者を守る不屈の人", desc: "コールバーグ段階5-6の道徳性と、シュワルツの博愛的価値を強く持つ。内向的で声を上げず、他者への献身を静かに実践する。黙々と働き、支援する姿勢を貫く。ユングの内向的思考(Ti)と外向的感情(Fe)が統合され、他者のニーズを深く理解しながら、言語化せずに行動で示す。", kohler: "段階5-6: 普遍的正義と他者への配慮を静かな行動で実践。", schwartz: "内的価値 × 正義重視 + 博愛的価値: 自己超越値が極めて高く他者への献身が最優先。", jung: "内向的思考(Ti)と外向的感情(Fe)の完全な統合。深い思慮と共感で他者を支援。", adler: "最高のライフタスク達成型。他者への貢献を通じた自己実現。社会への奉仕を人生の目的に。", tao: "『道徳経』の最高理想。『為さずして為す』の中で自然に他者を守る『玄同』の状態。", str: ["他者への深い献身", "静かな不屈の精神", "黙々とした実行力", "状況への適応能力", "自己を後にする姿勢"], shd: "影として自分のニーズの無視と燃え尽き。他者への過度な献身による依存形成。", grw: "影の統合を通じて、自己ケアと他者ケアのバランスを学ぶ。『道徳経』の『柔』を体現。", good: ["義内声他", "義外黙自"], caut: ["和内黙他", "和外声他"], ax: {価値軸: 75, 源泉軸: 20, 表明軸: 15, 守護軸: 80} },
+    "義外声自": { name: "タカの裁判官", icon: "🦅", color: "#8B0000", gradient: "linear-gradient(135deg, #8B0000 0%, #660000 100%)", sub: "ルールと正義を守る番人", desc: "コールバーグ段階4-5にあり、社会的規範と正義原則を強く重視。シュワルツの保全性が強く、ルール遵守と効率的な正義実行を信条とする。外向的表現により、堂々と法や規範の重要性を主張する。ユングの外向的思考(Te)主機能で、客観的事実と論理に基づいた決断を下す。", kohler: "段階4-5: 法と秩序を遵守し、社会的規範を通じた正義を追求。", schwartz: "外的価値 × 正義重視 + 保全性: 社会的ルール・秩序・安定性を優先。", jung: "外向的思考(Te)主機能で客観的法則と効率性に基づく。影として内向的感情(Fi)の抑圧。", adler: "ライフタスク達成において社会への貢献（職業）を優先。劣等感を社会的地位で補償。", tao: "『道徳経』第6章『谷の神霊』の対極。現実的な秩序と力の運用。", str: ["ルール遵守と秩序意識", "客観的判断力", "効率的な正義実行", "組織化と統制力", "堂々とした主張"], shd: "影として感情的配慮の欠落。ルール解釈の杓子定規さが創造性を阻害。", grw: "Jungの劣等機能である内向的感情(Fi)との統合。個人的価値観の重要性を理解。", good: ["義外声他", "義外黙自"], caut: ["和外声自", "和内黙自"], ax: {価値軸: 75, 源泉軸: 80, 表明軸: 85, 守護軸: 35} },
+    "義外声他": { name: "ゾウの国連大使", icon: "🐘", color: "#8B0000", gradient: "linear-gradient(135deg, #8B0000 0%, #660000 100%)", sub: "大義のために人を動かすリーダー", desc: "コールバーグ段階5にあり、社会的規範と普遍的正義を統合。シュワルツの保全性と博愛的価値を両立。外向的表現により、多くの人々に正義と秩序を説き、人心を動かす。ユングの外向的思考(Te)と外向的感情(Fe)の協働により、論理的主張と人間的温かさを兼ね備える。", kohler: "段階5: 社会契約と普遍的正義を、他者への配慮とともに推進。", schwartz: "外的価値 × 正義重視 + 博愛的価値: 秩序と他者への配慮の統合。", jung: "外向的思考(Te)と外向的感情(Fe)の統合。論理性と共感力を兼ね備える。", adler: "最高のライフタスク達成型。職業的成功と他者への貢献、愛を統合。", tao: "『道徳経』第35章『樂を挙げれば』の状態。規範の中で自然に人々を導く。", str: ["カリスマ的なリーダーシップ", "他者への深い配慮と説得力", "正義感と人間的温かさ", "包括的なビジョン提示", "組織変革の推進力"], shd: "影として自分のニーズの無視と燃え尽き。他者を巻き込むことによる責任感の重圧。", grw: "影の統合を通じて、自己ケアのバランスを学ぶ。内向的直観との統合で更に深い内省性を開発。", good: ["義外声自", "義内声他"], caut: ["和外声他", "和内声自"], ax: {価値軸: 75, 源泉軸: 75, 表明軸: 85, 守護軸: 75} },
+    "義外黙自": { name: "カメの公文書管理官", icon: "🐢", color: "#8B0000", gradient: "linear-gradient(135deg, #8B0000 0%, #660000 100%)", sub: "秩序を静かに守る", desc: "コールバーグ段階4にあり、社会的規範と制度の重要性を強く信じる。シュワルツの保全性が強く、システムの安定性を最優先。外向的な規範尊重ながら、それを静かに、目立たず実行。ユングの外向的思考(Te)による論理的判断と内向性により、目立たないが社会の基盤を支える役割を担う。", kohler: "段階4: 法と秩序を遵守し、社会的義務を静かに実行。", schwartz: "外的価値 × 正義重視 + 保全性: 秩序・安定・安全の維持が最優先。", jung: "外向的思考(Te)と内向性の組み合わせ。論理的判断は外向的だが表現は控えめ。", adler: "ライフタスク達成において職業（秩序維持）を優先。職務の中で社会的責任を果たす。", tao: "『道徳経』の『返朴帰真』。秩序の維持を通じた社会への貢献。", str: ["確実な秩序維持", "論理的で正確な判断", "職人的な誠実さ", "安定性の確保", "制度の保全"], shd: "影として融通性の欠落と人間的配慮の不足。ルール遵守の杓子定規さが創造性を阻害。", grw: "Jungの劣等機能の統合。内向的感情(Fi)との統合でルール背後の人間的価値を理解。", good: ["義外黙他", "義外声自"], caut: ["和内黙自", "和外声他"], ax: {価値軸: 70, 源泉軸: 80, 表明軸: 25, 守護軸: 30} },
+    "義外黙他": { name: "フクロウの灯台守", icon: "🦉", color: "#8B0000", gradient: "linear-gradient(135deg, #8B0000 0%, #660000 100%)", sub: "規範で静かに他者を導く", desc: "コールバーグ段階4-5にあり、社会的規範と他者への配慮を統合。シュワルツの保全性と博愛的価値が両立し、秩序の中で他者をサポート。外向的規範尊重ながら静かで献身的。ユングの外向的思考(Te)と外向的感情(Fe)が内向的表現の中で統合される。灯台の光のように、静かに他者を正しい道に導く。", kohler: "段階4-5: 社会的秩序を通じて他者への配慮を実践。", schwartz: "外的価値 × 正義重視 + 博愛的価値: 秩序維持と他者への献身。", jung: "外向的思考(Te)と外向的感情(Fe)を持ちながら内向的に表現。", adler: "ライフタスク達成において職業と愛を統合。秩序の中で他者への貢献。", tao: "『道徳経』における理想的統治者。『為さずして為す』の中で自然に秩序と支援を提供。", str: ["静かな献身と秩序の統合", "他者への深い配慮", "信頼される支援者", "安定性と温かさ", "無言の指導力"], shd: "影として自分のニーズの無視と自己犠牲の過度さ。秩序重視で他者の個性を制限。", grw: "影の統合を通じてバランスを学ぶ。劣等機能(Ni)の統合で更に深い内省性を開発。", good: ["義外黙自", "義内黙他"], caut: ["和内黙他", "和外黙自"], ax: {価値軸: 70, 源泉軸: 75, 表明軸: 20, 守護軸: 75} },
+    "和内声自": { name: "イルカの音楽療法士", icon: "🐬", color: "#2F4858", gradient: "linear-gradient(135deg, #2F4858 0%, #1a3a4a 100%)", sub: "自分の調和を大切にし表現する", desc: "コールバーグ段階3-4にあり、調和と個人的な価値観を重視。シュワルツの自己指向性と調和的価値を統合。内向的な深い思索を通じて自分の価値観を見つけ、それを表現。ユングの内向的感情(Fi)主機能で、個人的価値観と感情の一貫性を大切に。自分の内なる調和を表現することで周囲にも心地よさをもたらす。", kohler: "段階3-4: 人間関係の質を保ちながら個人的価値観への目覚め。", schwartz: "内的価値 × 調和重視 + 自己指向性: 個人的価値観と自分らしさの表現。", jung: "内向的感情(Fi)主機能で感情的一貫性が行動の基準。影として外向的思考(Te)の可能性。", adler: "ライフタスク達成で愛と自己実現を優先。個性的な自己表現を通じた貢献。", tao: "『道徳経』第16章『虚極を致し靜定を守る』。内なる平和を保ちながら自然に表現。", str: ["個人的価値観の確立", "感情的一貫性と誠実さ", "共感能力と温かさ", "創造的な自己表現", "内なる調和の実現"], shd: "影として自分の価値観の押し付けと他者への無関心。感情的固定観念の融通性欠落。", grw: "Jungの劣等機能である外向的思考(Te)との統合。論理的思考を学び、個人的価値観とバランス。", good: ["和内声他", "和内黙自"], caut: ["義外声自", "義外黙自"], ax: {価値軸: 25, 源泉軸: 15, 表明軸: 75, 守護軸: 30} },
+    "和内声他": { name: "ゴールデンレトリバーの調停者", icon: "🐕", color: "#2F4858", gradient: "linear-gradient(135deg, #2F4858 0%, #1a3a4a 100%)", sub: "周囲の調和のために動く", desc: "コールバーグ段階3を重視し、周囲の調和と人間関係を最優先。シュワルツの調和的価値と博愛的価値を強く持つ。内向的な思索を通じて人間関係を深く理解し、それを外向的に調整。ユングの内向的感情(Fi)と外向的感情(Fe)が協働し、個人的価値観と他者への配慮を統合。皆が幸せになることを最大の目標とする。", kohler: "段階3: 人間関係の質と調和を最優先。善い人間関係が倫理的目標。", schwartz: "内的価値 × 調和重視 + 博愛的価値: 人間関係と他者への配慮が優先。", jung: "内向的感情(Fi)と外向的感情(Fe)の統合。個人的価値と他者の気持ちを配慮。", adler: "ライフタスク達成で愛を最優先。共同体感覚が強く人間関係構築を通じた自己実現。", tao: "『道徳経』の『和』の理想。『赤子のごとし』の無欲と『無為自然』の中での調和構築。", str: ["他者への深い共感", "人間関係の調整能力", "温かさと包容力", "調和の創造", "信頼の醸成"], shd: "影として自分のニーズの無視と過度な献身。衝突回避が本質的問題解決を妨げる。", grw: "影の統合を通じて自己ケアのバランスを学ぶ。外向的思考(Te)との統合で原則的に振る舞う。", good: ["和内声自", "和内黙他"], caut: ["義外声自", "義内黙自"], ax: {価値軸: 30, 源泉軸: 20, 表明軸: 80, 守護軸: 75} },
+    "和内黙自": { name: "ネコの茶室の主人", icon: "🐈", color: "#2F4858", gradient: "linear-gradient(135deg, #2F4858 0%, #1a3a4a 100%)", sub: "内なる平和を静かに守る", desc: "コールバーグ段階3にあり調和を大切にするが、静かに守る。シュワルツの調和的価値と自己指向性を統合。内向的で深い思索の中で自分の価値観と調和を保つ。ユングの内向的感情(Fi)主機能で個人的価値観を強く持ちながら押し付けない。茶室のような静かで平穏な空間を自分と周囲に提供する瞑想的な在り方。", kohler: "段階3: 人間関係の質を内向的に深める。調和を言葉少なく実践。", schwartz: "内的価値 × 調和重視 + 自己指向性: 内なる平和と個人的価値観の追求。", jung: "内向的感情(Fi)主機能で個人的価値観を大切に。影として外向的思考(Te)や感覚(Se)。", adler: "ライフタスク達成で愛より個人的自己実現を優先。内的調和を通じた社会への貢献。", tao: "『道徳経』第15章『古の善く道を為せる者』の理想。沈黙の中での深い調和と知恵。", str: ["内なる平和と調和", "個人的価値観の確立", "静かな誠実さ", "深い思索と瞑想性", "細かい配慮"], shd: "影として人間関係の回避と孤立。感情的固定観念による柔軟性欠落。", grw: "Jungの劣等機能である外向的思考(Te)との統合。現実的思考と対話を学ぶ。", good: ["和内黙他", "和内声自"], caut: ["義外声自", "義外黙他"], ax: {価値軸: 25, 源泉軸: 10, 表明軸: 20, 守護軸: 25} },
+    "和内黙他": { name: "コアラの保育園長", icon: "🐨", color: "#2F4858", gradient: "linear-gradient(135deg, #2F4858 0%, #1a3a4a 100%)", sub: "静かに全てを受け入れる", desc: "コールバーグ段階3を重視し、静かに他者を受け入れる。シュワルツの調和的価値と博愛的価値を強く持ち、すべての人の多様性を認める。内向的で静かに他者のニーズを察知して対応。ユングの内向的感情(Fi)と外向的感情(Fe)が協働し、他者の感情を深く理解しながら静かに支援。母親のような包容力を持ち、誰もが安心できる場を提供。", kohler: "段階3: 人間関係の質を静かに高める。すべての人への受容と配慮。", schwartz: "内的価値 × 調和重視 + 博愛的価値: 他者への配慮と受容を静かに実践。", jung: "内向的感情(Fi)と外向的感情(Fe)の統合。他者の感情を深く理解し静かに支援。", adler: "ライフタスク達成で愛を優先。すべての人への共同体感覚と受容。", tao: "『道徳経』の最高理想『柔』『弱き』『無為自然』を体現『赤子のごとし』。", str: ["他者への無条件の受容", "深い共感と傾聴", "包容力と忍耐力", "安心できる環境提供", "誰もが安らげる存在"], shd: "影として自分のニーズの無視と完全な自己犠牲。すべてを受け入れることで問題解決を遅延。", grw: "影の統合を通じて自己ケアの重要性を学ぶ。外向的思考(Te)との統合で原則を守る強さ。", good: ["和内声他", "和内黙自"], caut: ["義外黙他", "義内声自"], ax: {価値軸: 20, 源泉軸: 15, 表明軸: 15, 守護軸: 80} },
+    "和外声自": { name: "クジャクのスタイリスト", icon: "🦚", color: "#2F4858", gradient: "linear-gradient(135deg, #2F4858 0%, #1a3a4a 100%)", sub: "世の調和に敏感で自分を磨く", desc: "コールバーグ段階3-4にあり社会的規範と個人的美的価値観を統合。シュワルツの調和的価値と自己指向性を持ち、社会の雰囲気に敏感に反応しながら自分らしさを表現。外向的表現により、自分の美意識や価値観を積極的に示す。ユングの外向的感情(Fe)主機能で周囲の感情や雰囲気を察知し、それに自分らしく応答。", kohler: "段階3-4: 社会的規範と個人的価値観のバランス。美的感覚を通じた自己表現。", schwartz: "外的価値 × 調和重視 + 自己指向性: 社会的調和と個人的自己表現。", jung: "外向的感情(Fe)主機能で周囲の雰囲気を察知し、個人的美意識を表現。", adler: "ライフタスク達成で自己実現（美的価値追求）と社会適応を統合。", tao: "『道徳経』における『為す』と『自然』のバランス。社会的洗練と内的自然性。", str: ["周囲への敏感な反応", "個人的審美眼と表現力", "社会的適応と個性統合", "魅力と影響力", "人間関係の調整能力"], shd: "影として社会的評価への過度な依存と個人的価値観の喪失。表面的美への執着。", grw: "Jungの劣等機能である内向的思考(Ti)との統合。内的原則と価値観を深める。", good: ["和外声他", "和外黙自"], caut: ["義内声自", "義内黙自"], ax: {価値軸: 30, 源泉軸: 75, 表明軸: 80, 守護軸: 30} },
+    "和外声他": { name: "ペンギンのウェディングプランナー", icon: "🐧", color: "#2F4858", gradient: "linear-gradient(135deg, #2F4858 0%, #1a3a4a 100%)", sub: "場の空気を読み調和を創る", desc: "コールバーグ段階3を重視し、社会的調和の中で人間関係を構築。シュワルツの調和的価値と博愛的価値を強く持ち、外向的に他者の気持ちを察知して調整。ユングの外向的感情(Fe)が強く、周囲の雰囲気や感情の微妙な変化に敏感に反応し、それを整えることで皆の幸福を創出。社交的で人間関係の調整に長けている。", kohler: "段階3: 人間関係の質と社会的調和を外向的に実現。", schwartz: "外的価値 × 調和重視 + 博愛的価値: 社会的調和と他者への配慮。", jung: "外向的感情(Fe)主機能で周囲の気持ちと雰囲気に敏感に反応し調和を創造。", adler: "ライフタスク達成で愛と社会適応を優先。", tao: "『道徳経』における『和』の実現『不争自然』の中で自然に調和を創出。", str: ["場の空気を読む敏感さ", "人間関係の調整能力", "共感とおもてなし", "社交的な魅力", "皆の幸福を創出"], shd: "影として自分のニーズの無視と他者への過度な献身。衝突回避による問題解決困難。", grw: "影の統合でバランスを学ぶ。内向的思考(Ti)との統合で原則的思考も開発。", good: ["和外声自", "和外黙他"], caut: ["義内黙他", "義外黙自"], ax: {価値軸: 25, 源泉軸: 70, 表明軸: 85, 守護軸: 75} },
+    "和外黙自": { name: "カピバラの植物園長", icon: "🦫", color: "#2F4858", gradient: "linear-gradient(135deg, #2F4858 0%, #1a3a4a 100%)", sub: "穏やかに環境と調和して生きる", desc: "コールバーグ段階3-4にあり社会的規範と個人的調和を追求。シュワルツの調和的価値を強く持ち、外向的規範を内向的・静かに実行。ユングの外向的感情(Fe)による社会的適応と内向性のバランスが取れている。環境と調和して生きることを自然なこととして実行し、目立たず穏やかに周囲に良い影響を与える。", kohler: "段階3-4: 社会的調和と個人的平穏を静かに実現。", schwartz: "外的価値 × 調和重視 + 自己指向性: 社会的調和の中での個人的平穏。", jung: "外向的感情(Fe)と内向性のバランス。社会的適応と内的平穏を保つ。", adler: "ライフタスク達成で社会適応と自己実現のバランス。職業を通じた貢献。", tao: "『道徳経』の『無為自然』の理想。努力することなく自然に環境と調和。", str: ["環境との自然な調和", "穏やかな存在感", "社会適応と個人的平穏", "細かい配慮", "安定性"], shd: "影として受動性の過度さと主体性の欠落。環境同調が本来の価値観喪失につながる。", grw: "Jungの劣等機能である内向的思考(Ti)との統合。自分の原則と価値観を深める。", good: ["和外黙他", "和外声自"], caut: ["義内黙自", "義外黙他"], ax: {価値軸: 25, 源泉軸: 70, 表明軸: 25, 守護軸: 30} },
+    "和外黙他": { name: "ウサギの図書館司書", icon: "🐰", color: "#2F4858", gradient: "linear-gradient(135deg, #2F4858 0%, #1a3a4a 100%)", sub: "最も柔軟に全てと調和する", desc: "コールバーグ段階3を重視し、社会的調和と他者への配慮を静かに実践。シュワルツの調和的価値と博愛的価値を強く持ち、静かに柔軟に対応。外向的規範を内向的・静かに実行することで自然に調和を醸成。ユングの外向的感情(Fe)と内向性のバランスが完璧で、誰にでも親切で、どんな環境にも適応。最も柔軟な価値観を持つタイプ。", kohler: "段階3: 人間関係の質を静かに高める。柔軟に調和を実現。", schwartz: "外的価値 × 調和重視 + 博愛的価値: 社会的調和と他者への柔軟な受容。", jung: "外向的感情(Fe)と内向性の完全なバランス。すべての人に共感しながら静かに支援。", adler: "ライフタスク達成で愛と社会適応を統合。完全な共同体感覚。", tao: "『道徳経』の最高理想『無為自然』『柔』『水のごとし』。あらゆるものに適応し自然に調和。", str: ["全てへの柔軟な適応", "誰にでも親切な姿勢", "静かな支援と共感", "環境との完全な調和", "自然な調和創出"], shd: "影として自分のニーズの完全な無視と自己喪失。すべてを受け入れることで問題解決困難。", grw: "影の統合を通じて自己主張と自己ケアの重要性を学ぶ。内向的思考(Ti)との統合。", good: ["和外黙自", "和外声他"], caut: ["義外声他", "義内黙他"], ax: {価値軸: 20, 源泉軸: 70, 表明軸: 15, 守護軸: 80} }
+};
+
+const QUESTIONS = [
+    { type: "scenario", era: "k", en: "幼稚園", ei: "🧸", q: "遠足で、友達が歩けなくなりました。あなたはどうしますか？", opts: [
+        {a: "友達を励まして、一緒に歩む", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 1, 守護軸: 1}},
+        {a: "先生に助けを求める", ax: {価値軸: 0, 源泉軸: 1, 表明軸: 1, 守護軸: 0}},
+        {a: "友達のペースに合わせて、ゆっくり歩く", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 0, 守護軸: 0}},
+        {a: "友達はどうしたいのか、まず聞いてみる", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 0, 守護軸: 0}}
+    ]},
+    { type: "scenario", era: "k", en: "幼稚園", ei: "🧸", q: "クラスのルールに納得できないことがあります。あなたは？", opts: [
+        {a: "ルールだから、従う", ax: {価値軸: 1, 源泉軸: 1, 表明軸: -1, 守護軸: 0}},
+        {a: "先生に、ルールを変えてほしいと言う", ax: {価値軸: 1, 源泉軸: -1, 表明軸: 1, 守護軸: 1}},
+        {a: "友達と相談して、どうするか一緒に考える", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 0, 守護軸: 0}},
+        {a: "自分の気持ちを大切にして、従わない", ax: {価値軸: -1, 源泉軸: -1, 表明軸: 0, 守護軸: 0}}
+    ]},
+    { type: "likert", era: "k", en: "幼稚園", ei: "🧸", q: "ルールや先生の言うことを、そのまま守っていた", axes: {価値軸: 1, 源泉軸: 1, 表明軸: 0, 守護軸: 0} },
+    { type: "scenario", era: "e", en: "小学校", ei: "📚", q: "テストで、友達がカンニングしようとしています。あなたは？", opts: [
+        {a: "友達が失敗するのが嫌で、相手に注意だけしておく", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 0, 守護軸: 1}},
+        {a: "どうしてカンニングしようとしているのか、理由を聞く", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 0, 守護軸: 0}},
+        {a: "カンニングは不正なので、きっぱり反対する", ax: {価値軸: 1, 源泉軸: -1, 表明軸: 1, 守護軸: 0}},
+        {a: "先生に報告する（学校のルール）", ax: {価値軸: 1, 源泉軸: 1, 表明軸: 0, 守護軸: 0}}
+    ]},
+    { type: "scenario", era: "e", en: "小学校", ei: "📚", q: "友達の親友が、友達を意地悪くしています。あなたは？", opts: [
+        {a: "友達に直接、それは正しくないと伝える", ax: {価値軸: 1, 源泉軸: -1, 表明軸: 1, 守護軸: 0}},
+        {a: "友達の気持ちをよく聞いて、励ます", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 1, 守護軸: 1}},
+        {a: "学校のルールに反しているので、先生に報告する", ax: {価値軸: 1, 源泉軸: 1, 表明軸: 0, 守護軸: 0}},
+        {a: "静かに見守って、どうなるか様子を見る", ax: {価値軸: -1, 源泉軸: 0, 表明軸: -1, 守護軸: 0}}
+    ]},
+    { type: "likert", era: "e", en: "小学校", ei: "📚", q: "学校の決まりやルールを大切にしていた", axes: {価値軸: 1, 源泉軸: 1, 表明軸: 0, 守護軸: 0} },
+    { type: "scenario", era: "j", en: "中学校", ei: "🏫", q: "いじめを見かけました。あなたはどうしますか？", opts: [
+        {a: "被害者に勇敢に声をかけて、支援する", ax: {価値軸: 1, 源泉軸: -1, 表明軸: 1, 守護軸: 1}},
+        {a: "加害者に正面から異議を唱える", ax: {価値軸: 1, 源泉軸: -1, 表明軸: 1, 守護軸: 0}},
+        {a: "先生や大人に報告する", ax: {価値軸: 1, 源泉軸: 1, 表明軸: 0, 守護軸: 1}},
+        {a: "関わらず、見守っている", ax: {価値軸: -1, 源泉軸: 0, 表明軸: -1, 守護軸: 0}}
+    ]},
+    { type: "scenario", era: "j", en: "中学校", ei: "🏫", q: "学校の不正や不公正を見つけました。あなたは？", opts: [
+        {a: "学級会議で皆に知らせて、一緒に変えようとする", ax: {価値軸: 1, 源泉軸: 0, 表明軸: 1, 守護軸: 1}},
+        {a: "先生に報告して、指導を仰ぐ", ax: {価値軸: 1, 源泉軸: 1, 表明軸: 0, 守護軸: 1}},
+        {a: "被害者に同情して、できる範囲でサポートする", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 0, 守護軸: 1}},
+        {a: "その不正の根本原因を、深く考えて理解しようとする", ax: {価値軸: 0, 源泉軸: 0, 表明軸: -1, 守護軸: 0}}
+    ]},
+    { type: "likert", era: "j", en: "中学校", ei: "🏫", q: "中学では、何が正しいのか、何度も考えるようになった", axes: {価値軸: 1, 源泉軸: -1, 表明軸: 0, 守護軸: 0} },
+    { type: "scenario", era: "h", en: "高校", ei: "🎓", q: "社会的に重要だが、個人的には避けたい責務が生じました。あなたは？", opts: [
+        {a: "個人的な気持ちより、社会的責務を優先する", ax: {価値軸: 1, 源泉軸: 1, 表明軸: 1, 守護軸: 0}},
+        {a: "自分の人生を優先して、責務を避ける", ax: {価値軸: -1, 源泉軸: -1, 表明軸: 0, 守護軸: 0}},
+        {a: "誰かが同じ責務を引き受けるか、皆で分かち合う", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 1, 守護軸: 1}},
+        {a: "本当は何をすべきか、深く考えて決める", ax: {価値軸: 0, 源泉軸: 0, 表明軸: 0, 守護軸: 0}}
+    ]},
+    { type: "scenario", era: "h", en: "高校", ei: "🎓", q: "自分の信念と、多くの人の意見が対立しています。あなたは？", opts: [
+        {a: "自分の信念を貫いて、声を上げる", ax: {価値軸: 1, 源泉軸: -1, 表明軸: 1, 守護軸: 0}},
+        {a: "皆と調和するため、自分の意見を抑える", ax: {価値軸: -1, 源泉軸: 1, 表明軸: -1, 守護軸: 0}},
+        {a: "なぜ皆がそう考えるのか、理解しようとする", ax: {価値軸: -1, 源泉軸: 0, 表明軸: 0, 守護軸: 0}},
+        {a: "相手の立場に共感しながら、自分の信念も説く", ax: {価値軸: 1, 源泉軸: -1, 表明軸: 1, 守護軸: 1}}
+    ]},
+    { type: "likert", era: "h", en: "高校", ei: "🎓", q: "自分は何が正しいか、何が譲れないか、明確に分かるようになった", axes: {価値軸: 1, 源泉軸: -1, 表明軸: 1, 守護軸: 0} }
+];
+
+let currentQuestion = 0;
+let scores = { 価値軸: 0, 源泉軸: 0, 表明軸: 0, 守護軸: 0 };
+let resultType = "";
+
+function showPage(n) {
+    document.getElementById("s0").classList.toggle("hide", n !== 0);
+    document.getElementById("s1").classList.toggle("hide", n !== 1);
+    document.getElementById("s2").classList.toggle("hide", n !== 2);
+    document.getElementById("s3").classList.toggle("hide", n !== 3);
+    document.getElementById("s4").classList.toggle("hide", n !== 4);
+    document.getElementById("nav").style.display = n === 0 ? "none" : "flex";
+    if(n === 4) renderGallery();
+}
+
+function startQuiz() {
+    currentQuestion = 0;
+    scores = { 価値軸: 0, 源泉軸: 0, 表明軸: 0, 守護軸: 0 };
+    showPage(1);
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const q = QUESTIONS[currentQuestion];
+    const pct = ((currentQuestion + 1) / QUESTIONS.length) * 100;
+    document.getElementById("pbar").style.width = pct + "%";
+    document.getElementById("qNum").textContent = currentQuestion + 1;
+    document.getElementById("eraLabel").textContent = q.en + " " + q.ei;
+    let html = '<div class="qq-text">' + q.q + '</div>';
+    if(q.type === "scenario") {
+        html += '<div class="qsc">';
+        q.opts.forEach((opt, i) => {
+            html += '<div class="opt" data-idx="' + i + '"><span class="om"></span>' + opt.a + '</div>';
+        });
+        html += '</div>';
+    } else if(q.type === "likert") {
+        html += '<div class="likert-row">';
+        const labels = ['非常にそう思う', 'そう思う', 'どちらでもない', 'そう思わない', '全くそう思わない'];
+        const values = [2, 1, 0, -1, -2];
+        labels.forEach((label, i) => {
+            html += '<button class="likert-btn" data-value="' + values[i] + '" title="' + label + '">' + label.slice(0, 2) + '</button>';
+        });
+        html += '</div><div class="likert-labels"><span>強く同意</span><span></span><span>どちらでも</span><span></span><span>強く反対</span></div>';
+    }
+    document.getElementById("questionContainer").innerHTML = html;
+    if(q.type === "scenario") {
+        document.querySelectorAll(".opt").forEach(el => {
+            el.addEventListener("click", function() {
+                const idx = parseInt(this.dataset.idx);
+                const axes = q.opts[idx].ax;
+                Object.keys(axes).forEach(key => { scores[key] += axes[key]; });
+                nextQuestion();
+            });
+        });
+    } else if(q.type === "likert") {
+        document.querySelectorAll(".likert-btn").forEach(el => {
+            el.addEventListener("click", function() {
+                const value = parseInt(this.dataset.value);
+                Object.keys(q.axes).forEach(key => { scores[key] += q.axes[key] * value; });
+                document.querySelectorAll(".likert-btn").forEach(b => b.classList.remove("selected"));
+                this.classList.add("selected");
+                setTimeout(nextQuestion, 500);
+            });
+        });
+    }
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    if(currentQuestion < QUESTIONS.length) {
+        renderQuestion();
+    } else {
+        showPage(2);
+        setTimeout(generateResult, 1000);
+    }
+}
+
+function generateResult() {
+    const min = -40, max = 40;
+    const axes = {
+        価値軸: Math.round(((scores.価値軸 - min) / (max - min)) * 100),
+        源泉軸: Math.round(((scores.源泉軸 - min) / (max - min)) * 100),
+        表明軸: Math.round(((scores.表明軸 - min) / (max - min)) * 100),
+        守護軸: Math.round(((scores.守護軸 - min) / (max - min)) * 100)
+    };
+    const 価値Val = axes.価値軸 > 50 ? "義" : "和";
+    const 源泉Val = axes.源泉軸 > 50 ? "外" : "内";
+    const 表明Val = axes.表明軸 > 50 ? "声" : "黙";
+    const 守護Val = axes.守護軸 > 50 ? "他" : "自";
+    resultType = 価値Val + 源泉Val + 表明Val + 守護Val;
+    const typeData = TYPES[resultType] || TYPES["義内声自"];
+    let html = '<div class="rcard"><div class="rban" style="background: ' + typeData.gradient + '"><div class="rcode">' + resultType + '</div><div class="ricon">' + typeData.icon + '</div><div class="rname">' + typeData.name + '</div><div class="rsub">' + typeData.sub + '</div></div><div class="rbody"><h3>あなたのタイプ</h3><p>' + typeData.desc + '</p><h3>4つの軸</h3><div class="axes"><div class="ax"><div class="ax-l"><span>価値軸</span><span>' + axes.価値軸 + '/100</span></div><div class="ax-bar"><div class="ax-fill" style="width:' + axes.価値軸 + '%"></div></div><div class="ax-ends"><span>調和(和)</span><span>正義(義)</span></div></div><div class="ax"><div class="ax-l"><span>源泉軸</span><span>' + axes.源泉軸 + '/100</span></div><div class="ax-bar"><div class="ax-fill" style="width:' + axes.源泉軸 + '%"></div></div><div class="ax-ends"><span>内的価値</span><span>外的規範</span></div></div><div class="ax"><div class="ax-l"><span>表明軸</span><span>' + axes.表明軸 + '/100</span></div><div class="ax-bar"><div class="ax-fill" style="width:' + axes.表明軸 + '%"></div></div><div class="ax-ends"><span>沈黙(黙)</span><span>声(声)</span></div></div><div class="ax"><div class="ax-l"><span>守護軸</span><span>' + axes.守護軸 + '/100</span></div><div class="ax-bar"><div class="ax-fill" style="width:' + axes.守護軸 + '%"></div></div><div class="ax-ends"><span>自己保護</span><span>他者保護</span></div></div></div><h3>心理学的深層分析</h3><div class="rsec"><div class="rsec-t">🔴 コールバーグの道徳発達理論</div><div class="rtxt">' + typeData.kohler + '</div></div><div class="rsec"><div class="rsec-t">🟡 シュワルツの価値理論</div><div class="rtxt">' + typeData.schwartz + '</div></div><div class="rsec"><div class="rsec-t">🔵 ユング心理学</div><div class="rtxt">' + typeData.jung + '</div></div><div class="rsec"><div class="rsec-t">🟣 アドラー心理学</div><div class="rtxt">' + typeData.adler + '</div></div><div class="rsec"><div class="rsec-t">🟠 道徳経的な叡智</div><div class="rtxt">' + typeData.tao + '</div></div><h3>あなたの強み</h3><ul>';
+    typeData.str.forEach(s => { html += '<li>• ' + s + '</li>'; });
+    html += '</ul><h3>影（Shadow）と成長課題</h3><p>' + typeData.shd + '</p><p style="margin-top: 10px;"><strong>成長のための実践：</strong> ' + typeData.grw + '</p><div class="compat"><h4>相性の良いタイプ（2つ）</h4><div class="comp-g">';
+    typeData.good.forEach(code => {
+        const t = TYPES[code];
+        html += '<div class="comp"><div class="comp-c">' + t.icon + '</div><div class="comp-n">' + code + '<br>' + t.name + '</div></div>';
+    });
+    html += '</div><h4>チャレンジングなタイプ（2つ）</h4><div class="comp-g">';
+    typeData.caut.forEach(code => {
+        const t = TYPES[code];
+        html += '<div class="comp"><div class="comp-c">' + t.icon + '</div><div class="comp-n">' + code + '<br>' + t.name + '</div></div>';
+    });
+    html += '</div></div><div class="acts"><button class="btn" onclick="startQuiz()">もう一度診断する</button><button class="shr" onclick="shareResult()">結果をシェア</button></div></div>';
+    document.getElementById("resultContent").innerHTML = html;
+    showPage(3);
+    document.querySelector(".nav-result").style.display = "inline-block";
+}
+
+function shareResult() {
+    const typeData = TYPES[resultType];
+    const text = 'あなたは「' + typeData.name + '（' + resultType + '）」です。\n' + typeData.sub + '\n\n譲れないもの性格診断v2: 信 芯 義';
+    if(navigator.share) {
+        navigator.share({ title: "譲れないもの性格診断", text: text });
+    } else {
+        alert(text);
+    }
+}
+
+function renderGallery() {
+    let html = '';
+    const colors = { "義": "#8B0000", "和": "#2F4858" };
+    Object.keys(TYPES).forEach(code => {
+        const t = TYPES[code];
+        const baseColor = colors[code[0]] || "#8B0000";
+        html += '<div class="gc"><div class="gc-h" style="background: linear-gradient(135deg, ' + baseColor + ' 0%, ' + (baseColor === "#8B0000" ? "#660000" : "#1a3a4a") + ' 100%)"><div class="gc-i">' + t.icon + '</div><div class="gc-n">' + t.name + '</div></div><div class="gc-b"><div class="gc-s">' + code + '</div><div class="gc-d">' + t.desc.substring(0, 100) + '...</div></div></div>';
+    });
+    document.getElementById("typeGallery").innerHTML = html;
+}
+
+document.getElementById("startBtn").addEventListener("click", startQuiz);
+document.addEventListener("click", function(e) {
+    if(e.target.matches(".nav a")) {
+        const page = parseInt(e.target.dataset.page);
+        showPage(page);
+        document.querySelectorAll(".nav a").forEach(a => a.classList.remove("active"));
+        e.target.classList.add("active");
+    }
+});
+</script>
+
+</body>
+</html>
